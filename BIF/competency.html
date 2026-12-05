@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BI-HUB Competency Framework — Interactive Explorer</title>
+  <style>
+    :root {
+      --paper: #faf9f6;
+      --card: #ffffff;
+      --sand: #f3f1ec;
+      --ink: #18181b;
+      --body: #3f3f46;
+      --muted: #71717a;
+      --border: #d6d3d1;
+      --crimson: #b91c1c;
+      --npg-blue: #3c5488;
+      --npg-teal: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 24px 36px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, Tahoma, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .container { max-width: 1640px; margin: 0 auto; }
+    .masthead {
+      border-top: 4px solid var(--crimson);
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      padding: 16px 20px;
+      border-radius: 0 0 10px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      margin: 3px 0 2px;
+      color: var(--ink);
+    }
+    .subtitle { font-size: 12px; color: var(--muted); margin: 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--sand); }
+    .btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .col-5 { grid-column: span 5; }
+    .col-2 { grid-column: span 2; }
+    @media (max-width: 1100px) {
+      .col-5, .col-2 { grid-column: span 12; }
+    }
+    .panel-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+    .panel-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .mini-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 11.5px;
+      color: var(--npg-blue);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mini-links button:hover { text-decoration: underline; }
+    .grp-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 7px;
+    }
+    .chk-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--paper);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s;
+    }
+    .chk-card:hover { background: var(--sand); }
+    .chk-card input[type="checkbox"] {
+      accent-color: var(--crimson);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .iscb-box {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      background: var(--paper);
+      margin-bottom: 7px;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding-top: 7px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .stage-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .legend-bar {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .main-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    .workspace-split {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .workspace-left {
+      flex: 1;
+      min-width: 0;
+    }
+    .expert-drawer {
+      width: 380px;
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1.5px solid #0284c7;
+      border-top: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 12px 13px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 1120px) {
+      .workspace-split { flex-direction: column; }
+      .expert-drawer {
+        width: 100%;
+        position: static;
+        max-height: none;
+      }
+    }
+    .exp-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .exp-tab {
+      padding: 5px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--body);
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+    }
+    .exp-tab:hover { background: var(--sand); }
+    .exp-tab.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .exp-tab .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .exp-tab.active .dot { background: #fde047; }
+    .exp-mode-seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .exp-mode-seg button {
+      border: none;
+      background: transparent;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--body);
+    }
+    .exp-mode-seg button.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .exp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 7px 0;
+    }
+    .exp-mini-btn {
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .exp-mini-btn:hover { background: var(--sand); }
+    .exp-mini-btn.primary {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    .exp-mini-btn.primary:hover { background: #bae6fd; }
+    .exp-rows-scroll {
+      overflow-y: auto;
+      padding-right: 3px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 6px;
+      flex: 1;
+    }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 106px 1fr 74px;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 4px;
+      border-radius: 5px;
+    }
+    .exp-row:nth-child(odd) { background: #faf9f6; }
+    .exp-row:focus-within { background: #e0f2fe; }
+    .exp-row.sep-top {
+      border-top: 1px dashed #94a3b8;
+      margin-top: 3px;
+      padding-top: 5px;
+    }
+    .exp-cf-lbl {
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: default;
+    }
+    .exp-input {
+      width: 100%;
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--ink);
+      background: #ffffff;
+      outline: none;
+    }
+    .exp-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+    }
+    .exp-input.invalid {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .exp-stat-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      color: var(--muted);
+      background: #f4f4f5;
+    }
+    .exp-stat-pill.ok {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .exp-stat-pill.half {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .exp-stat-pill.err {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .btn.expert-toggle {
+      border-color: #0284c7;
+      color: #0369a1;
+      background: #f0f9ff;
+    }
+    .btn.expert-toggle.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .svg-row-hover {
+      opacity: 0;
+      transition: opacity 0.1s ease;
+    }
+    .svg-row-hover.active {
+      opacity: 1;
+    }
+    select {
+      width: 100%;
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    table.sum-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.sum-tbl th {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 8px 10px;
+      text-align: left;
+      background: var(--paper);
+    }
+    table.sum-tbl td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 7px 10px;
+    }
+    table.sum-tbl tr:nth-child(even) td { background: #faf9f6; }
+    table.sum-tbl tr:hover td { background: #f3f1ec; }
+    .half-cell {
+      background: #fef3c7 !important;
+      color: #b45309;
+      font-weight: 700;
+    }
+    .hidden { display: none !important; }
+    #tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--crimson);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 12px;
+      max-width: 330px;
+    }
+    .footer-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Masthead -->
+    <div class="masthead">
+      <div>
+        <div class="kicker">BI-HUB National Competency Framework · Clean Practitioner Cohort (n = 56)</div>
+        <h1>Interactive Occupational Competency &amp; ISCB Benchmark Dashboard</h1>
+        <p class="subtitle">Toggle occupational groups (1–5) and compare survey distributions against ISCB v3.0 (2024) and ISCB Core Facility Career Stages (2025).</p>
+      </div>
+      <div class="btn-row">
+        <button id="btnViewPlot" class="btn active">Interactive Boxplots</button>
+        <button id="btnViewTable" class="btn">Median Summary Table</button>
+        <button id="btnToggleExpert" class="btn expert-toggle active">✎ กล่องกรอกคะแนน Expert (Live)</button>
+        <button id="btnExportCsv" class="btn">Export Medians (.csv)</button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-grid">
+      <!-- 1. Groups 1-5 -->
+      <div class="panel col-5">
+        <div class="panel-hdr">
+          <span class="panel-title">1. Select Occupational Groups (1–5)</span>
+          <span class="mini-links">
+            <button id="btnAllGroups">Select all</button> ·
+            <button id="btnResearchPair">Grp 1 vs 2</button> ·
+            <button id="btnSupportPair">Grp 4 vs 5</button>
+          </span>
+        </div>
+        <div id="groupCheckboxes" class="grp-list"></div>
+      </div>
+
+      <!-- 2. ISCB Benchmarks -->
+      <div class="panel col-5">
+        <div class="panel-hdr">
+          <span class="panel-title">2. Select ISCB Benchmarks</span>
+          <span class="mini-links">
+            <button id="btnAllISCB">Show both</button> ·
+            <button id="btnOnlyV3">Only v3.0</button> ·
+            <button id="btnOnly2025">Only 2025</button> ·
+            <button id="btnNoISCB">None</button>
+          </span>
+        </div>
+
+        <label class="chk-card" style="margin-bottom:7px;">
+          <input type="checkbox" id="chkISCBv3" checked />
+          <span style="font-weight:600;">★ ISCB v3.0 Personas (2024, A3–M3)</span>
+          <span style="margin-left:auto; font-size:11px; color:var(--muted);">Green Star &amp; Soft. Dev. Diamond</span>
+        </label>
+
+        <div class="iscb-box" style="margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+              <input type="checkbox" id="chkISCB2025All" checked style="accent-color:var(--crimson); width:15px; height:15px; margin:0;" />
+              <span>ISCB 2025 Core Facility Stages (A3–S)</span>
+            </label>
+            <span style="font-size:11px; color:var(--muted);">0=at 0 | 1=1–2 | 2=3–4 | 3=5–6</span>
+          </div>
+          <div id="stageCheckboxes" class="stage-grid"></div>
+        </div>
+      </div>
+
+      <!-- 3. Display Options -->
+      <div class="panel col-2">
+        <div class="panel-hdr">
+          <span class="panel-title">3. Layer Options</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+          <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+            <input type="checkbox" id="chkShowMean" checked style="accent-color:var(--crimson);" />
+            <span>Mean circle (○)</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+            <input type="checkbox" id="chkShowOutliers" checked style="accent-color:var(--crimson);" />
+            <span>Outlier points</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+            <input type="checkbox" id="chkShowMedBadge" checked style="accent-color:var(--crimson);" />
+            <span>Median badge</span>
+          </label>
+          <div style="padding-top:6px; border-top:1px solid var(--border);">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">Filter Competencies:</div>
+            <select id="selDomain">
+              <option value="all">All 20 (A3 – T)</option>
+              <option value="core">ISCB v3.0 Core (A3 – M3)</option>
+              <option value="ext">ISCB 2025 Ext. (N – S)</option>
+              <option value="bihub">BI-HUB Only (T)</option>
+              <option value="half">Split Medians (.5 ties)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend-bar">
+      <span class="leg-item"><i style="display:inline-block;width:18px;height:10px;background:#e1812c;border:1px solid #334155;border-radius:2px;"></i> BI-HUB Survey IQR</span>
+      <span class="leg-item" style="font-weight:700; color:#dc141e;"><i style="display:inline-block;width:3.5px;height:14px;background:#dc141e;"></i> Survey Median</span>
+      <span class="leg-item" style="font-weight:600; color:#0369a1;"><i style="display:inline-block;width:18px;height:10px;background:#bae6fd;border:1px solid #0284c7;border-radius:2px;"></i> Expert Live IQR</span>
+      <span class="leg-item" style="font-weight:700; color:#0038b8;"><i style="display:inline-block;width:3.5px;height:14px;background:#0038b8;"></i> Expert Median</span>
+      <span class="leg-item"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;border:1.3px solid #0f172a;"></i> Mean</span>
+      <span class="leg-item"><span style="color:#2ca02c;font-size:14px;">★</span> ISCB v3.0 Primary Persona</span>
+      <span class="leg-item"><span style="color:#d62728;font-size:13px;">◆</span> ISCB v3.0 Soft. Dev. (Grp 5)</span>
+      <span style="margin-left:auto; display:inline-flex; flex-wrap:wrap; gap:12px; font-size:11.5px; font-weight:600;">
+        <span class="leg-item"><i style="display:inline-block;width:16px;height:5px;background:#0284c7;border-radius:2px;"></i> Scientist I</span>
+        <span class="leg-item"><i style="display:inline-block;width:16px;height:5px;background:#10b981;border-radius:2px;"></i> Scientist II</span>
+        <span class="leg-item"><i style="display:inline-block;width:16px;height:5px;background:#7c3aed;border-radius:2px;"></i> Scientist III</span>
+        <span class="leg-item"><i style="display:inline-block;width:16px;height:5px;background:#e11d48;border-radius:2px;"></i> Manager</span>
+      </span>
+    </div>
+
+    <!-- Main Split Workspace: Left = Plot/Table, Right = Live Expert Score Input -->
+    <div class="workspace-split">
+      <div class="workspace-left">
+        <!-- Plot View -->
+        <div id="plotView" class="main-card">
+          <div id="chartsGrid"></div>
+        </div>
+
+        <!-- Table View -->
+        <div id="tableView" class="main-card hidden">
+          <div style="margin-bottom:10px; font-size:12px; color:var(--muted);">
+            Amber cells highlight <strong>.5 split medians</strong> for expert consensus resolution. Sky-blue columns show live Expert Panel medians. Numbers in parentheses denote group Means.
+          </div>
+          <table id="summaryTable" class="sum-tbl"></table>
+        </div>
+      </div>
+
+      <!-- Live Expert Score Input Drawer -->
+      <div id="expertDrawer" class="expert-drawer">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <div>
+            <div style="font-size:12.5px; font-weight:700; color:#0369a1;">✎ กล่องกรอกคะแนน Expert (พลอตทันที)</div>
+            <div id="expActiveGroupLabel" style="font-size:11px; color:var(--muted);">กำลังกรอกของ: 1. Research Assistant</div>
+          </div>
+          <div class="exp-mode-seg" title="เลือกรูปแบบการแสดงผลกราฟ Expert">
+            <button id="btnModeCol" class="active">แยกคอลัมน์</button>
+            <button id="btnModeOvr">ซ้อนในกราฟ</button>
+          </div>
+        </div>
+
+        <!-- 5 Group Sheet Tabs -->
+        <div id="expTabs" class="exp-tabs"></div>
+
+        <!-- Visibility + Focus Pair -->
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding:5px 8px; border-radius:6px; background:#f0f9ff; border:1px solid #bae6fd; font-size:11.5px;">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700; color:#0369a1;">
+            <input type="checkbox" id="chkExpVisible" style="accent-color:#0284c7; width:14px; height:14px; margin:0;" />
+            <span>แสดงกราฟชุดนี้บน Dashboard</span>
+          </label>
+          <button id="btnFocusPair" class="exp-mini-btn primary" title="แสดงเฉพาะ Survey กลุ่มนี้ เทียบกับ Expert คู่กัน">🎯 เทียบเฉพาะกลุ่มนี้</button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="exp-toolbar">
+          <button id="btnExpDemo" class="exp-mini-btn" title="เติมชุดตัวเลขตัวอย่างเพื่อทดสอบ">ลองเติมตัวอย่าง</button>
+          <button id="btnExpCopySurvey" class="exp-mini-btn" title="คัดลอกคะแนนดิบจาก Survey ของกลุ่มนี้มาตั้งต้น">ดึงค่า Survey</button>
+          <button id="btnExpClear" class="exp-mini-btn" title="ล้างตัวเลขเฉพาะกลุ่มนี้">ล้างกลุ่มนี้</button>
+          <button id="btnExpExport" class="exp-mini-btn primary" style="margin-left:auto;" title="ดาวน์โหลดคะแนนและค่าสถิติของ Expert เป็นไฟล์ CSV">⬇ Export Expert CSV</button>
+        </div>
+
+        <div style="font-size:10.5px; color:var(--muted); margin-bottom:5px; line-height:1.35;">
+          พิมพ์ตัวเลข <strong>0–6</strong> คั่นด้วยเว้นวรรคหรือลูกน้ำ (เช่น <code>3 4 4 5</code> หรือ <code>3, 4, 5</code>) · กด <code>Enter</code> เลื่อนลง · วางหลายบรรทัดจาก Excel ได้ทันที
+        </div>
+
+        <!-- 20 Competency Input Rows -->
+        <div id="expertInputsList" class="exp-rows-scroll"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Source: BI-HUB Competency Survey (Clean Practitioner Cohort, n = 56) · ISCB Competency Framework v3.0 (2024) · Lloret-Llinares et al., Bioinformatics Advances (2025)</span>
+      <span>ใช้ Google Gemini ช่วยวิเคราะห์ข้อมูลและสร้างภาพประกอบ โดยคณะผู้วิจัยตรวจสอบความถูกต้องทั้งหมดแล้ว</span>
+    </div>
+  </div>
+
+  <div id="tooltip" class="hidden"></div>
+
+  <script>
+    const CF_META = [
+      { code: "A3", short: "Life Sciences", area: "Bioscience", domain: "core", full: "Work at depth in at least one technical area aligned with the life sciences", th: "ทำงานได้อย่างลึกซึ้งในด้านวิทยาศาสตร์ชีวภาพอย่างน้อยหนึ่งสาขา" },
+      { code: "B3", short: "Prepare Data", area: "Bioscience", domain: "core", full: "Prepare life science data for computational analysis", th: "เตรียมข้อมูลวิทยาศาสตร์ชีวภาพสำหรับการวิเคราะห์เชิงคอมพิวเตอร์" },
+      { code: "C3", short: "Scientific Discovery", area: "Bioscience", domain: "core", full: "Have a positive impact on scientific discovery through bioinformatics", th: "สร้างผลกระทบเชิงบวกต่อการค้นพบทางวิทยาศาสตร์ผ่านชีวสารสนเทศ" },
+      { code: "D3", short: "Data Science Methods", area: "Data Science", domain: "core", full: "Use data science methods suitable for the size and complexity of the data", th: "ใช้วิธีการทางวิทยาศาสตร์ข้อมูลที่เหมาะสมกับขนาดและความซับซ้อน" },
+      { code: "E3", short: "Data Management", area: "Data Science", domain: "core", full: "Manage own and others' data according to community standards and principles", th: "จัดการข้อมูลตามมาตรฐานและหลักการของชุมชนวิชาการ" },
+      { code: "F3", short: "Use Tools", area: "Data Science", domain: "core", full: "Make appropriate use of bioinformatics tools and resources", th: "เลือกใช้เครื่องมือและทรัพยากรทางชีวสารสนเทศได้อย่างเหมาะสม" },
+      { code: "G3", short: "Design Tools", area: "Computer Science", domain: "core", full: "Contribute effectively to the design and development of user-centric bioinformatics tools", th: "ออกแบบและพัฒนาเครื่องมือทางชีวสารสนเทศที่ตรงตามความต้องการผู้ใช้" },
+      { code: "H3", short: "Scripting", area: "Computer Science", domain: "core", full: "Make appropriate and efficient use of scripting and programming languages", th: "ใช้ภาษา scripting และการเขียนโปรแกรมได้อย่างเหมาะสมและมีประสิทธิภาพ" },
+      { code: "I3", short: "Infrastructure", area: "Computer Science", domain: "core", full: "Construct, manage and maintain bioinformatics computing infrastructure", th: "สร้าง จัดการ และดูแลโครงสร้างพื้นฐานสำหรับการประมวลผลข้อมูล" },
+      { code: "J3", short: "Ethics & Compliance", area: "Professional Conduct", domain: "core", full: "Comply with professional, ethical, legal and social standards and codes of conduct", th: "ปฏิบัติตามมาตรฐานวิชาชีพ จริยธรรม กฎหมาย และสังคม" },
+      { code: "K3", short: "Communication", area: "Professional Conduct", domain: "core", full: "Communicate meaningfully with a range of audiences - within and beyond your profession", th: "สื่อสารกับผู้ฟังที่หลากหลายได้อย่างมีความหมาย" },
+      { code: "L3", short: "Teamwork", area: "Professional Conduct", domain: "core", full: "Work effectively in teams to accomplish a common goal", th: "ทำงานเป็นทีมได้อย่างมีประสิทธิภาพเพื่อบรรลุเป้าหมายร่วมกัน" },
+      { code: "M3", short: "CPD", area: "Professional Conduct", domain: "core", full: "Engage in continuing professional development in bioinformatics", th: "พัฒนาตนเองอย่างต่อเนื่องในสาขาวิชาชีพชีวสารสนเทศ" },
+      { code: "N", short: "Manage Projects", area: "Core Facility (2025)", domain: "ext", full: "Manage projects effectively", th: "จัดการโครงการได้อย่างมีประสิทธิภาพ" },
+      { code: "O", short: "Manage Team", area: "Core Facility (2025)", domain: "ext", full: "Manage team members effectively", th: "บริหารจัดการสมาชิกในทีมได้อย่างมีประสิทธิภาพ" },
+      { code: "P", short: "Support Users", area: "Core Facility (2025)", domain: "ext", full: "Identify and support users' needs", th: "สามารถระบุและสนับสนุนความต้องการของผู้ใช้บริการได้" },
+      { code: "Q", short: "Collaborate", area: "Core Facility (2025)", domain: "ext", full: "Engage with users and other collaborators", th: "สามารถทำงานร่วมกับเพื่อนร่วมงานและผู้ร่วมวิจัยได้อย่างมีประสิทธิภาพ" },
+      { code: "R", short: "Provide Training", area: "Core Facility (2025)", domain: "ext", full: "Provide training in bioinformatics", th: "ให้การฝึกอบรมเทคนิคทางด้านชีวสารสนเทศได้" },
+      { code: "S", short: "Lead Core Facility", area: "Core Facility (2025)", domain: "ext", full: "Lead the bioinformatics core facility", th: "เป็นผู้นำศูนย์บริการชีวสารสนเทศ" },
+      { code: "T", short: "Entrepreneurship", area: "BI-HUB Addition", domain: "bihub", full: "Entrepreneurial mindset & innovation translation", th: "แนวคิดผู้ประกอบการและการต่อยอดนวัตกรรม" }
+    ];
+
+    const ISCB_2025 = [
+      { id: "s1", name: "Scientist I", color: "#0284c7", levels: [1,2,1,1,2,2,1,2,1,1,1,2,1,2,0,0,1,1,0,null] },
+      { id: "s2", name: "Scientist II", color: "#10b981", levels: [2,2,2,2,2,3,2,3,2,3,2,3,3,2,2,0,2,2,0,null] },
+      { id: "s3", name: "Scientist III", color: "#7c3aed", levels: [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,3,3,2,null] },
+      { id: "mgr", name: "Manager", color: "#e11d48", levels: [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,null] }
+    ];
+
+    const GROUPS = [
+      {
+        id: "1",
+        title: "1. Research Assistant",
+        th: "ผู้ช่วยนักวิจัย",
+        sub: "Sub-role: 1.1 (n = 10)",
+        iscbRole: "ISCB v3.0: Bioinf. researcher",
+        iscbGreen: [6,6,5,5,3,5,2,3,5,3,3,3,3],
+        iscbRed: null
+      },
+      {
+        id: "2",
+        title: "2. Researcher",
+        th: "นักวิจัย",
+        sub: "Sub-roles: 1.2–1.7, 3.4, 5.4 (n = 27)",
+        iscbRole: "ISCB v3.0: Bioinf. researcher",
+        iscbGreen: [6,6,5,5,3,5,2,3,5,3,3,3,3],
+        iscbRed: null
+      },
+      {
+        id: "3",
+        title: "3. Lecturer",
+        th: "อาจารย์",
+        sub: "Sub-roles: 2.1, 2.2 (n = 9)",
+        iscbRole: "ISCB v3.0: University lecturer",
+        iscbGreen: [4,2,6,6,3,6,3,3,2,3,3,3,3],
+        iscbRed: null
+      },
+      {
+        id: "4",
+        title: "4. Technical Support",
+        th: "สนับสนุนเทคนิค/บริการ",
+        sub: "Sub-roles: 4.3, 5.1, 5.3 (n = 6)",
+        iscbRole: "ISCB v3.0: Core facility scientist",
+        iscbGreen: [6,6,3,3,6,3,6,6,6,3,3,3,3],
+        iscbRed: null
+      },
+      {
+        id: "5",
+        title: "5. Computing Facility",
+        th: "ดูแลระบบและโครงสร้างพื้นฐาน",
+        sub: "Sub-roles: 3.1, 3.2 (n = 4, Clean)",
+        iscbRole: "ISCB v3.0: Infra. (★) & Soft. Dev. (◆)",
+        iscbGreen: [2,2,3,3,4,6,6,4,4,2,3,3,3],
+        iscbRed:   [2,2,3,3,3,6,6,6,6,2,3,3,3]
+      }
+    ];
+
+    const SURVEY_DATA = {
+      "1": [{"n":10,"vals":[1,2,3,3,3,3,4,4,5,5],"mean":3.3,"sd":1.25,"q1":3.0,"med":3.0,"q3":4.0,"wlo":2.0,"whi":5.0,"fliers":[1]},{"n":10,"vals":[0,2,3,3,3,3,4,4,4,5],"mean":3.1,"sd":1.37,"q1":3.0,"med":3.0,"q3":4.0,"wlo":2.0,"whi":5.0,"fliers":[0]},{"n":10,"vals":[1,2,2,3,3,3,4,4,5,5],"mean":3.2,"sd":1.32,"q1":2.25,"med":3.0,"q3":4.0,"wlo":1.0,"whi":5.0,"fliers":[]},{"n":10,"vals":[1,2,2,2,3,3,3,3,4,5],"mean":2.8,"sd":1.14,"q1":2.0,"med":3.0,"q3":3.0,"wlo":1.0,"whi":4.0,"fliers":[5]},{"n":10,"vals":[1,2,2,2,3,3,3,4,4,5],"mean":2.9,"sd":1.2,"q1":2.0,"med":3.0,"q3":3.75,"wlo":1.0,"whi":5.0,"fliers":[]},{"n":10,"vals":[0,2,2,3,3,3,3,4,4,4],"mean":2.8,"sd":1.23,"q1":2.25,"med":3.0,"q3":3.75,"wlo":0.0,"whi":4.0,"fliers":[]},{"n":10,"vals":[1,1,2,2,3,3,3,3,4,5],"mean":2.7,"sd":1.25,"q1":2.0,"med":3.0,"q3":3.0,"wlo":1.0,"whi":4.0,"fliers":[5]},{"n":10,"vals":[1,2,2,2,2,3,3,3,3,4],"mean":2.5,"sd":0.85,"q1":2.0,"med":2.5,"q3":3.0,"wlo":1.0,"whi":4.0,"fliers":[]},{"n":10,"vals":[0,1,2,2,3,3,3,3,4,4],"mean":2.5,"sd":1.27,"q1":2.0,"med":3.0,"q3":3.0,"wlo":1.0,"whi":4.0,"fliers":[0]},{"n":10,"vals":[1,2,2,3,3,3,3,4,4,5],"mean":3.0,"sd":1.15,"q1":2.25,"med":3.0,"q3":3.75,"wlo":1.0,"whi":5.0,"fliers":[]},{"n":10,"vals":[1,2,2,2,2,3,3,4,4,4],"mean":2.7,"sd":1.06,"q1":2.0,"med":2.5,"q3":3.75,"wlo":1.0,"whi":4.0,"fliers":[]},{"n":10,"vals":[1,2,2,2,3,3,3,5,5,6],"mean":3.2,"sd":1.62,"q1":2.0,"med":3.0,"q3":4.5,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":10,"vals":[1,2,2,3,3,3,3,4,4,6],"mean":3.1,"sd":1.37,"q1":2.25,"med":3.0,"q3":3.75,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":10,"vals":[2,2,2,3,3,3,4,4,5,5],"mean":3.3,"sd":1.16,"q1":2.25,"med":3.0,"q3":4.0,"wlo":2.0,"whi":5.0,"fliers":[]},{"n":10,"vals":[2,2,3,3,3,4,4,4,5,6],"mean":3.6,"sd":1.26,"q1":3.0,"med":3.5,"q3":4.0,"wlo":2.0,"whi":5.0,"fliers":[6]},{"n":10,"vals":[2,2,2,3,3,3,3,4,4,4],"mean":3.0,"sd":0.82,"q1":2.25,"med":3.0,"q3":3.75,"wlo":2.0,"whi":4.0,"fliers":[]},{"n":10,"vals":[2,3,3,3,3,5,5,5,5,6],"mean":4.0,"sd":1.33,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":10,"vals":[1,2,2,2,2,3,3,3,4,5],"mean":2.7,"sd":1.16,"q1":2.0,"med":2.5,"q3":3.0,"wlo":1.0,"whi":4.0,"fliers":[5]},{"n":10,"vals":[0,1,2,2,2,2,3,3,5,5],"mean":2.5,"sd":1.58,"q1":2.0,"med":2.0,"q3":3.0,"wlo":1.0,"whi":3.0,"fliers":[0,5,5]},{"n":10,"vals":[1,2,2,2,2,3,3,3,4,6],"mean":2.8,"sd":1.4,"q1":2.0,"med":2.5,"q3":3.0,"wlo":1.0,"whi":4.0,"fliers":[6]}],
+      "2": [{"n":27,"vals":[2,2,2,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6],"mean":4.59,"sd":1.31,"q1":4.0,"med":5.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[2,2,3,3,3,3,3,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6],"mean":4.52,"sd":1.28,"q1":3.5,"med":5.0,"q3":5.5,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[1,2,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,6,6,6,6,6],"mean":4.19,"sd":1.27,"q1":3.5,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[1]},{"n":27,"vals":[0,2,2,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6],"mean":4.04,"sd":1.45,"q1":3.0,"med":4.0,"q3":5.0,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,5,5,5,5,5,5,6,6,6,6,6],"mean":3.93,"sd":1.44,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[2,3,3,3,3,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6],"mean":4.63,"sd":1.04,"q1":4.0,"med":5.0,"q3":5.0,"wlo":3.0,"whi":6.0,"fliers":[2]},{"n":27,"vals":[2,2,3,3,3,3,3,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6],"mean":4.63,"sd":1.36,"q1":3.5,"med":5.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[2,2,3,3,3,3,3,3,3,3,3,3,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6],"mean":4.15,"sd":1.32,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[0,1,2,3,3,3,3,3,3,3,3,3,3,4,4,4,5,5,5,5,5,5,6,6,6,6,6],"mean":3.89,"sd":1.58,"q1":3.0,"med":4.0,"q3":5.0,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[1,2,2,2,2,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6],"mean":3.89,"sd":1.34,"q1":3.0,"med":4.0,"q3":5.0,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":26,"vals":[0,2,2,2,2,2,2,2,3,3,3,3,4,4,4,4,4,4,4,4,4,5,5,5,6,6],"mean":3.42,"sd":1.42,"q1":2.0,"med":4.0,"q3":4.0,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,6,6,6],"mean":3.78,"sd":1.22,"q1":3.0,"med":4.0,"q3":4.5,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[2,2,3,3,3,3,3,3,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6],"mean":4.52,"sd":1.37,"q1":3.0,"med":5.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[1,2,3,3,3,3,3,3,3,3,3,3,3,4,4,5,5,5,5,5,5,5,6,6,6,6,6],"mean":4.04,"sd":1.4,"q1":3.0,"med":4.0,"q3":5.0,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[0,2,2,2,2,3,3,3,3,3,3,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,6],"mean":3.89,"sd":1.45,"q1":3.0,"med":5.0,"q3":5.0,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[1,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6],"mean":3.96,"sd":1.19,"q1":3.0,"med":4.0,"q3":5.0,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6],"mean":4.15,"sd":1.23,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[0,1,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4,4,4,5,5,5,5,6,6,6,6],"mean":3.78,"sd":1.53,"q1":3.0,"med":4.0,"q3":5.0,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[0,0,1,2,2,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,6,6,6],"mean":3.63,"sd":1.71,"q1":2.5,"med":4.0,"q3":5.0,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":27,"vals":[0,0,0,2,2,2,2,3,3,3,3,3,3,3,3,3,3,4,4,4,4,5,5,6,6,6,6],"mean":3.26,"sd":1.72,"q1":2.5,"med":3.0,"q3":4.0,"wlo":2.0,"whi":6.0,"fliers":[0,0,0]}],
+      "3": [{"n":9,"vals":[2,3,3,4,4,5,6,6,6],"mean":4.33,"sd":1.5,"q1":3.0,"med":4.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,3,4,5,5,6],"mean":3.78,"sd":1.3,"q1":3.0,"med":3.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,4,4,5,5,6,6],"mean":4.22,"sd":1.39,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,4,4,4,5,5,6],"mean":4.0,"sd":1.22,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,3,5,5,6,6],"mean":4.0,"sd":1.5,"q1":3.0,"med":3.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,3,5,5,5,6],"mean":3.89,"sd":1.36,"q1":3.0,"med":3.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,4,5,6,6,6],"mean":4.22,"sd":1.56,"q1":3.0,"med":4.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,3,4,5,5,6],"mean":3.78,"sd":1.3,"q1":3.0,"med":3.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,2,3,3,4,4,5,6,6],"mean":3.89,"sd":1.54,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,4,4,5,5,5,6],"mean":4.11,"sd":1.27,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,2,3,4,4,5,5,6,6],"mean":4.11,"sd":1.54,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,4,5,5,6,6,6],"mean":4.44,"sd":1.51,"q1":3.0,"med":5.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,4,4,5,6,6,6],"mean":4.33,"sd":1.5,"q1":3.0,"med":4.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,4,4,5,6,6],"mean":4.0,"sd":1.41,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,4,5,5,6,6],"mean":4.11,"sd":1.45,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,5,6,6,6,6],"mean":4.44,"sd":1.67,"q1":3.0,"med":5.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,4,4,5,5,5,6],"mean":4.11,"sd":1.27,"q1":3.0,"med":4.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,3,3,3,5,6,6,6,6],"mean":4.44,"sd":1.67,"q1":3.0,"med":5.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,2,3,3,3,5,5,5,6],"mean":3.78,"sd":1.48,"q1":3.0,"med":3.0,"q3":5.0,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":9,"vals":[2,2,2,3,3,3,6,6,6],"mean":3.67,"sd":1.8,"q1":2.0,"med":3.0,"q3":6.0,"wlo":2.0,"whi":6.0,"fliers":[]}],
+      "4": [{"n":6,"vals":[2,3,3,3,3,4],"mean":3.0,"sd":0.63,"q1":3.0,"med":3.0,"q3":3.0,"wlo":3.0,"whi":3.0,"fliers":[2,4]},{"n":6,"vals":[1,1,3,3,4,5],"mean":2.83,"sd":1.6,"q1":1.5,"med":3.0,"q3":3.75,"wlo":1.0,"whi":5.0,"fliers":[]},{"n":6,"vals":[1,1,3,4,5,6],"mean":3.33,"sd":2.07,"q1":1.5,"med":3.5,"q3":4.75,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[1,2,4,4,5,5],"mean":3.5,"sd":1.64,"q1":2.5,"med":4.0,"q3":4.75,"wlo":1.0,"whi":5.0,"fliers":[]},{"n":6,"vals":[1,1,3,3,4,6],"mean":3.0,"sd":1.9,"q1":1.5,"med":3.0,"q3":3.75,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[1,3,3,3,3,4],"mean":2.83,"sd":0.98,"q1":3.0,"med":3.0,"q3":3.0,"wlo":3.0,"whi":3.0,"fliers":[1,4]},{"n":6,"vals":[0,4,4,4,5,6],"mean":3.83,"sd":2.04,"q1":4.0,"med":4.0,"q3":4.75,"wlo":4.0,"whi":5.0,"fliers":[0,6]},{"n":6,"vals":[0,2,3,4,4,5],"mean":3.0,"sd":1.79,"q1":2.25,"med":3.5,"q3":4.0,"wlo":0.0,"whi":5.0,"fliers":[]},{"n":6,"vals":[0,3,3,4,6,6],"mean":3.67,"sd":2.25,"q1":3.0,"med":3.5,"q3":5.5,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[1,2,3,3,3,3],"mean":2.5,"sd":0.84,"q1":2.25,"med":3.0,"q3":3.0,"wlo":2.0,"whi":3.0,"fliers":[1]},{"n":6,"vals":[2,3,3,4,5,6],"mean":3.83,"sd":1.47,"q1":3.0,"med":3.5,"q3":4.75,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[2,3,3,3,3,6],"mean":3.33,"sd":1.37,"q1":3.0,"med":3.0,"q3":3.0,"wlo":3.0,"whi":3.0,"fliers":[2,6]},{"n":6,"vals":[1,3,3,3,6,6],"mean":3.67,"sd":1.97,"q1":3.0,"med":3.0,"q3":5.25,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[1,4,4,5,5,6],"mean":4.17,"sd":1.72,"q1":4.0,"med":4.5,"q3":5.0,"wlo":4.0,"whi":6.0,"fliers":[1]},{"n":6,"vals":[3,3,3,5,5,6],"mean":4.17,"sd":1.33,"q1":3.0,"med":4.0,"q3":5.0,"wlo":3.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[3,3,3,4,4,5],"mean":3.67,"sd":0.82,"q1":3.0,"med":3.5,"q3":4.0,"wlo":3.0,"whi":5.0,"fliers":[]},{"n":6,"vals":[3,3,3,3,5,6],"mean":3.83,"sd":1.33,"q1":3.0,"med":3.0,"q3":4.5,"wlo":3.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[1,2,3,3,4,5],"mean":3.0,"sd":1.41,"q1":2.25,"med":3.0,"q3":3.75,"wlo":1.0,"whi":5.0,"fliers":[]},{"n":6,"vals":[1,3,3,3,5,6],"mean":3.5,"sd":1.76,"q1":3.0,"med":3.0,"q3":4.5,"wlo":1.0,"whi":6.0,"fliers":[]},{"n":6,"vals":[3,3,3,3,4,6],"mean":3.67,"sd":1.21,"q1":3.0,"med":3.0,"q3":3.75,"wlo":3.0,"whi":4.0,"fliers":[6]}],
+      "5": [{"n":4,"vals":[2,2,3,4],"mean":2.75,"sd":0.96,"q1":2.0,"med":2.5,"q3":3.25,"wlo":2.0,"whi":4.0,"fliers":[]},{"n":4,"vals":[3,3,3,4],"mean":3.25,"sd":0.5,"q1":3.0,"med":3.0,"q3":3.25,"wlo":3.0,"whi":3.0,"fliers":[4]},{"n":4,"vals":[2,2,3,4],"mean":2.75,"sd":0.96,"q1":2.0,"med":2.5,"q3":3.25,"wlo":2.0,"whi":4.0,"fliers":[]},{"n":4,"vals":[2,2,3,4],"mean":2.75,"sd":0.96,"q1":2.0,"med":2.5,"q3":3.25,"wlo":2.0,"whi":4.0,"fliers":[]},{"n":4,"vals":[2,3,5,5],"mean":3.75,"sd":1.5,"q1":2.75,"med":4.0,"q3":5.0,"wlo":2.0,"whi":5.0,"fliers":[]},{"n":4,"vals":[3,4,6,6],"mean":4.75,"sd":1.5,"q1":3.75,"med":5.0,"q3":6.0,"wlo":3.0,"whi":6.0,"fliers":[]},{"n":4,"vals":[1,3,3,6],"mean":3.25,"sd":2.06,"q1":2.5,"med":3.0,"q3":3.75,"wlo":1.0,"whi":3.0,"fliers":[6]},{"n":4,"vals":[0,3,6,6],"mean":3.75,"sd":2.87,"q1":2.25,"med":4.5,"q3":6.0,"wlo":0.0,"whi":6.0,"fliers":[]},{"n":4,"vals":[2,4,5,6],"mean":4.25,"sd":1.71,"q1":3.5,"med":4.5,"q3":5.25,"wlo":2.0,"whi":6.0,"fliers":[]},{"n":4,"vals":[3,4,4,4],"mean":3.75,"sd":0.5,"q1":3.75,"med":4.0,"q3":4.0,"wlo":4.0,"whi":4.0,"fliers":[3]},{"n":4,"vals":[4,4,4,4],"mean":4.0,"sd":0.0,"q1":4.0,"med":4.0,"q3":4.0,"wlo":4.0,"whi":4.0,"fliers":[]},{"n":4,"vals":[3,4,4,6],"mean":4.25,"sd":1.26,"q1":3.75,"med":4.0,"q3":4.5,"wlo":3.0,"whi":4.0,"fliers":[6]},{"n":4,"vals":[3,3,3,5],"mean":3.5,"sd":1.0,"q1":3.0,"med":3.0,"q3":3.5,"wlo":3.0,"whi":3.0,"fliers":[5]},{"n":4,"vals":[3,3,3,5],"mean":3.5,"sd":1.0,"q1":3.0,"med":3.0,"q3":3.5,"wlo":3.0,"whi":3.0,"fliers":[5]},{"n":4,"vals":[3,3,4,5],"mean":3.75,"sd":0.96,"q1":3.0,"med":3.5,"q3":4.25,"wlo":3.0,"whi":5.0,"fliers":[]},{"n":4,"vals":[3,4,5,6],"mean":4.5,"sd":1.29,"q1":3.75,"med":4.5,"q3":5.25,"wlo":3.0,"whi":6.0,"fliers":[]},{"n":4,"vals":[2,3,3,6],"mean":3.5,"sd":1.73,"q1":2.75,"med":3.0,"q3":3.75,"wlo":2.0,"whi":3.0,"fliers":[6]},{"n":4,"vals":[3,3,3,4],"mean":3.25,"sd":0.5,"q1":3.0,"med":3.0,"q3":3.25,"wlo":3.0,"whi":3.0,"fliers":[4]},{"n":4,"vals":[1,1,3,3],"mean":2.0,"sd":1.15,"q1":1.0,"med":2.0,"q3":3.0,"wlo":1.0,"whi":3.0,"fliers":[]},{"n":4,"vals":[2,3,3,4],"mean":3.0,"sd":0.82,"q1":2.75,"med":3.0,"q3":3.25,"wlo":2.0,"whi":4.0,"fliers":[]}]
+    };
+
+    const STORAGE_KEY = "bihub_expert_live_scores_v1";
+
+    function createEmptyExpertRaw() {
+      const obj = {};
+      GROUPS.forEach(g => { obj[g.id] = Array(20).fill(""); });
+      return obj;
+    }
+
+    function loadExpertRaw() {
+      const base = createEmptyExpertRaw();
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          GROUPS.forEach(g => {
+            if (Array.isArray(parsed[g.id]) && parsed[g.id].length === 20) {
+              base[g.id] = parsed[g.id].map(x => String(x || ""));
+            }
+          });
+        }
+      } catch (_) {}
+      return base;
+    }
+
+    function saveExpertRaw() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(expertRaw));
+      } catch (_) {}
+    }
+
+    const expertRaw = loadExpertRaw();
+
+    function quantileLinear(sorted, p) {
+      const idx = p * (sorted.length - 1);
+      const lo = Math.floor(idx);
+      const hi = Math.ceil(idx);
+      const frac = idx - lo;
+      return sorted[lo] * (1 - frac) + sorted[hi] * frac;
+    }
+
+    function parseAndComputeBoxplot(rawStr) {
+      const trimmed = String(rawStr || "").trim();
+      if (!trimmed) {
+        return { empty: true, invalid: false, badTokens: [], n: 0, vals: [], mean: 0, sd: 0, q1: 0, med: 0, q3: 0, wlo: 0, whi: 0, fliers: [] };
+      }
+      const tokens = trimmed.split(/[\s,;\/|]+/).filter(Boolean);
+      const vals = [];
+      const badTokens = [];
+      tokens.forEach(tok => {
+        const v = Number(tok);
+        if (!Number.isFinite(v) || v < 0 || v > 6) {
+          badTokens.push(tok);
+        } else {
+          vals.push(v);
+        }
+      });
+      if (vals.length === 0) {
+        return { empty: false, invalid: true, badTokens, n: 0, vals: [], mean: 0, sd: 0, q1: 0, med: 0, q3: 0, wlo: 0, whi: 0, fliers: [] };
+      }
+      vals.sort((a, b) => a - b);
+      const n = vals.length;
+      const q1 = +quantileLinear(vals, 0.25).toFixed(4);
+      const med = +quantileLinear(vals, 0.50).toFixed(4);
+      const q3 = +quantileLinear(vals, 0.75).toFixed(4);
+      const iqr = q3 - q1;
+      const loFence = q1 - 1.5 * iqr;
+      const hiFence = q3 + 1.5 * iqr;
+      const inliers = vals.filter(v => v >= loFence - 1e-9 && v <= hiFence + 1e-9);
+      const wlo = inliers.length ? inliers[0] : q1;
+      const whi = inliers.length ? inliers[inliers.length - 1] : q3;
+      const fliers = vals.filter(v => v < wlo - 1e-9 || v > whi + 1e-9);
+      const mean = vals.reduce((a, b) => a + b, 0) / n;
+      const sd = n > 1 ? Math.sqrt(vals.reduce((acc, v) => acc + (v - mean) ** 2, 0) / (n - 1)) : 0;
+      return { empty: false, invalid: badTokens.length > 0, badTokens, n, vals, mean, sd, q1, med, q3, wlo, whi, fliers };
+    }
+
+    function getExpertStatsForGroup(gid) {
+      return expertRaw[gid].map(s => parseAndComputeBoxplot(s));
+    }
+
+    function tabHasAnyData(gid) {
+      return expertRaw[gid].some(s => parseAndComputeBoxplot(s).n > 0);
+    }
+
+    const initialVisibleExp = new Set();
+    GROUPS.forEach(g => { if (tabHasAnyData(g.id)) initialVisibleExp.add(g.id); });
+
+    const state = {
+      groups: new Set(["1", "2", "3", "4", "5"]),
+      iscbV3: true,
+      stages2025: new Set(["s1", "s2", "s3", "mgr"]),
+      showMean: true,
+      showOutliers: true,
+      showMedBadge: true,
+      domain: "all",
+      view: "plot",
+      expDrawerOpen: true,
+      activeExpTab: "1",
+      expVisible: initialVisibleExp,
+      expMode: "column", // "column" | "overlay"
+      focusedCfIdx: null
+    };
+
+    const grpContainer = document.getElementById("groupCheckboxes");
+    GROUPS.forEach(g => {
+      const lbl = document.createElement("label");
+      lbl.className = "chk-card";
+      lbl.innerHTML = `
+        <input type="checkbox" data-gid="${g.id}" checked class="chk-group" />
+        <div style="line-height:1.25;">
+          <div style="font-weight:700; font-size:12px;">${g.title}</div>
+          <div style="font-size:10.5px; color:var(--muted);">${g.th} · ${g.sub.match(/n = \d+/)[0]}</div>
+        </div>
+      `;
+      grpContainer.appendChild(lbl);
+    });
+
+    const stgContainer = document.getElementById("stageCheckboxes");
+    ISCB_2025.forEach(st => {
+      const lbl = document.createElement("label");
+      lbl.style.cssText = "display:flex; align-items:center; gap:6px; cursor:pointer; font-size:11.5px; font-weight:600;";
+      lbl.innerHTML = `
+        <input type="checkbox" data-sid="${st.id}" checked class="chk-stage" style="accent-color:${st.color}; width:14px; height:14px; margin:0;" />
+        <span style="display:inline-block; width:10px; height:10px; border-radius:2px; background:${st.color};"></span>
+        <span>${st.name}</span>
+      `;
+      stgContainer.appendChild(lbl);
+    });
+
+    // Build 5 Expert Sheet Tabs + 20 Persistent Input Boxes (built ONCE so cursor focus never jumps)
+    const expTabsEl = document.getElementById("expTabs");
+    GROUPS.forEach(g => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "exp-tab";
+      btn.dataset.gid = g.id;
+      expTabsEl.appendChild(btn);
+    });
+
+    const expListEl = document.getElementById("expertInputsList");
+    CF_META.forEach((m, idx) => {
+      const row = document.createElement("div");
+      row.className = "exp-row" + (idx === 13 || idx === 19 ? " sep-top" : "");
+      row.innerHTML = `
+        <div class="exp-cf-lbl" title="${m.code}: ${m.full} (${m.th})">
+          <strong>${m.code}:</strong> <span style="color:var(--body)">${m.short}</span>
+        </div>
+        <input type="text" class="exp-input" id="exp-in-${idx}" data-cf="${idx}" placeholder="เช่น 3, 4, 4, 5" autocomplete="off" />
+        <div class="exp-stat-pill" id="exp-pill-${idx}">—</div>
+      `;
+      expListEl.appendChild(row);
+    });
+
+    function syncExpertInputBadges() {
+      const gid = state.activeExpTab;
+      const gObj = GROUPS.find(x => x.id === gid);
+      document.getElementById("expActiveGroupLabel").textContent = `กำลังกรอกของ: ${gObj.title} (${gObj.th})`;
+      document.getElementById("chkExpVisible").checked = state.expVisible.has(gid);
+      document.getElementById("btnModeCol").classList.toggle("active", state.expMode === "column");
+      document.getElementById("btnModeOvr").classList.toggle("active", state.expMode === "overlay");
+
+      expTabsEl.querySelectorAll(".exp-tab").forEach(btn => {
+        const bgid = btn.dataset.gid;
+        btn.classList.toggle("active", bgid === gid);
+        const hasD = tabHasAnyData(bgid);
+        btn.innerHTML = `Grp ${bgid}${hasD ? '<span class="dot" title="มีข้อมูลคะแนนแล้ว"></span>' : ''}`;
+      });
+
+      const stats = getExpertStatsForGroup(gid);
+      stats.forEach((st, idx) => {
+        const inp = document.getElementById(`exp-in-${idx}`);
+        const pill = document.getElementById(`exp-pill-${idx}`);
+        if (document.activeElement !== inp) {
+          inp.value = expertRaw[gid][idx];
+        }
+        inp.classList.toggle("invalid", st.invalid);
+        if (st.empty) {
+          pill.className = "exp-stat-pill";
+          pill.textContent = "—";
+          pill.title = "";
+        } else if (st.invalid && st.n === 0) {
+          pill.className = "exp-stat-pill err";
+          pill.textContent = "⚠ 0–6";
+          pill.title = `ค่าไม่ถูกต้อง (ต้องเป็นตัวเลข 0–6): ${st.badTokens.join(", ")}`;
+        } else {
+          const fmtMed = Number.isInteger(st.med) ? st.med : st.med.toFixed(2).replace(/0$/, "");
+          const isHalf = st.med % 1 !== 0;
+          pill.className = "exp-stat-pill " + (st.invalid ? "err" : (isHalf ? "half" : "ok"));
+          pill.textContent = st.invalid ? `⚠ M:${fmtMed}` : `M:${fmtMed} (${st.n})`;
+          pill.title = st.invalid
+            ? `พบคำที่ไม่อยู่ในช่วง 0–6 (${st.badTokens.join(", ")}) — คำนวณเฉพาะค่าที่ใช้ได้ n=${st.n}`
+            : `Median = ${fmtMed}, Mean = ${st.mean.toFixed(2)}, IQR = ${st.q1}–${st.q3} (n = ${st.n})`;
+        }
+      });
+    }
+
+    function syncCheckboxesFromState() {
+      document.querySelectorAll(".chk-group").forEach(el => {
+        el.checked = state.groups.has(el.dataset.gid);
+      });
+      document.getElementById("chkISCBv3").checked = state.iscbV3;
+      document.querySelectorAll(".chk-stage").forEach(el => {
+        el.checked = state.stages2025.has(el.dataset.sid);
+      });
+      const allSt = document.getElementById("chkISCB2025All");
+      allSt.checked = state.stages2025.size === ISCB_2025.length;
+      allSt.indeterminate = state.stages2025.size > 0 && state.stages2025.size < ISCB_2025.length;
+
+      document.getElementById("expertDrawer").classList.toggle("hidden", !state.expDrawerOpen);
+      document.getElementById("btnToggleExpert").classList.toggle("active", state.expDrawerOpen);
+      syncExpertInputBadges();
+    }
+
+    function getFilteredCFIndices() {
+      const indices = [];
+      for (let i = 0; i < 20; i++) {
+        const m = CF_META[i];
+        if (state.domain === "core" && m.domain !== "core") continue;
+        if (state.domain === "ext" && m.domain !== "ext") continue;
+        if (state.domain === "bihub" && m.domain !== "bihub") continue;
+        if (state.domain === "half") {
+          const activeGids = Array.from(state.groups);
+          const survHalf = activeGids.some(gid => SURVEY_DATA[gid][i].med % 1 !== 0);
+          const expHalf = Array.from(state.expVisible).some(gid => {
+            const st = parseAndComputeBoxplot(expertRaw[gid][i]);
+            return st.n > 0 && st.med % 1 !== 0;
+          });
+          if (!survHalf && !expHalf) continue;
+        }
+        indices.push(i);
+      }
+      return indices;
+    }
+
+    function starPoints(cx, cy, R) {
+      const pts = [];
+      for (let k = 0; k < 10; k++) {
+        const r = k % 2 === 0 ? R : R * 0.42;
+        const ang = -Math.PI / 2 + (k * Math.PI) / 5;
+        pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+      }
+      return pts.join(" ");
+    }
+
+    function diamondPoints(cx, cy, R) {
+      return `${cx},${cy - R} ${cx + R},${cy} ${cx},${cy + R} ${cx - R},${cy}`;
+    }
+
+    function setRowHighlight(cfIdx, on) {
+      if (cfIdx === null || cfIdx === undefined) return;
+      const hl = document.getElementById(`row-hl-${cfIdx}`);
+      if (hl) hl.classList.toggle("active", on);
+    }
+
+    function drawSingleBox(px, boxY, bh, d, boxFill, boxStroke, medColor = "#dc141e") {
+      let s = "";
+      const capH = 3.8;
+      const xq1 = px(d.q1), xq3 = px(d.q3);
+      const xwlo = px(d.wlo), xwhi = px(d.whi);
+      const xmed = px(d.med), xmean = px(d.mean);
+
+      s += `<line x1="${xq1.toFixed(1)}" y1="${boxY}" x2="${xwlo.toFixed(1)}" y2="${boxY}" stroke="${boxStroke}" stroke-width="1.1"/>`;
+      s += `<line x1="${xq3.toFixed(1)}" y1="${boxY}" x2="${xwhi.toFixed(1)}" y2="${boxY}" stroke="${boxStroke}" stroke-width="1.1"/>`;
+      s += `<line x1="${xwlo.toFixed(1)}" y1="${boxY - capH}" x2="${xwlo.toFixed(1)}" y2="${boxY + capH}" stroke="${boxStroke}" stroke-width="1.1"/>`;
+      s += `<line x1="${xwhi.toFixed(1)}" y1="${boxY - capH}" x2="${xwhi.toFixed(1)}" y2="${boxY + capH}" stroke="${boxStroke}" stroke-width="1.1"/>`;
+
+      s += `<rect x="${xq1.toFixed(1)}" y="${(boxY - bh / 2).toFixed(1)}" width="${Math.max(1.6, xq3 - xq1).toFixed(1)}" height="${bh}" fill="${boxFill}" stroke="${boxStroke}" stroke-width="0.95" rx="1.2"/>`;
+
+      const medHalf = bh * 0.68;
+      s += `<line x1="${xmed.toFixed(1)}" y1="${(boxY - medHalf).toFixed(1)}" x2="${xmed.toFixed(1)}" y2="${(boxY + medHalf).toFixed(1)}" stroke="${medColor}" stroke-width="3.2"/>`;
+
+      if (state.showOutliers && d.fliers.length > 0) {
+        d.fliers.forEach(fl => {
+          s += `<circle cx="${px(fl).toFixed(1)}" cy="${boxY}" r="2.6" fill="none" stroke="${boxStroke}" stroke-width="1"/>`;
+        });
+      }
+      if (state.showMean) {
+        s += `<circle cx="${xmean.toFixed(1)}" cy="${boxY}" r="3.3" fill="#ffffff" stroke="#0f172a" stroke-width="1.15"/>`;
+      }
+      return s;
+    }
+
+    function buildPlotColumns() {
+      const cols = [];
+      if (state.expMode === "column") {
+        GROUPS.forEach(g => {
+          if (state.groups.has(g.id)) {
+            cols.push({ kind: "survey", gid: g.id, g });
+          }
+          if (state.expVisible.has(g.id)) {
+            cols.push({ kind: "expert", gid: g.id, g, expStats: getExpertStatsForGroup(g.id) });
+          }
+        });
+      } else {
+        // Overlay mode: draw inside each group column
+        GROUPS.forEach(g => {
+          const hasSurv = state.groups.has(g.id);
+          const hasExp = state.expVisible.has(g.id);
+          if (hasSurv || hasExp) {
+            cols.push({
+              kind: "overlay",
+              gid: g.id,
+              g,
+              hasSurv,
+              hasExp,
+              expStats: hasExp ? getExpertStatsForGroup(g.id) : null
+            });
+          }
+        });
+      }
+      return cols;
+    }
+
+    function renderPlots() {
+      const grid = document.getElementById("chartsGrid");
+      const cols = buildPlotColumns();
+      const cfIdxs = getFilteredCFIndices();
+
+      if (cols.length === 0) {
+        grid.innerHTML = `<div style="padding:48px; text-align:center; color:var(--muted);">กรุณาเลือกกลุ่มอาชีพอย่างน้อย 1 กลุ่ม หรือติ๊กแสดงกราฟ Expert เพื่อแสดงผล</div>`;
+        return;
+      }
+      if (cfIdxs.length === 0) {
+        grid.innerHTML = `<div style="padding:48px; text-align:center; color:var(--muted);">ไม่มีข้อสมรรถนะที่ตรงกับตัวกรองในกลุ่มอาชีพที่เลือก</div>`;
+        return;
+      }
+
+      const activeStages = ISCB_2025.filter(s => state.stages2025.has(s.id));
+      const S = activeStages.length;
+      const N = cols.length;
+      const M = cfIdxs.length;
+      const anyDualOverlay = cols.some(c => c.kind === "overlay" && c.hasSurv && c.hasExp);
+
+      // Exact 1:1 CSS pixel geometry inside a single unified SVG
+      const baseRowH = S === 0 ? 34 : (26 + S * 6);
+      const rowH = anyDualOverlay ? baseRowH + 16 : baseRowH;
+      const headerH = 62;
+      const footerH = 42;
+      const topY = headerH;
+      const plotH = M * rowH;
+      const botY = topY + plotH;
+      const svgH = headerH + plotH + footerH;
+
+      const yAxisW = 178;
+      const colGap = 18;
+      const rightPad = 10;
+      const badgeW = state.showMedBadge ? 34 : 0;
+
+      const plotViewEl = document.getElementById("plotView");
+      const containerW = Math.max(340, (plotViewEl ? plotViewEl.clientWidth - 32 : 0) || 960);
+      const availForCols = containerW - yAxisW - rightPad - (N - 1) * colGap;
+      const colW = Math.max(214, Math.min(450, Math.floor(availForCols / N)));
+      const plotW = colW - badgeW;
+      const totalW = yAxisW + N * colW + (N - 1) * colGap + rightPad;
+
+      let svg = `<svg width="${totalW}" height="${svgH}" viewBox="0 0 ${totalW} ${svgH}" style="display:block; max-width:none; font-family:inherit;">`;
+
+      // Left Y-axis column header
+      svg += `<text x="${yAxisW - 10}" y="${headerH - 12}" text-anchor="end" font-size="11" font-weight="700" fill="#71717a" letter-spacing="0.03em">COMPETENCY (CF)</text>`;
+
+      // Full-width row bands & hover highlight
+      cfIdxs.forEach((cfIdx, rIdx) => {
+        const y0 = topY + rIdx * rowH;
+        let baseBand = "transparent";
+        if (cfIdx >= 13 && cfIdx <= 18) baseBand = "rgba(60, 84, 136, 0.035)";
+        else if (cfIdx === 19) baseBand = "rgba(113, 113, 122, 0.055)";
+        else if (rIdx % 2 === 1) baseBand = "rgba(24, 24, 27, 0.02)";
+        svg += `<rect x="4" y="${y0}" width="${totalW - 8}" height="${rowH}" fill="${baseBand}" rx="3"/>`;
+        svg += `<rect id="row-hl-${cfIdx}" class="svg-row-hover${state.focusedCfIdx === cfIdx ? ' active' : ''}" x="4" y="${y0}" width="${totalW - 8}" height="${rowH}" fill="rgba(2, 132, 199, 0.085)" rx="3"/>`;
+      });
+
+      // Y-axis horizontal guide lines + captions + left-spine ticks
+      cfIdxs.forEach((cfIdx, rIdx) => {
+        const m = CF_META[cfIdx];
+        const y0 = topY + rIdx * rowH;
+        const yMid = y0 + rowH / 2;
+
+        if (rIdx > 0) {
+          const isSep = (cfIdx === 13 || cfIdx === 19) && state.domain === "all";
+          svg += `<line x1="8" y1="${y0}" x2="${yAxisW}" y2="${y0}" stroke="${isSep ? '#64748b' : '#eceae4'}" stroke-width="${isSep ? 1.1 : 0.8}" ${isSep ? 'stroke-dasharray="4,2"' : ''}/>`;
+        }
+
+        svg += `<line x1="${yAxisW - 5}" y1="${yMid}" x2="${yAxisW}" y2="${yMid}" stroke="#18181b" stroke-width="1"/>`;
+        svg += `<text x="${yAxisW - 9}" y="${yMid}" text-anchor="end" dominant-baseline="central" font-size="12" fill="#18181b">
+          <tspan font-weight="700">${m.code}:</tspan> <tspan fill="#3f3f46">${m.short}</tspan>
+        </text>`;
+        svg += `<rect x="4" y="${y0}" width="${yAxisW - 4}" height="${rowH}" fill="transparent" style="cursor:pointer;" class="yaxis-hit" data-cf="${cfIdx}"/>`;
+      });
+
+      // Subplots (Survey, Expert Column, or Overlay)
+      cols.forEach((col, cIdx) => {
+        const g = col.g;
+        const x0 = yAxisW + cIdx * (colW + colGap);
+        const px = val => x0 + ((val - (-0.35)) / 6.70) * plotW;
+        const hdrCx = x0 + plotW / 2;
+        const isExpCol = col.kind === "expert";
+
+        // Column Header
+        if (isExpCol) {
+          const filledCount = col.expStats.filter(x => x.n > 0).length;
+          svg += `<text x="${hdrCx}" y="17" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#0369a1">★ Expert: Grp ${g.id}</text>`;
+          svg += `<text x="${hdrCx}" y="33" text-anchor="middle" font-size="11" fill="#0284c7" font-weight="600">${g.th} · กรอกแล้ว ${filledCount}/20 ข้อ</text>`;
+          if (state.iscbV3) {
+            svg += `<text x="${hdrCx}" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">${g.iscbRole}</text>`;
+          }
+        } else {
+          const hdrSuffix = (col.kind === "overlay" && col.hasExp) ? " + ★ Expert" : "";
+          svg += `<text x="${hdrCx}" y="17" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#18181b">${g.title}${hdrSuffix}</text>`;
+          svg += `<text x="${hdrCx}" y="33" text-anchor="middle" font-size="11" fill="#71717a">${g.sub}</text>`;
+          if (state.iscbV3) {
+            svg += `<text x="${hdrCx}" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">${g.iscbRole}</text>`;
+          }
+        }
+
+        // Plot area background
+        svg += `<rect x="${x0}" y="${topY}" width="${plotW}" height="${plotH}" fill="${isExpCol ? '#f8fcff' : '#ffffff'}"/>`;
+
+        // Row shading & horizontal gridlines inside subplot
+        cfIdxs.forEach((cfIdx, rIdx) => {
+          const y0 = topY + rIdx * rowH;
+          let rowFill = "transparent";
+          if (cfIdx >= 13 && cfIdx <= 18) rowFill = "rgba(60, 84, 136, 0.055)";
+          else if (cfIdx === 19) rowFill = "rgba(113, 113, 122, 0.08)";
+          else if (rIdx % 2 === 1) rowFill = isExpCol ? "rgba(2, 132, 199, 0.035)" : "#faf9f6";
+          if (rowFill !== "transparent") {
+            svg += `<rect x="${x0}" y="${y0}" width="${plotW}" height="${rowH}" fill="${rowFill}"/>`;
+          }
+          if (rIdx > 0) {
+            const isSep = (cfIdx === 13 || cfIdx === 19) && state.domain === "all";
+            svg += `<line x1="${x0}" y1="${y0}" x2="${x0 + plotW}" y2="${y0}" stroke="${isSep ? '#64748b' : '#e5e7eb'}" stroke-width="${isSep ? 1.15 : 0.75}" ${isSep ? 'stroke-dasharray="4,2"' : ''}/>`;
+          }
+        });
+
+        // Vertical gridlines & bottom X-axis ticks (0..6)
+        for (let lv = 0; lv <= 6; lv++) {
+          const gx = px(lv);
+          svg += `<line x1="${gx.toFixed(1)}" y1="${topY}" x2="${gx.toFixed(1)}" y2="${botY}" stroke="#cbd5e1" stroke-width="0.75" stroke-dasharray="3,2"/>`;
+          svg += `<line x1="${gx.toFixed(1)}" y1="${botY}" x2="${gx.toFixed(1)}" y2="${botY + 4.5}" stroke="#18181b" stroke-width="0.9"/>`;
+          svg += `<text x="${gx.toFixed(1)}" y="${botY + 16}" text-anchor="middle" font-size="10.5" fill="#18181b">${lv}</text>`;
+        }
+        svg += `<text x="${hdrCx}" y="${botY + 33}" text-anchor="middle" font-size="10.5" fill="#52525b">Competency Level (0 = None → 6 = Evaluate)</text>`;
+
+        // Crisp subplot frame
+        svg += `<rect x="${x0}" y="${topY}" width="${plotW}" height="${plotH}" fill="none" stroke="${isExpCol ? '#0284c7' : '#334155'}" stroke-width="${isExpCol ? 1.3 : 1}"/>`;
+
+        // If Expert column has zero data yet, show subtle watermark prompt
+        if (isExpCol && !col.expStats.some(x => x.n > 0)) {
+          svg += `<text x="${hdrCx}" y="${topY + Math.min(95, plotH / 2)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0284c7" opacity="0.75">พิมพ์คะแนน 0–6 ในกล่องด้านขวา</text>`;
+          svg += `<text x="${hdrCx}" y="${topY + Math.min(95, plotH / 2) + 16}" text-anchor="middle" font-size="10.5" fill="#64748b">ระบบจะพลอต Boxplot ทันทีที่พิมพ์</text>`;
+        }
+
+        // Draw boxplots + benchmarks per competency row
+        cfIdxs.forEach((cfIdx, rIdx) => {
+          const y0 = topY + rIdx * rowH;
+          const isDual = col.kind === "overlay" && col.hasSurv && col.hasExp;
+
+          const survY = isDual ? y0 + 11.5 : (S > 0 ? y0 + 15.0 : y0 + rowH / 2);
+          const expY  = isDual ? y0 + 27.0 : (S > 0 ? y0 + 15.0 : y0 + rowH / 2);
+          const bh    = isDual ? 11.2 : 13.5;
+          const stageBaseY = anyDualOverlay ? y0 + 38.5 : y0 + 26.5;
+
+          // 1) Draw Survey Boxplot (if applicable)
+          if (col.kind === "survey" || (col.kind === "overlay" && col.hasSurv)) {
+            const d = SURVEY_DATA[g.id][cfIdx];
+            svg += drawSingleBox(px, survY, bh, d, "#e1812c", "#334155");
+            if (state.showMedBadge) {
+              const isHalf = d.med % 1 !== 0;
+              const bx = x0 + plotW + 4;
+              svg += `<rect x="${bx}" y="${(survY - 7).toFixed(1)}" width="28" height="14" rx="3.5" fill="${isHalf ? '#fef3c7' : '#fee2e2'}"/>`;
+              svg += `<text x="${bx + 14}" y="${survY}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" fill="${isHalf ? '#b45309' : '#b91c1c'}">${d.med}</text>`;
+            }
+          }
+
+          // 2) Draw Live Expert Boxplot (if applicable and n > 0)
+          if (isExpCol || (col.kind === "overlay" && col.hasExp)) {
+            const ed = col.expStats[cfIdx];
+            if (ed && ed.n > 0) {
+              svg += drawSingleBox(px, expY, bh, ed, "#bae6fd", "#0284c7", "#0038b8");
+              if (state.showMedBadge) {
+                const isHalf = ed.med % 1 !== 0;
+                const fmtMed = Number.isInteger(ed.med) ? ed.med : ed.med.toFixed(2).replace(/0$/, "");
+                const bx = x0 + plotW + 4;
+                svg += `<rect x="${bx}" y="${(expY - 7).toFixed(1)}" width="28" height="14" rx="3.5" fill="${isHalf ? '#fef3c7' : '#dbeafe'}" stroke="${isHalf ? '#f59e0b' : '#93c5fd'}" stroke-width="0.6"/>`;
+                svg += `<text x="${bx + 14}" y="${expY}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" fill="${isHalf ? '#b45309' : '#0038b8'}">${fmtMed}</text>`;
+              }
+            } else if (isExpCol && state.showMedBadge) {
+              const bx = x0 + plotW + 4;
+              svg += `<text x="${bx + 14}" y="${expY}" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#cbd5e1">—</text>`;
+            }
+          }
+
+          // 3) ISCB v3.0 Star / Diamond (A3..M3)
+          if (state.iscbV3 && cfIdx < 13) {
+            const starY = isDual ? (survY + expY) / 2 : (isExpCol ? expY : survY);
+            const gv = g.iscbGreen ? g.iscbGreen[cfIdx] : null;
+            const rv = g.iscbRed ? g.iscbRed[cfIdx] : null;
+            if (gv !== null && rv !== null) {
+              if (gv === rv) {
+                svg += `<polygon points="${starPoints(px(gv) - 4.5, starY, 6.5)}" fill="#2ca02c" stroke="#006400" stroke-width="0.8"/>`;
+                svg += `<polygon points="${diamondPoints(px(rv) + 4.5, starY, 5.2)}" fill="#d62728" stroke="#8b0000" stroke-width="0.8"/>`;
+              } else {
+                svg += `<polygon points="${starPoints(px(gv), starY, 6.8)}" fill="#2ca02c" stroke="#006400" stroke-width="0.8"/>`;
+                svg += `<polygon points="${diamondPoints(px(rv), starY, 5.5)}" fill="#d62728" stroke="#8b0000" stroke-width="0.8"/>`;
+              }
+            } else if (gv !== null) {
+              svg += `<polygon points="${starPoints(px(gv), starY, 6.8)}" fill="#2ca02c" stroke="#006400" stroke-width="0.8"/>`;
+            } else if (rv !== null) {
+              svg += `<polygon points="${diamondPoints(px(rv), starY, 5.5)}" fill="#d62728" stroke="#8b0000" stroke-width="0.8"/>`;
+            }
+          }
+
+          // 4) ISCB 2025 Career Stage Colored Bars
+          if (S > 0) {
+            activeStages.forEach((st, sIdx) => {
+              const lv = st.levels[cfIdx];
+              if (lv === null) return;
+              const sy = stageBaseY + sIdx * 5.0;
+              let xs, xe;
+              if (lv === 0) { xs = px(-0.14); xe = px(0.14); }
+              else if (lv === 1) { xs = px(1.0); xe = px(2.0); }
+              else if (lv === 2) { xs = px(3.0); xe = px(4.0); }
+              else { xs = px(5.0); xe = px(6.0); }
+              svg += `<rect x="${xs.toFixed(1)}" y="${sy.toFixed(1)}" width="${Math.max(3.2, xe - xs).toFixed(1)}" height="3.4" rx="1" fill="${st.color}"/>`;
+            });
+          }
+
+          // Invisible hover hit-target (clicking also focuses that competency's Expert input box!)
+          svg += `<rect x="${x0}" y="${y0}" width="${colW}" height="${rowH}" fill="transparent" style="cursor:pointer;" class="row-hit" data-kind="${col.kind}" data-gid="${g.id}" data-cf="${cfIdx}"/>`;
+        });
+      });
+
+      svg += `</svg>`;
+      grid.innerHTML = svg;
+
+      grid.querySelectorAll(".row-hit").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          setRowHighlight(e.target.dataset.cf, true);
+          onRowHover(e);
+        });
+        el.addEventListener("mousemove", onRowMove);
+        el.addEventListener("mouseleave", e => {
+          if (String(state.focusedCfIdx) !== String(e.target.dataset.cf)) {
+            setRowHighlight(e.target.dataset.cf, false);
+          }
+          document.getElementById("tooltip").classList.add("hidden");
+        });
+        el.addEventListener("click", e => {
+          const cfIdx = parseInt(e.target.dataset.cf, 10);
+          const gid = e.target.dataset.gid;
+          if (!state.expDrawerOpen) {
+            state.expDrawerOpen = true;
+            syncCheckboxesFromState();
+          }
+          if (state.activeExpTab !== gid) {
+            state.activeExpTab = gid;
+            syncExpertInputBadges();
+          }
+          const inp = document.getElementById(`exp-in-${cfIdx}`);
+          if (inp) { inp.focus(); inp.select(); }
+        });
+      });
+
+      grid.querySelectorAll(".yaxis-hit").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          setRowHighlight(e.target.dataset.cf, true);
+          onYAxisHover(e);
+        });
+        el.addEventListener("mousemove", onRowMove);
+        el.addEventListener("mouseleave", e => {
+          if (String(state.focusedCfIdx) !== String(e.target.dataset.cf)) {
+            setRowHighlight(e.target.dataset.cf, false);
+          }
+          document.getElementById("tooltip").classList.add("hidden");
+        });
+        el.addEventListener("click", e => {
+          const cfIdx = parseInt(e.target.dataset.cf, 10);
+          const inp = document.getElementById(`exp-in-${cfIdx}`);
+          if (inp && state.expDrawerOpen) { inp.focus(); inp.select(); }
+        });
+      });
+    }
+
+    function onYAxisHover(e) {
+      const cfIdx = parseInt(e.target.dataset.cf, 10);
+      const m = CF_META[cfIdx];
+      const activeGroups = GROUPS.filter(g => state.groups.has(g.id));
+      const expRows = GROUPS.filter(g => state.expVisible.has(g.id)).map(g => {
+        const st = parseAndComputeBoxplot(expertRaw[g.id][cfIdx]);
+        return st.n > 0 ? `<span style="color:#0369a1; font-weight:600;">★ Expert Grp ${g.id}</span><strong style="color:#0369a1;">${st.med} <span style="font-weight:400; color:var(--muted); font-size:10.5px;">(n=${st.n})</span></strong>` : "";
+      }).filter(Boolean).join("");
+
+      const tt = document.getElementById("tooltip");
+      tt.innerHTML = `
+        <div style="font-weight:700; color:var(--crimson); margin-bottom:2px;">${m.code}: ${m.short} <span style="font-weight:400; color:var(--muted);">(${m.area})</span></div>
+        <div style="font-size:11.5px; line-height:1.3;">${m.full}</div>
+        <div style="font-size:11px; color:var(--muted); padding-bottom:5px; margin-bottom:5px; border-bottom:1px solid #e5e7eb;">${m.th}</div>
+        <div style="font-weight:600; font-size:11px; margin-bottom:3px;">Medians across active columns:</div>
+        <div style="display:grid; grid-template-columns:1fr auto; gap:2px 12px; font-size:11.5px;">
+          ${activeGroups.map(g => {
+            const d = SURVEY_DATA[g.id][cfIdx];
+            return `<span>${g.title}</span><strong style="color:${d.med % 1 !== 0 ? '#b45309' : '#dc141e'};">${d.med} <span style="font-weight:400; color:var(--muted); font-size:10.5px;">(μ=${d.mean.toFixed(2)})</span></strong>`;
+          }).join("")}
+          ${expRows}
+        </div>
+        <div style="margin-top:5px; font-size:10px; color:#0284c7;">คลิกที่แถวเพื่อกระโดดไปช่องกรอกคะแนนข้อ ${m.code}</div>
+      `;
+      tt.classList.remove("hidden");
+      onRowMove(e);
+    }
+
+    function renderSummaryTable() {
+      const tbl = document.getElementById("summaryTable");
+      const activeGroups = GROUPS.filter(g => state.groups.has(g.id));
+      const expGroups = GROUPS.filter(g => state.expVisible.has(g.id));
+      const cfIdxs = getFilteredCFIndices();
+
+      let h = `<thead><tr>
+        <th>CF</th>
+        <th>Competency Description</th>`;
+      GROUPS.forEach(g => {
+        if (state.groups.has(g.id)) {
+          h += `<th style="text-align:center;">${g.title}<br/><span style="font-weight:400; font-size:11px; color:var(--muted);">${g.sub.match(/n = \d+/)[0]}</span></th>`;
+        }
+        if (state.expVisible.has(g.id)) {
+          h += `<th style="text-align:center; background:#e0f2fe; color:#0369a1;">★ Expert: Grp ${g.id}<br/><span style="font-weight:400; font-size:11px;">Live Input</span></th>`;
+        }
+      });
+      if (state.stages2025.size > 0) {
+        h += `<th style="text-align:center;">ISCB 2025 (0–6 Span)<br/><span style="font-weight:400; font-size:11px; color:var(--muted);">Sci I / II / III / Mgr</span></th>`;
+      }
+      h += `</tr></thead><tbody>`;
+
+      cfIdxs.forEach(i => {
+        const m = CF_META[i];
+        h += `<tr>
+          <td style="font-weight:700; white-space:nowrap;">${m.code}</td>
+          <td>
+            <div style="font-weight:600;">${m.short} <span style="font-weight:400; font-size:11px; color:var(--muted);">(${m.area})</span></div>
+            <div style="font-size:11.5px; color:var(--muted);">${m.th}</div>
+          </td>`;
+        GROUPS.forEach(g => {
+          if (state.groups.has(g.id)) {
+            const d = SURVEY_DATA[g.id][i];
+            const cls = d.med % 1 !== 0 ? "half-cell" : "";
+            h += `<td class="${cls}" style="text-align:center; font-weight:700;">${d.med} <span style="font-weight:400; font-size:11px; color:var(--muted);">(${d.mean.toFixed(2)})</span></td>`;
+          }
+          if (state.expVisible.has(g.id)) {
+            const ed = parseAndComputeBoxplot(expertRaw[g.id][i]);
+            if (ed.n > 0) {
+              const cls = ed.med % 1 !== 0 ? "half-cell" : "";
+              const fmtMed = Number.isInteger(ed.med) ? ed.med : ed.med.toFixed(2).replace(/0$/, "");
+              h += `<td class="${cls}" style="text-align:center; font-weight:700; color:#0369a1; background:${ed.med % 1 !== 0 ? '' : '#f0f9ff'};">${fmtMed} <span style="font-weight:400; font-size:11px; color:#0284c7;">(${ed.mean.toFixed(2)}, n=${ed.n})</span></td>`;
+            } else {
+              h += `<td style="text-align:center; color:#94a3b8; background:#f8fcff;">—</td>`;
+            }
+          }
+        });
+        if (state.stages2025.size > 0) {
+          const mapSpan = lv => lv === null ? "—" : (lv === 0 ? "0" : `${lv*2 - 1}–${lv*2}`);
+          h += `<td style="text-align:center; font-family:monospace; font-size:11.5px; color:var(--muted);">${ISCB_2025.map(s => mapSpan(s.levels[i])).join(" / ")}</td>`;
+        }
+        h += `</tr>`;
+      });
+      h += `</tbody>`;
+      tbl.innerHTML = h;
+    }
+
+    function onRowHover(e) {
+      const kind = e.target.dataset.kind;
+      const gid = e.target.dataset.gid;
+      const cfIdx = parseInt(e.target.dataset.cf, 10);
+      const g = GROUPS.find(x => x.id === gid);
+      const m = CF_META[cfIdx];
+      const sd = SURVEY_DATA[gid][cfIdx];
+      const ed = state.expVisible.has(gid) ? parseAndComputeBoxplot(expertRaw[gid][cfIdx]) : null;
+      const gv = cfIdx < 13 && g.iscbGreen ? g.iscbGreen[cfIdx] : null;
+      const rv = cfIdx < 13 && g.iscbRed ? g.iscbRed[cfIdx] : null;
+      const mapSpan = lv => lv === null ? "N/A" : (lv === 0 ? "0 (None)" : `Lv ${lv} → [${lv*2 - 1}–${lv*2}]`);
+
+      let statsHtml = "";
+      if (kind === "expert") {
+        if (ed && ed.n > 0) {
+          statsHtml = `
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px 10px;">
+              <div><span style="color:var(--muted);">Expert Med:</span> <strong style="color:#0038b8;">${ed.med}</strong></div>
+              <div><span style="color:var(--muted);">Mean ± SD:</span> <strong>${ed.mean.toFixed(2)} ± ${ed.sd.toFixed(2)}</strong></div>
+              <div><span style="color:var(--muted);">IQR (Q1–Q3):</span> <strong>${ed.q1} – ${ed.q3}</strong></div>
+              <div><span style="color:var(--muted);">Experts:</span> <strong>n = ${ed.n}</strong></div>
+            </div>
+            <div style="font-size:10.5px; color:#0369a1; margin-top:4px;">Expert scores: [${ed.vals.join(", ")}]</div>
+          `;
+        } else {
+          statsHtml = `<div style="font-size:11px; color:#0284c7;">ยังไม่ได้กรอกคะแนนข้อ ${m.code} — คลิกเพื่อพิมพ์ตัวเลขทันที</div>`;
+        }
+      } else {
+        statsHtml = `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px 10px;">
+            <div><span style="color:var(--muted);">Survey Med:</span> <strong style="color:#dc141e;">${sd.med}</strong></div>
+            <div><span style="color:var(--muted);">Mean ± SD:</span> <strong>${sd.mean.toFixed(2)} ± ${sd.sd.toFixed(2)}</strong></div>
+            <div><span style="color:var(--muted);">IQR (Q1–Q3):</span> <strong>${sd.q1} – ${sd.q3}</strong></div>
+            <div><span style="color:var(--muted);">Sample:</span> <strong>n = ${sd.n}</strong></div>
+          </div>
+          <div style="font-size:10.5px; color:var(--muted); margin-top:4px;">Survey scores: [${sd.vals.join(", ")}]</div>
+          ${kind === "overlay" && ed && ed.n > 0 ? `
+            <div style="margin-top:5px; padding-top:5px; border-top:1px dashed #bae6fd; color:#0369a1; font-size:11px;">
+              <strong>★ Expert Live (n=${ed.n}):</strong> Med <strong>${ed.med}</strong> · Mean ${ed.mean.toFixed(2)} · [${ed.vals.join(", ")}]
+            </div>
+          ` : ""}
+        `;
+      }
+
+      const tt = document.getElementById("tooltip");
+      tt.innerHTML = `
+        <div style="font-weight:700; color:${kind === 'expert' ? '#0369a1' : 'var(--crimson)'}; margin-bottom:2px;">${kind === 'expert' ? `★ Expert: Grp ${g.id}` : g.title} · ${m.code}: ${m.short}</div>
+        <div style="font-size:11.5px; line-height:1.3;">${m.full}</div>
+        <div style="font-size:11px; color:var(--muted); padding-bottom:5px; margin-bottom:5px; border-bottom:1px solid #e5e7eb;">${m.th}</div>
+        ${statsHtml}
+        ${state.iscbV3 && (gv !== null || rv !== null) ? `<div style="margin-top:5px; padding-top:5px; border-top:1px solid #e5e7eb; font-size:11px;">
+          ${gv !== null ? `<div><strong style="color:#15803d;">★ ISCB v3.0:</strong> Level ${gv}</div>` : ""}
+          ${rv !== null ? `<div><strong style="color:#b91c1c;">◆ Soft. Dev.:</strong> Level ${rv}</div>` : ""}
+        </div>` : ""}
+        ${state.stages2025.size > 0 && cfIdx < 19 ? `<div style="margin-top:5px; padding-top:5px; border-top:1px solid #e5e7eb; font-size:11px;">
+          <div style="font-weight:600; margin-bottom:2px;">ISCB 2025 Career Stages:</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px 8px;">
+            <span><b style="color:#0284c7;">Sci I:</b> ${mapSpan(ISCB_2025[0].levels[cfIdx])}</span>
+            <span><b style="color:#10b981;">Sci II:</b> ${mapSpan(ISCB_2025[1].levels[cfIdx])}</span>
+            <span><b style="color:#7c3aed;">Sci III:</b> ${mapSpan(ISCB_2025[2].levels[cfIdx])}</span>
+            <span><b style="color:#e11d48;">Mgr:</b> ${mapSpan(ISCB_2025[3].levels[cfIdx])}</span>
+          </div>
+        </div>` : ""}
+      `;
+      tt.classList.remove("hidden");
+      onRowMove(e);
+    }
+
+    function onRowMove(e) {
+      const tt = document.getElementById("tooltip");
+      const pad = 14;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      const rect = tt.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
+      tt.style.left = `${Math.max(8, x)}px`;
+      tt.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function renderActiveViewOnly() {
+      if (state.view === "plot") {
+        document.getElementById("plotView").classList.remove("hidden");
+        document.getElementById("tableView").classList.add("hidden");
+        renderPlots();
+      } else {
+        document.getElementById("plotView").classList.add("hidden");
+        document.getElementById("tableView").classList.remove("hidden");
+        renderSummaryTable();
+      }
+    }
+
+    function refresh() {
+      syncCheckboxesFromState();
+      renderActiveViewOnly();
+    }
+
+    // Bind live typing, Enter/Arrow navigation, and multi-row Excel paste on the 20 inputs
+    expListEl.querySelectorAll(".exp-input").forEach(inp => {
+      const idx = parseInt(inp.dataset.cf, 10);
+
+      inp.addEventListener("focus", () => {
+        state.focusedCfIdx = idx;
+        setRowHighlight(idx, true);
+      });
+      inp.addEventListener("blur", () => {
+        if (state.focusedCfIdx === idx) state.focusedCfIdx = null;
+        setRowHighlight(idx, false);
+      });
+
+      inp.addEventListener("input", e => {
+        const gid = state.activeExpTab;
+        expertRaw[gid][idx] = e.target.value;
+        saveExpertRaw();
+        if (parseAndComputeBoxplot(e.target.value).n > 0) {
+          state.expVisible.add(gid);
+        }
+        syncExpertInputBadges();
+        renderActiveViewOnly();
+      });
+
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === "ArrowDown") {
+          e.preventDefault();
+          const next = document.getElementById(`exp-in-${Math.min(19, idx + 1)}`);
+          if (next) { next.focus(); next.select(); }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          const prev = document.getElementById(`exp-in-${Math.max(0, idx - 1)}`);
+          if (prev) { prev.focus(); prev.select(); }
+        }
+      });
+
+      inp.addEventListener("paste", e => {
+        const text = (e.clipboardData || window.clipboardData).getData("text");
+        if (text && /[\r\n]/.test(text.trim())) {
+          e.preventDefault();
+          const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+          const gid = state.activeExpTab;
+          lines.forEach((ln, offset) => {
+            const targetIdx = idx + offset;
+            if (targetIdx < 20) {
+              // Strip leading CF code if pasted with labels like "A3\t3\t4\t5"
+              const cleaned = ln.replace(/^[A-T][0-9]?\s*[:\t,-]\s*/i, "").trim();
+              expertRaw[gid][targetIdx] = cleaned;
+            }
+          });
+          saveExpertRaw();
+          if (tabHasAnyData(gid)) state.expVisible.add(gid);
+          refresh();
+        }
+      });
+    });
+
+    // Expert panel buttons & tabs
+    expTabsEl.addEventListener("click", e => {
+      const btn = e.target.closest(".exp-tab");
+      if (!btn) return;
+      state.activeExpTab = btn.dataset.gid;
+      syncExpertInputBadges();
+    });
+
+    document.getElementById("btnToggleExpert").addEventListener("click", () => {
+      state.expDrawerOpen = !state.expDrawerOpen;
+      refresh();
+    });
+
+    document.getElementById("chkExpVisible").addEventListener("change", e => {
+      const gid = state.activeExpTab;
+      if (e.target.checked) state.expVisible.add(gid);
+      else state.expVisible.delete(gid);
+      refresh();
+    });
+
+    document.getElementById("btnModeCol").addEventListener("click", () => {
+      state.expMode = "column";
+      refresh();
+    });
+    document.getElementById("btnModeOvr").addEventListener("click", () => {
+      state.expMode = "overlay";
+      refresh();
+    });
+
+    document.getElementById("btnFocusPair").addEventListener("click", () => {
+      const gid = state.activeExpTab;
+      state.groups = new Set([gid]);
+      state.expVisible = new Set([gid]);
+      refresh();
+    });
+
+    document.getElementById("btnExpDemo").addEventListener("click", () => {
+      const gid = state.activeExpTab;
+      // Generate realistic 7-expert consensus sample anchored near Survey medians
+      expertRaw[gid] = SURVEY_DATA[gid].map((d, i) => {
+        const base = Math.round(d.med);
+        const clamp = v => Math.max(0, Math.min(6, v));
+        const arr = [
+          clamp(base - 1),
+          clamp(base),
+          clamp(base),
+          clamp(base + (i % 3 === 0 ? 1 : 0)),
+          clamp(base),
+          clamp(base + 1),
+          clamp(base)
+        ];
+        return arr.join(", ");
+      });
+      saveExpertRaw();
+      state.expVisible.add(gid);
+      refresh();
+    });
+
+    document.getElementById("btnExpCopySurvey").addEventListener("click", () => {
+      const gid = state.activeExpTab;
+      expertRaw[gid] = SURVEY_DATA[gid].map(d => d.vals.join(", "));
+      saveExpertRaw();
+      state.expVisible.add(gid);
+      refresh();
+    });
+
+    document.getElementById("btnExpClear").addEventListener("click", () => {
+      const gid = state.activeExpTab;
+      expertRaw[gid] = Array(20).fill("");
+      saveExpertRaw();
+      state.expVisible.delete(gid);
+      refresh();
+    });
+
+    document.getElementById("btnExpExport").addEventListener("click", () => {
+      const header = ["Group_ID", "Group_Title", "CF_Code", "Short_Name", "Survey_Median", "Expert_N", "Expert_Median", "Expert_Mean", "Expert_SD", "Expert_Q1", "Expert_Q3", "Expert_Raw_Scores"];
+      const rows = [header.join(",")];
+      GROUPS.forEach(g => {
+        const stats = getExpertStatsForGroup(g.id);
+        if (!stats.some(s => s.n > 0) && g.id !== state.activeExpTab) return;
+        CF_META.forEach((m, i) => {
+          const st = stats[i];
+          const survMed = SURVEY_DATA[g.id][i].med;
+          rows.push([
+            g.id,
+            `"${g.title}"`,
+            m.code,
+            `"${m.short}"`,
+            survMed,
+            st.n,
+            st.n > 0 ? st.med : "",
+            st.n > 0 ? st.mean.toFixed(2) : "",
+            st.n > 0 ? st.sd.toFixed(2) : "",
+            st.n > 0 ? st.q1 : "",
+            st.n > 0 ? st.q3 : "",
+            `"${st.vals.join(" ")}"`
+          ].join(","));
+        });
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "BI-HUB_Expert_Workshop_Live_Scores.csv";
+      a.click();
+    });
+
+    document.querySelectorAll(".chk-group").forEach(el => {
+      el.addEventListener("change", e => {
+        if (e.target.checked) state.groups.add(e.target.dataset.gid);
+        else state.groups.delete(e.target.dataset.gid);
+        refresh();
+      });
+    });
+
+    document.getElementById("btnAllGroups").addEventListener("click", () => {
+      GROUPS.forEach(g => state.groups.add(g.id));
+      refresh();
+    });
+    document.getElementById("btnResearchPair").addEventListener("click", () => {
+      state.groups = new Set(["1", "2"]);
+      refresh();
+    });
+    document.getElementById("btnSupportPair").addEventListener("click", () => {
+      state.groups = new Set(["4", "5"]);
+      refresh();
+    });
+
+    document.getElementById("chkISCBv3").addEventListener("change", e => { state.iscbV3 = e.target.checked; refresh(); });
+    document.getElementById("chkISCB2025All").addEventListener("change", e => {
+      if (e.target.checked) ISCB_2025.forEach(s => state.stages2025.add(s.id));
+      else state.stages2025.clear();
+      refresh();
+    });
+    document.querySelectorAll(".chk-stage").forEach(el => {
+      el.addEventListener("change", e => {
+        if (e.target.checked) state.stages2025.add(e.target.dataset.sid);
+        else state.stages2025.delete(e.target.dataset.sid);
+        refresh();
+      });
+    });
+
+    document.getElementById("btnAllISCB").addEventListener("click", () => {
+      state.iscbV3 = true; ISCB_2025.forEach(s => state.stages2025.add(s.id)); refresh();
+    });
+    document.getElementById("btnOnlyV3").addEventListener("click", () => {
+      state.iscbV3 = true; state.stages2025.clear(); refresh();
+    });
+    document.getElementById("btnOnly2025").addEventListener("click", () => {
+      state.iscbV3 = false; ISCB_2025.forEach(s => state.stages2025.add(s.id)); refresh();
+    });
+    document.getElementById("btnNoISCB").addEventListener("click", () => {
+      state.iscbV3 = false; state.stages2025.clear(); refresh();
+    });
+
+    document.getElementById("chkShowMean").addEventListener("change", e => { state.showMean = e.target.checked; refresh(); });
+    document.getElementById("chkShowOutliers").addEventListener("change", e => { state.showOutliers = e.target.checked; refresh(); });
+    document.getElementById("chkShowMedBadge").addEventListener("change", e => { state.showMedBadge = e.target.checked; refresh(); });
+    document.getElementById("selDomain").addEventListener("change", e => { state.domain = e.target.value; refresh(); });
+
+    document.getElementById("btnViewPlot").addEventListener("click", () => {
+      state.view = "plot";
+      document.getElementById("btnViewPlot").classList.add("active");
+      document.getElementById("btnViewTable").classList.remove("active");
+      refresh();
+    });
+    document.getElementById("btnViewTable").addEventListener("click", () => {
+      state.view = "table";
+      document.getElementById("btnViewTable").classList.add("active");
+      document.getElementById("btnViewPlot").classList.remove("active");
+      refresh();
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const activeGroups = GROUPS.filter(g => state.groups.has(g.id));
+      const expGroups = GROUPS.filter(g => state.expVisible.has(g.id));
+      const lines = [[
+        "CF_Code", "Short_Name", "Domain",
+        ...activeGroups.map(g => `${g.title}_Survey_Median`),
+        ...expGroups.map(g => `Expert_Grp${g.id}_Median`),
+        ...activeGroups.map(g => `${g.title}_Survey_Mean`),
+        ...expGroups.map(g => `Expert_Grp${g.id}_Mean`)
+      ].join(",")];
+      CF_META.forEach((m, i) => {
+        const row = [
+          m.code,
+          `"${m.short}"`,
+          `"${m.area}"`,
+          ...activeGroups.map(g => SURVEY_DATA[g.id][i].med),
+          ...expGroups.map(g => { const st = parseAndComputeBoxplot(expertRaw[g.id][i]); return st.n > 0 ? st.med : ""; }),
+          ...activeGroups.map(g => SURVEY_DATA[g.id][i].mean.toFixed(2)),
+          ...expGroups.map(g => { const st = parseAndComputeBoxplot(expertRaw[g.id][i]); return st.n > 0 ? st.mean.toFixed(2) : ""; })
+        ];
+        lines.push(row.join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "BI-HUB_5Groups_Medians_Summary.csv";
+      a.click();
+    });
+
+    let lastPlotViewW = 0;
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(entries => {
+        for (const entry of entries) {
+          const w = Math.round(entry.contentRect.width);
+          if (w > 0 && Math.abs(w - lastPlotViewW) >= 2) {
+            lastPlotViewW = w;
+            if (state.view === "plot") renderPlots();
+          }
+        }
+      });
+      ro.observe(document.getElementById("plotView"));
+    }
+
+    refresh();
+  </script>
+</body>
+</html>
