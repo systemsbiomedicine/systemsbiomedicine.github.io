@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KMUTT-School Consortium | Learning Pathway & Package Builder (Modern SaaS Style)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-light: #1E293B;
+    --navy-muted: #334155;
+    --orange: #F04E23;
+    --orange-dark: #D93E14;
+    --orange-soft: #FFF5F2;
+    --orange-border: #FDBA8C;
+    --emerald: #059669;
+    --emerald-soft: #ECFDF5;
+    --indigo-soft: #EEF2FF;
+    --indigo-text: #3730A3;
+    --canvas: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --font-serif: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+    --font-sans: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: var(--font-sans);
+    background: var(--canvas);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .top-stripe {
+    height: 3px;
+    background: linear-gradient(90deg, #F04E23 0%, #FB923C 50%, #6366F1 100%);
+  }
+
+  /* Sleek Light SaaS Header */
+  header.masthead {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    padding: 15px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .masthead-inner {
+    max-width: 1760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand-block { display: flex; align-items: center; gap: 14px; }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #F04E23 0%, #FB7149 100%);
+    color: #fff;
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(240, 78, 35, 0.28);
+    flex-shrink: 0;
+  }
+  .brand-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #F04E23;
+    margin-bottom: 1px;
+  }
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #0F172A;
+    line-height: 1.2;
+  }
+  .brand-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
+  .masthead-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Modern SaaS Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+  .btn-ghost-dark {
+    background: #FFFFFF;
+    color: #334155;
+    border-color: var(--border-strong);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .btn-ghost-dark:hover {
+    background: #F8FAFC;
+    border-color: #94A3B8;
+    color: #0F172A;
+  }
+  .btn-orange {
+    background: linear-gradient(135deg, #F04E23 0%, #E03E14 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(240, 78, 35, 0.25);
+  }
+  .btn-orange:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(240, 78, 35, 0.35);
+  }
+  .btn-navy {
+    background: #0F172A;
+    color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+  }
+  .btn-navy:hover { background: #1E293B; }
+  .btn-outline {
+    background: #FFFFFF;
+    color: #334155;
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover {
+    border-color: #0F172A;
+    color: #0F172A;
+    background: #F8FAFC;
+  }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+  /* Pre-Designed Pathways Ribbon */
+  .preset-section {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 28px 18px;
+  }
+  .preset-inner { max-width: 1760px; margin: 0 auto; }
+  .preset-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+  .section-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #F04E23;
+    background: #FFF5F2;
+    border: 1px solid #FED7AA;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .preset-title-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .preset-heading { font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: #0F172A; }
+  .preset-hint { font-size: 12px; color: var(--text-muted); }
+  .preset-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 1360px) { .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 820px) { .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .preset-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+  }
+  .preset-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .preset-card.active {
+    background: #FFF7F4;
+    border-color: #F04E23;
+    box-shadow: 0 0 0 2px rgba(240, 78, 35, 0.16), var(--shadow-sm);
+  }
+  .preset-card.scratch {
+    border-style: dashed;
+    border-color: #CBD5E1;
+    background: #F8FAFC;
+    box-shadow: none;
+  }
+  .preset-card.scratch:hover, .preset-card.scratch.active {
+    border-color: #F04E23;
+    background: #FFF7F4;
+  }
+  .preset-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: #F04E23;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .preset-count {
+    color: var(--text-muted);
+    background: #F1F5F9;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+  }
+  .preset-name { font-family: var(--font-serif); font-size: 13px; font-weight: 700; color: #0F172A; line-height: 1.32; margin-bottom: 4px; }
+  .preset-aud { font-size: 11px; color: var(--text-muted); }
+
+  /* === 50 / 50 SPLIT WORKSPACE === */
+  .workspace {
+    max-width: 1760px;
+    margin: 0 auto;
+    padding: 20px 28px 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; padding: 14px; gap: 16px; } }
+
+  .left-pane {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .left-pane.filters-hidden { grid-template-columns: minmax(0, 1fr); }
+  .left-pane.filters-hidden .filter-sidebar { display: none; }
+  @media (max-width: 1320px) {
+    .left-pane { grid-template-columns: 1fr; }
+    .filter-sidebar { position: static !important; max-height: 420px !important; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Left Filter Sidebar */
+  .filter-sidebar {
+    position: sticky;
+    top: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  .sidebar-top {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .sidebar-title { font-family: var(--font-serif); font-size: 13px; font-weight: 700; color: #0F172A; }
+  .reset-link { background: none; border: none; color: #F04E23; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font-sans); }
+  .reset-link:hover { text-decoration: underline; }
+
+  .search-wrap { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .search-input {
+    width: 100%;
+    padding: 7px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--text);
+    background: #F8FAFC;
+    transition: all 0.15s;
+  }
+  .search-input:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: #F04E23;
+    box-shadow: 0 0 0 3px rgba(240, 78, 35, 0.12);
+  }
+
+  .filter-group { border-bottom: 1px solid var(--border); }
+  .filter-group:last-child { border-bottom: none; }
+  .filter-trigger {
+    width: 100%;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: #1E293B;
+    text-align: left;
+  }
+  .filter-trigger:hover { background: #F8FAFC; }
+  .filter-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: #F1F5F9;
+    color: #0F172A;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    margin-right: 7px;
+    flex-shrink: 0;
+  }
+  .filter-label-wrap { display: flex; align-items: center; }
+  .filter-active-dot { background: #F04E23; color: #fff; font-family: var(--font-mono); font-size: 10px; padding: 1px 6px; border-radius: 999px; margin-left: 6px; }
+  .filter-body { padding: 3px 14px 12px; }
+  .filter-group.collapsed .filter-body { display: none; }
+  .chev { font-size: 10px; color: var(--text-muted); transition: transform 0.15s; }
+  .filter-group.collapsed .chev { transform: rotate(-90deg); }
+
+  .tag-mode-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; font-size: 11px; color: var(--text-muted); }
+  .mode-switch { display: inline-flex; background: #F1F5F9; padding: 2px; border-radius: 6px; }
+  .mode-btn { padding: 2px 7px; font-size: 10px; font-family: var(--font-mono); border: none; background: transparent; color: var(--text-secondary); cursor: pointer; border-radius: 4px; }
+  .mode-btn.active { background: #FFFFFF; color: #0F172A; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+  /* Pill-shaped Modern SaaS Tags */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag-pill {
+    font-size: 11px;
+    padding: 3px 9px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #F8FAFC;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.12s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-sans);
+  }
+  .tag-pill:hover { border-color: #94A3B8; color: #0F172A; background: #FFFFFF; }
+  .tag-pill.active {
+    background: #F04E23;
+    border-color: #F04E23;
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(240, 78, 35, 0.25);
+  }
+  .tag-pill .cnt { font-family: var(--font-mono); font-size: 9.5px; opacity: 0.78; }
+
+  .check-list { display: flex; flex-direction: column; gap: 5px; }
+  .check-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--text-secondary); cursor: pointer; }
+  .check-item:hover { color: #0F172A; }
+  .check-left { display: flex; align-items: flex-start; gap: 6px; }
+  .check-item input[type="checkbox"] { margin-top: 3px; accent-color: #F04E23; cursor: pointer; }
+  .check-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); flex-shrink: 0; }
+
+  /* Course Catalog Column */
+  .catalog-toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .catalog-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .catalog-count { font-size: 13px; font-weight: 600; color: #0F172A; }
+  .catalog-count span { font-family: var(--font-mono); color: #F04E23; }
+  .catalog-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  select.select-input { padding: 5px 9px; border: 1px solid var(--border-strong); border-radius: 7px; font-family: var(--font-sans); font-size: 12px; color: #0F172A; background: #fff; }
+  .view-toggle { display: inline-flex; background: #F1F5F9; padding: 2px; border-radius: 7px; }
+  .view-btn { padding: 4px 10px; font-size: 11.5px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; font-family: var(--font-sans); border-radius: 5px; }
+  .view-btn.active { background: #FFFFFF; color: #0F172A; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+  .active-filters-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .active-chip { display: inline-flex; align-items: center; gap: 5px; background: #0F172A; color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
+  .active-chip button { background: none; border: none; color: #FDBA8C; cursor: pointer; font-weight: 700; font-size: 13px; line-height: 1; }
+
+  /* Course Cards - Modern SaaS Cards */
+  .course-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+  .left-pane.filters-hidden .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 1180px) { .left-pane.filters-hidden .course-grid { grid-template-columns: 1fr; } }
+  .course-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.16s ease;
+  }
+  .course-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .course-card.selected {
+    border-color: #F04E23;
+    background: #FFF9F7;
+    box-shadow: 0 0 0 1.5px #F04E23, var(--shadow-sm);
+  }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .card-meta-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .code-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    background: #EEF2FF;
+    color: #3730A3;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .faculty-label { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+  .price-tag { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: #0F172A; white-space: nowrap; }
+  .price-tag.free { color: #059669; background: #ECFDF5; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .price-tag.tbd { color: var(--text-muted); font-family: var(--font-sans); font-size: 11px; font-weight: 500; background: #F1F5F9; padding: 2px 8px; border-radius: 999px; }
+  .card-title { font-family: var(--font-serif); font-size: 14px; font-weight: 700; color: #0F172A; line-height: 1.4; margin-bottom: 8px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 9px; }
+  .mini-tag { font-size: 10.5px; padding: 2px 8px; background: #F1F5F9; color: #334155; border-radius: 999px; font-weight: 500; }
+  .card-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 10px;
+    padding: 8px 10px;
+    background: #F8FAFC;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+  .spec-item { display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spec-k { color: var(--text-muted); font-size: 11px; }
+  .card-benefit { font-size: 11.5px; color: #059669; margin-bottom: 9px; display: flex; align-items: flex-start; gap: 5px; line-height: 1.35; font-weight: 500; }
+  .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  /* Compact Table View */
+  .catalog-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+  table.exec-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.exec-table th { background: #F8FAFC; color: #475569; border-bottom: 1px solid var(--border); font-weight: 600; text-align: left; padding: 9px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+  table.exec-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.exec-table tr.selected-row { background: #FFF7F4; }
+  table.exec-table tr:hover { background: #F8FAFC; }
+
+  /* === RIGHT HALF (50%): MODERN SAAS PACKAGE BUILDER === */
+  .builder-panel {
+    position: sticky;
+    top: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+  }
+  .builder-header {
+    padding: 18px 22px 16px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  }
+  .builder-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+  .builder-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase; color: #F04E23; font-weight: 600; }
+  .builder-heading { font-family: var(--font-serif); font-size: 20px; font-weight: 800; color: #0F172A; line-height: 1.2; letter-spacing: -0.3px; }
+  .input-group-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+  @media (max-width: 680px) { .input-group-row { grid-template-columns: 1fr; } }
+  .field-wrap label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+  .field-input {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: #0F172A;
+    font-weight: 500;
+    background: #fff;
+  }
+  .field-input:focus { outline: none; border-color: #F04E23; box-shadow: 0 0 0 3px rgba(240, 78, 35, 0.12); }
+
+  /* 4-Card SaaS Metric Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 22px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-tile {
+    background: #FFFFFF;
+    padding: 12px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .kpi-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+  .kpi-val { font-family: var(--font-serif); font-size: 21px; font-weight: 800; color: #0F172A; line-height: 1.15; letter-spacing: -0.3px; }
+  .kpi-val.accent { color: #F04E23; }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+  .calc-settings {
+    padding: 9px 22px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+  }
+  .calc-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .mini-num-input {
+    width: 48px;
+    padding: 2px 5px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-align: center;
+    color: #0F172A;
+    background: #F8FAFC;
+  }
+  .tbd-inline-bar {
+    padding: 8px 22px;
+    font-size: 12px;
+    color: #9A3412;
+    background: #FFF7ED;
+    border-bottom: 1px solid #FED7AA;
+  }
+
+  /* Dual Side-by-Side Analytics */
+  .analytics-section { padding: 16px 22px; border-bottom: 1px solid var(--border); background: #FFFFFF; }
+  .analytics-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 680px) { .analytics-dual { grid-template-columns: 1fr; gap: 16px; } }
+  .analytics-col-title {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .analytics-col-title span.sub-tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: #F04E23;
+    background: #FFF5F2;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .bar-row { display: grid; grid-template-columns: 135px 1fr 28px; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; }
+  .bar-label { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #64748B; border-radius: 999px; }
+  .bar-fill.top { background: linear-gradient(90deg, #F04E23 0%, #FB923C 100%); }
+  .bar-val { font-family: var(--font-mono); font-size: 11.5px; color: #0F172A; text-align: right; font-weight: 600; }
+
+  /* Tiered Package List */
+  .selected-list-section { padding: 18px 22px; border-bottom: 1px solid var(--border); background: #FFFFFF; }
+  .section-bar-title { font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; color: #0F172A; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .tier-group { margin-bottom: 16px; }
+  .tier-group:last-child { margin-bottom: 0; }
+  .tier-header {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0F172A;
+    background: #F1F5F9;
+    padding: 7px 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .tier-header.orange-bar {
+    background: linear-gradient(90deg, #FFF5F2 0%, #FFEDD5 100%);
+    color: #C2410C;
+    border: 1px solid #FED7AA;
+  }
+  .sel-item {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 13px;
+    margin-bottom: 7px;
+    background: #FFFFFF;
+    transition: all 0.15s;
+  }
+  .sel-item:hover { border-color: #CBD5E1; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
+  .sel-item-row1 { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .sel-item-title { font-size: 13px; font-weight: 600; color: #0F172A; line-height: 1.35; cursor: pointer; }
+  .sel-item-title:hover { color: #F04E23; }
+  .sel-item-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .remove-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 3px; }
+  .remove-btn:hover { color: #EF4444; }
+  .sel-item-row2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
+  .sel-meta-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sel-pill { font-size: 11px; color: var(--text-secondary); background: #F8FAFC; border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
+  .tier-select { font-size: 11.5px; padding: 3px 8px; border: 1px solid var(--border-strong); border-radius: 6px; color: #0F172A; background: #F8FAFC; font-family: var(--font-sans); font-weight: 500; }
+
+  .benefits-section { padding: 16px 22px 20px; background: #F8FAFC; border-radius: 0 0 12px 12px; }
+  .benefit-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .benefit-chip { font-size: 11.5px; padding: 4px 10px; background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; border-radius: 999px; font-weight: 600; }
+  .empty-state { text-align: center; padding: 40px 18px; color: var(--text-muted); font-size: 13.5px; }
+
+  /* Modal */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { background: #fff; max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25); }
+  .modal-head { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .modal-body { padding: 18px 22px; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 600px) { .detail-grid { grid-template-columns: 1fr; } }
+  .detail-box { background: #F8FAFC; border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; }
+  .detail-k { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 3px; }
+  .detail-v { font-size: 13px; color: #0F172A; font-weight: 500; }
+  .detail-block { margin-bottom: 14px; }
+  .modal-foot { padding: 14px 22px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: #F8FAFC; }
+
+  .toast { position: fixed; bottom: 22px; right: 22px; background: #0F172A; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28); opacity: 0; transform: translateY(10px); transition: all 0.2s ease; pointer-events: none; z-index: 200; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  #print-proposal { display: none; }
+  @media print {
+    body { background: #fff !important; font-size: 11.5pt; }
+    .top-stripe, header.masthead, .preset-section, .workspace, .modal-backdrop, .toast { display: none !important; }
+    #print-proposal { display: block !important; padding: 0; color: #0F172A; }
+    .pp-stripe { height: 6px; background: #F04E23; margin-bottom: 18px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pp-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0F172A; padding-bottom: 12px; margin-bottom: 16px; }
+    .pp-kicker { font-family: var(--font-mono); font-size: 9pt; color: #F04E23; text-transform: uppercase; letter-spacing: 1px; }
+    .pp-title { font-family: var(--font-serif); font-size: 20pt; color: #0F172A; font-weight: 800; margin-top: 2px; }
+    .pp-meta { text-align: right; font-size: 9.5pt; color: #475569; }
+    .pp-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .pp-kpi { border: 1px solid #CBD5E1; border-top: 3px solid #0F172A; padding: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pp-kpi.orange { border-top-color: #F04E23; }
+    .pp-kpi-l { font-size: 8.5pt; color: #64748B; text-transform: uppercase; }
+    .pp-kpi-v { font-family: var(--font-mono); font-size: 15pt; font-weight: 700; color: #0F172A; margin-top: 2px; }
+    .pp-kpi-s { font-size: 8.5pt; color: #475569; margin-top: 2px; }
+    .pp-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 9.5pt; }
+    .pp-table th { background: #0F172A; color: #fff; text-align: left; padding: 7px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pp-table td { border-bottom: 1px solid #E2E8F0; padding: 7px 8px; vertical-align: top; }
+    .pp-box { background: #F8FAFC; border: 1px solid #CBD5E1; padding: 12px; margin-bottom: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pp-section-title { font-size: 11pt; font-weight: 700; color: #0F172A; margin: 14px 0 8px; border-left: 3px solid #F04E23; padding-left: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand-block">
+      <div class="brand-mark">K</div>
+      <div>
+        <div class="brand-eyebrow">KMUTT-SCHOOL CONSORTIUM &bull; PATHWAY STUDIO</div>
+        <div class="brand-title">Learning Pathway &amp; Package Builder</div>
+        <div class="brand-sub">ระบบออกแบบและคำนวณแพ็กเกจรายวิชาและกิจกรรม มจธ. สำหรับโรงเรียน (<span id="total-catalog-count">78</span> รายการในฐานข้อมูล)</div>
+      </div>
+    </div>
+    <div class="masthead-actions">
+      <input type="file" id="csv-upload-input" accept=".csv" style="display:none" />
+      <button class="btn btn-ghost-dark" onclick="document.getElementById('csv-upload-input').click()">
+        &#8679; อัปโหลด CSV อัปเดตข้อมูล
+      </button>
+      <button class="btn btn-ghost-dark" onclick="copySummary()">
+        &#128203; คัดลอกสรุปแพ็กเกจ
+      </button>
+      <button class="btn btn-ghost-dark" onclick="exportPackageCSV()">
+        &#8681; ส่งออก CSV
+      </button>
+      <button class="btn btn-orange" onclick="printProposal()">
+        &#128424; พิมพ์ / บันทึก PDF เสนอโรงเรียน
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="preset-section">
+  <div class="preset-inner">
+    <div class="preset-header">
+      <div>
+        <div class="section-kicker">PRE-DESIGNED LEARNING PATHWAYS (5 FLAGSHIP TRACKS)</div>
+        <div class="preset-title-row">
+          <div class="preset-heading">เลือกเส้นทางแม่แบบเพื่อปรับแต่งต่อ หรือสร้างแพ็กเกจใหม่จากศูนย์</div>
+          <div class="preset-hint">คลิกการ์ดเพื่อโหลดรายวิชาเข้าสู่แพ็กเกจฝั่งขวา จากนั้นสามารถเพิ่ม/ลบรายวิชา หรือปรับระดับชั้นได้อิสระ</div>
+        </div>
+      </div>
+    </div>
+    <div class="preset-grid" id="preset-grid"></div>
+  </div>
+</section>
+
+<main class="workspace">
+  <!-- LEFT HALF (50%): FILTERS + COURSE CATALOG -->
+  <div class="left-pane" id="left-pane">
+    <!-- 7-DIMENSION FILTERS -->
+    <aside class="panel filter-sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-title">ตัวกรอง 7 มิติ</div>
+        <button class="reset-link" onclick="resetAllFilters()">ล้างทั้งหมด</button>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" id="search-input" class="search-input" placeholder="ค้นหารหัสวิชา, ชื่อวิชา, คณะ, LO..." oninput="onSearchInput(this.value)" />
+      </div>
+
+      <!-- Dimension 1: Content Tags -->
+      <div class="filter-group" id="fg-tags">
+        <button class="filter-trigger" onclick="toggleGroup('fg-tags')">
+          <span class="filter-label-wrap"><span class="filter-num">1</span>หมวดหมู่เนื้อหา (Tags)<span class="filter-active-dot" id="cnt-tags" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="tag-mode-bar">
+            <span>เงื่อนไขหลายแท็ก:</span>
+            <div class="mode-switch">
+              <button class="mode-btn active" id="mode-or" onclick="setTagMode('OR')">OR</button>
+              <button class="mode-btn" id="mode-and" onclick="setTagMode('AND')">AND</button>
+            </div>
+          </div>
+          <div class="tag-cloud" id="filter-tags"></div>
+        </div>
+      </div>
+
+      <!-- Dimension 2: Models -->
+      <div class="filter-group" id="fg-models">
+        <button class="filter-trigger" onclick="toggleGroup('fg-models')">
+          <span class="filter-label-wrap"><span class="filter-num">2</span>โมเดล (6+2 Models)<span class="filter-active-dot" id="cnt-models" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="check-list" id="filter-models"></div>
+        </div>
+      </div>
+
+      <!-- Dimension 3: Target Group -->
+      <div class="filter-group" id="fg-targets">
+        <button class="filter-trigger" onclick="toggleGroup('fg-targets')">
+          <span class="filter-label-wrap"><span class="filter-num">3</span>กลุ่มเป้าหมาย<span class="filter-active-dot" id="cnt-targets" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="check-list" id="filter-targets"></div>
+        </div>
+      </div>
+
+      <!-- Dimension 4: Credits / Hours -->
+      <div class="filter-group" id="fg-duration">
+        <button class="filter-trigger" onclick="toggleGroup('fg-duration')">
+          <span class="filter-label-wrap"><span class="filter-num">4</span>หน่วยกิต / ชั่วโมงเรียน<span class="filter-active-dot" id="cnt-duration" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="check-list" id="filter-duration"></div>
+        </div>
+      </div>
+
+      <!-- Dimension 5: Credit Bank & Benefits -->
+      <div class="filter-group" id="fg-benefits">
+        <button class="filter-trigger" onclick="toggleGroup('fg-benefits')">
+          <span class="filter-label-wrap"><span class="filter-num">5</span>Credit Bank &amp; สิทธิฯ<span class="filter-active-dot" id="cnt-benefits" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="check-list" id="filter-benefits"></div>
+        </div>
+      </div>
+
+      <!-- Dimension 6: Delivery Format -->
+      <div class="filter-group" id="fg-formats">
+        <button class="filter-trigger" onclick="toggleGroup('fg-formats')">
+          <span class="filter-label-wrap"><span class="filter-num">6</span>รูปแบบการเรียนรู้<span class="filter-active-dot" id="cnt-formats" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="check-list" id="filter-formats"></div>
+        </div>
+      </div>
+
+      <!-- Dimension 7: Price -->
+      <div class="filter-group" id="fg-price">
+        <button class="filter-trigger" onclick="toggleGroup('fg-price')">
+          <span class="filter-label-wrap"><span class="filter-num">7</span>ราคา / ค่าใช้จ่าย<span class="filter-active-dot" id="cnt-price" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="check-list" id="filter-price"></div>
+        </div>
+      </div>
+
+      <!-- Bonus: Faculty -->
+      <div class="filter-group collapsed" id="fg-faculty">
+        <button class="filter-trigger" onclick="toggleGroup('fg-faculty')">
+          <span class="filter-label-wrap"><span class="filter-num" style="background:var(--text-muted)">F</span>คณะ / หน่วยงาน<span class="filter-active-dot" id="cnt-faculty" style="display:none">0</span></span>
+          <span class="chev">&#9662;</span>
+        </button>
+        <div class="filter-body">
+          <div class="check-list" id="filter-faculty"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- COURSE CATALOG -->
+    <section>
+      <div class="catalog-toolbar">
+        <div class="catalog-stats">
+          <button class="btn btn-outline btn-sm" id="toggle-filter-btn" onclick="toggleFilterSidebar()">&#9776; ซ่อนตัวกรอง</button>
+          <div class="catalog-count">แสดง <span id="filtered-count">0</span> / <span id="all-count">78</span></div>
+        </div>
+        <div class="catalog-controls">
+          <button class="btn btn-outline btn-sm" onclick="addAllFiltered()">+ เลือกทั้งหมด</button>
+          <select id="sort-select" class="select-input" onchange="onSortChange(this.value)">
+            <option value="default">เรียง: ค่าเริ่มต้น</option>
+            <option value="price-asc">ราคา: น้อย &#8594; มาก</option>
+            <option value="price-desc">ราคา: มาก &#8594; น้อย</option>
+            <option value="credits-desc">หน่วยกิต: มาก &#8594; น้อย</option>
+            <option value="faculty">คณะ (ก–ฮ)</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="view-cards" onclick="setViewMode('cards')">การ์ด</button>
+            <button class="view-btn" id="view-table" onclick="setViewMode('table')">ตาราง</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="active-filters-bar" id="active-filters-bar"></div>
+      <div id="catalog-container"></div>
+    </section>
+  </div>
+
+  <!-- RIGHT HALF (50%): EXECUTIVE PACKAGE SUMMARY PANEL -->
+  <aside class="panel builder-panel">
+    <div class="builder-header">
+      <div class="builder-title-row">
+        <div>
+          <div class="builder-kicker">CUSTOM PACKAGE SUMMARY</div>
+          <div class="builder-heading">My Custom Learning Package</div>
+        </div>
+        <button class="reset-link" onclick="clearPackage()">ล้างแพ็กเกจทั้งหมด</button>
+      </div>
+      <div class="input-group-row">
+        <div class="field-wrap">
+          <label for="pkg-name-input">ชื่อแพ็กเกจ (Package Title)</label>
+          <input type="text" id="pkg-name-input" class="field-input" value="Track 1: Coding & AI Learning Pathway" placeholder="ตั้งชื่อแพ็กเกจของคุณ..." />
+        </div>
+        <div class="field-wrap">
+          <label for="school-name-input">โรงเรียน / หน่วยงานเป้าหมาย (สำหรับเอกสาร PDF)</label>
+          <input type="text" id="school-name-input" class="field-input" value="" placeholder="ระบุชื่อโรงเรียนหรือสถานศึกษา..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Column Executive KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-label">รายวิชา / กิจกรรม</div>
+        <div class="kpi-val" id="kpi-items">0</div>
+        <div class="kpi-sub" id="kpi-faculties">0 หน่วยงานร่วมสอน</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">หน่วยกิตรวม</div>
+        <div class="kpi-val" id="kpi-credits">0 นก.</div>
+        <div class="kpi-sub">สะสมระบบ Credit Bank</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">เวลาเรียนรวม (ประมาณ)</div>
+        <div class="kpi-val" id="kpi-hours">0 ชม.</div>
+        <div class="kpi-sub" id="kpi-hours-note">รวมทั้งหน่วยกิตและอบรม</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">ค่าใช้จ่ายยืนยัน / คน</div>
+        <div class="kpi-val accent" id="kpi-price">0 ฿</div>
+        <div class="kpi-sub" id="kpi-price-note">ฟรี 0 | รอราคา 0</div>
+      </div>
+    </div>
+
+    <!-- Configurable Hours Conversion -->
+    <div class="calc-settings">
+      <span style="font-weight:600;color:var(--navy)">เกณฑ์คำนวณเวลาเรียนรวม:</span>
+      <div class="calc-controls">
+        <span>1 หน่วยกิต = <input type="number" id="hrs-per-credit" class="mini-num-input" value="15" min="1" max="60" onchange="renderBuilder()" /> ชม.</span>
+        <span>1 EP = <input type="number" id="hrs-per-ep" class="mini-num-input" value="2" min="1" max="12" onchange="renderBuilder()" /> ชม.</span>
+      </div>
+    </div>
+    <div class="tbd-inline-bar" id="tbd-note-bar" style="display:none"></div>
+
+    <!-- Dual Side-by-Side McKinsey Analytics -->
+    <div class="analytics-section">
+      <div class="analytics-dual">
+        <div>
+          <div class="analytics-col-title">
+            <span>สัดส่วนทักษะ (Top Content Tags)</span>
+            <span class="sub-tag">SKILLS MIX</span>
+          </div>
+          <div id="analytics-bars-tags"></div>
+        </div>
+        <div>
+          <div class="analytics-col-title">
+            <span>สัดส่วนคณะ / หน่วยงานร่วมสอน</span>
+            <span class="sub-tag">FACULTIES</span>
+          </div>
+          <div id="analytics-bars-fac"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Tiered Courses -->
+    <div class="selected-list-section">
+      <div class="section-bar-title">
+        <span>โครงสร้างรายวิชาและระดับชั้นในแพ็กเกจ (Course Roadmap)</span>
+        <span style="font-size:11.5px;font-weight:400;color:var(--text-muted)">คลิกชื่อวิชาเพื่อดูรายละเอียด / ปรับระดับชั้นได้ทันที</span>
+      </div>
+      <div id="selected-courses-list"></div>
+    </div>
+
+    <!-- Credit Bank Benefits Summary -->
+    <div class="benefits-section">
+      <div class="section-bar-title" style="margin-bottom:4px">
+        <span>กลไก Credit Bank และสิทธิประโยชน์ที่ได้รับ</span>
+      </div>
+      <div class="benefit-chips" id="package-benefits"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- Course Detail Modal -->
+<div class="modal-backdrop" id="detail-modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="card-meta-left" style="margin-bottom:6px">
+          <span class="code-badge" id="m-code"></span>
+          <span class="faculty-label" id="m-faculty"></span>
+          <span class="mini-tag" id="m-asset"></span>
+        </div>
+        <h3 style="font-size:17px;color:var(--navy);line-height:1.35" id="m-title"></h3>
+      </div>
+      <button class="remove-btn" style="font-size:22px" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal()">ปิดหน้าต่าง</button>
+      <button class="btn btn-orange" id="m-toggle-btn" onclick="toggleFromModal()">+ เพิ่มเข้าแพ็กเกจ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print Executive Proposal Container -->
+<div id="print-proposal"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// === INITIAL NORMALIZED DATA (78 ITEMS FROM MASTER INVENTORY) ===
+let COURSES = [{"uid": 1, "code": "MTH10101", "rawCode": "MTH10101", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "ลิมิต ความต่อเนื่อง และอนุพันธ์ (Limit, Continuity and Derivatives)", "tags": ["Math", "Sciences"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 2, "hours": 0, "eps": 0, "durationLabel": "2 หน่วยกิต", "durationCat": "2 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "สิทธิ์โควตาเข้าศึกษาต่อ มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. ได้; เกรด B ขึ้นไปยื่นโควตาคณะวิทย์ฯ", "formats": ["On-Campus / Onsite", "Online"], "formatRaw": "Onsite (ไทย) / Online (ENG)", "groupSize": "60-100", "price": 4000, "priceStatus": "paid", "priceLabel": "4,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 2, "code": "MTH10102", "rawCode": "MTH10102", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "ปริพันธ์ (Integrals)", "tags": ["Math", "Sciences"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "สิทธิ์โควตาเข้าศึกษาต่อ มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / เกรด B ขึ้นไปยื่นโควตาคณะวิทย์ฯ", "formats": ["On-Campus / Onsite", "Online"], "formatRaw": "Onsite (ไทย/ENG) / Online (ไทย)", "groupSize": "60-100", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 3, "code": "PHY10301", "rawCode": "PHY10301", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "แรงและการเคลื่อนที่ (Force and Motion)", "tags": ["Sciences", "Math", "Engineering"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / สอบ Online Test หรือ Onsite", "formats": ["Online"], "formatRaw": "Online (LEB2)", "groupSize": "50", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 4, "code": "PHY10302", "rawCode": "PHY10302", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "การสั่นและคลื่น (Oscillations and Waves)", "tags": ["Sciences", "Math", "Engineering"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / สอบ Online Test หรือ Onsite", "formats": ["Online"], "formatRaw": "Online (LEB2)", "groupSize": "50", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 5, "code": "PHY10303", "rawCode": "PHY10303", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "ฟิสิกส์อุณหภาพ (Thermal Physics)", "tags": ["Sciences", "Engineering", "Energy & EV"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / สอบ Online Test หรือ Onsite", "formats": ["Online"], "formatRaw": "Online (LEB2)", "groupSize": "50", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 6, "code": "CHM10301", "rawCode": "CHM10301", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "ธาตุและสารประกอบ (Elements and Compounds)", "tags": ["Sciences"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / สอบ Online Test หรือ Onsite", "formats": ["On-Campus / Onsite", "Online"], "formatRaw": "Onsite / Online (LEB2)", "groupSize": "60-100", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 7, "code": "CHM10302", "rawCode": "CHM10302", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "สสารและการเปลี่ยนแปลง (Matters and Changes)", "tags": ["Sciences"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / สอบ Online Test หรือ Onsite", "formats": ["On-Campus / Onsite", "Online"], "formatRaw": "Onsite / Online (LEB2)", "groupSize": "60-100", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 8, "code": "CHM10303", "rawCode": "CHM10303", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "จลนศาสตร์และสมดุล (Kinetics and Equilibrium)", "tags": ["Sciences"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. (มีในโครงสร้างหลักสูตรแผ่นพับ)", "formats": ["On-Campus / Onsite", "Online"], "formatRaw": "Online & Onsite", "groupSize": "60-100", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 9, "code": "MIC10101", "rawCode": "MIC10101", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "ชีววิทยาของเซลล์ (Cellular Biology)", "tags": ["Sciences", "Health & Medical"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / สอบ Online Test หรือ Onsite", "formats": ["On-Campus / Onsite"], "formatRaw": "Onsite", "groupSize": "50", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 10, "code": "MIC10102", "rawCode": "MIC10102", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "กระบวนการและรูปแบบในชีววิทยา (Biological Processes and Patterns)", "tags": ["Sciences", "Health & Medical"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. (มีในโครงสร้างหลักสูตรแผ่นพับ)", "formats": ["On-Campus / Onsite", "Online"], "formatRaw": "Online & Onsite", "groupSize": "50-100", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 11, "code": "MIC10103", "rawCode": "MIC10103", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "ชีววิทยาของสิ่งมีชีวิตชั้นสูง (Organismal Biology)", "tags": ["Sciences", "Health & Medical"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 4: Stackable Elective"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 4: ออกแบบร่วมกัน เปิดเป็นวิชาเลือกของโรงเรียน (Stackable Modules)", "targets": ["นักเรียน ม.4–ม.6"], "targetRaw": "ม.5-ม.6 (ม.4 พิจารณากรณีพิเศษ)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript", "Portfolio ยื่น TCAS"], "creditBankRaw": "Official Transcript & Portfolio: เกรด C ขึ้นไปเทียบโอน ป.ตรี มจธ. / สอบ Online Test หรือ Onsite", "formats": ["On-Campus / Onsite", "Online"], "formatRaw": "Onsite / Online (LEB2)", "groupSize": "50-100", "price": 2000, "priceStatus": "paid", "priceLabel": "2,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 12, "code": "KMUTT-12", "rawCode": "", "faculty": "คณะวิทย์ฯ & มหาวิทยาลัยสัมพันธ์", "facultyFull": "คณะวิทยาศาสตร์ ร่วมกับ สนง.มหาวิทยาลัยสัมพันธ์", "title": "AI for Teachers: ใช้ AI อย่างสร้างสรรค์พัฒนาการสอน (4 Modules)", "tags": ["AI", "Tech", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครูผู้สอน", "credits": 0, "hours": 28, "eps": 0, "durationLabel": "28 ชม. (6 ครั้ง: Onsite 4 วัน + Online 2 ครั้ง)", "durationCat": "หลักสูตรระยะสั้น (ชั่วโมง/EP)", "benefits": ["ยื่นวิทยฐานะ ว PA / DPA", "ใบประกาศนียบัตร (Certificate)"], "creditBankRaw": "QA-Certified / Professional Development: เกียรติบัตรผ่านเกณฑ์ (เข้าเรียน >=80%, Post-test >=70%) ใช้ยื่น PA (Performance Agreement)/DPA (Digital Performance Appraisal) ได้", "formats": ["Hybrid (Onsite + Online)", "Train-the-Trainer"], "formatRaw": "Hybrid (Onsite 4 วัน + Online 2 ช่วง)", "groupSize": "35-40", "price": 3768, "priceStatus": "paid", "priceLabel": "3,768 ฿ (ต้นทุน)", "lo": "", "assessment": "", "note": ""}, {"uid": 13, "code": "KMUTT-13", "rawCode": "", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "โครงการมหาวิทยาลัยเด็ก", "tags": ["Sciences", "Tech", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 5: Lab-Embedded Research"], "modelsRaw": "Model 5: เปิดให้นักเรียนมาทำวิจัยในมจธ. (Lab-Embedded Research)", "targets": ["นักเรียน ม.ต้น–ม.ปลาย"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 14, "code": "KMUTT-14", "rawCode": "", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "โครงการมหาวิทยาลัยพี่เลี้ยง", "tags": ["Sciences", "Teacher & Education", "พัฒนาชุมชน"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 15, "code": "KMUTT-15", "rawCode": "", "faculty": "คณะวิทยาศาสตร์", "facultyFull": "คณะวิทยาศาสตร์", "title": "หลักสูตรประกาศนียบัตร STEM EDUCATION", "tags": ["Sciences", "Math", "Tech", "Engineering", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 16, "code": "MDT", "rawCode": "MDT", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "3-Dimensions Foundation: Modeling for Beginners with Maya", "tags": ["Design", "Media", "Tech", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 1: Direct Course"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["On-Campus / Onsite"], "formatRaw": "Onsite", "groupSize": "30", "price": 3500, "priceStatus": "paid", "priceLabel": "3,500 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 17, "code": "MDT", "rawCode": "MDT", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "Python Arcade: create | code | play", "tags": ["Coding", "Tech", "Media", "Game"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 1: Direct Course"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["On-Campus / Onsite"], "formatRaw": "Onsite", "groupSize": "30", "price": 3500, "priceStatus": "paid", "priceLabel": "3,500 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 18, "code": "MDT", "rawCode": "MDT", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "Unity Basics: Building Your First Game", "tags": ["Coding", "Design", "Media", "Tech", "Game"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 1: Direct Course"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["On-Campus / Onsite"], "formatRaw": "Onsite", "groupSize": "30", "price": 3500, "priceStatus": "paid", "priceLabel": "3,500 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 19, "code": "MDT", "rawCode": "MDT", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "Pixel to Perception: Foundations of AI & Image Processing", "tags": ["AI", "Coding", "Tech", "Media", "Computer Eng"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 1: Direct Course"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["On-Campus / Onsite"], "formatRaw": "Onsite", "groupSize": "30", "price": 3500, "priceStatus": "paid", "priceLabel": "3,500 ฿", "lo": "", "assessment": "", "note": "ต้องลง 2 ตัวนี้ ถึงสามารถเทียบเป็น วิชา MDT31101 Artificial Intelligence for Media Technology"}, {"uid": 20, "code": "MDT", "rawCode": "MDT", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "Basic IoT", "tags": ["Tech", "Coding", "Engineering", "Computer Eng", "Robotics"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track", "Model 1: Direct Course"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track) | Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["On-Campus / Onsite"], "formatRaw": "Onsite", "groupSize": "30", "price": 3500, "priceStatus": "paid", "priceLabel": "3,500 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 21, "code": "MMI320", "rawCode": "MMI320", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "Media Instruction Media Technology", "tags": ["Media", "Design", "Tech", "Teacher & Education"], "assetType": "รายวิชาเต็ม (Full Course)", "models": ["Model 1: Direct Course", "Model 2: Train-the-Trainer"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment) | Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 3, "hours": 0, "eps": 0, "durationLabel": "3 หน่วยกิต", "durationCat": "3 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["Hybrid (Onsite + Online)", "Train-the-Trainer"], "formatRaw": "Hybrid", "groupSize": "30", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 22, "code": "MDT31102", "rawCode": "MDT31102", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "การเรียนรู้ของเครื่องจักรเพื่องานมีเดีย", "tags": ["AI", "Coding", "Media", "Tech", "Computer Eng"], "assetType": "โมดูล OBEM", "models": ["Model 5: Lab-Embedded Research", "Model 2: Train-the-Trainer"], "modelsRaw": "Model 5: เปิดให้นักเรียนมาทำวิจัยในมจธ. (Lab-Embedded Research) | Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ผู้บริหารสถานศึกษา", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ผู้ที่สนใจ / ผู้บริหาร", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["ใบประกาศนียบัตร (Certificate)"], "creditBankRaw": "certificate", "formats": ["Hybrid (Onsite + Online)", "Train-the-Trainer"], "formatRaw": "Hybrid", "groupSize": "30", "price": 10000, "priceStatus": "paid", "priceLabel": "10,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 23, "code": "MMI230", "rawCode": "MMI230", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "Medical Terminology", "tags": ["Health & Medical", "Sciences", "Media"], "assetType": "รายวิชาเต็ม (Full Course)", "models": ["Model 1: Direct Course", "Model 6: Pre-University Track"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment) | Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track)", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 2, "hours": 0, "eps": 0, "durationLabel": "2 หน่วยกิต", "durationCat": "2 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "30", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 24, "code": "KMUTT-24", "rawCode": "", "faculty": "สาขาเทคโนโลยีมีเดีย (MDT)", "facultyFull": "เทคโนโลยีมีเดีย", "title": "การพัฒนาเกมบนมือถือ", "tags": ["Coding", "Design", "Media", "Tech", "Game"], "assetType": "รายวิชาเต็ม (Full Course)", "models": ["Model 1: Direct Course", "Model 2: Train-the-Trainer"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment) | Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 3, "hours": 0, "eps": 0, "durationLabel": "3 หน่วยกิต", "durationCat": "3 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Portfolio ยื่น TCAS"], "creditBankRaw": "Portfolio & เกรด C ขึ้นไปเทียบโอนวิชาใน MDT ได้", "formats": ["On-Campus / Onsite", "Train-the-Trainer"], "formatRaw": "Onsite", "groupSize": "30", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 25, "code": "FIET-OL-01", "rawCode": "FIET-OL-01", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "โครงการอบรม Online Live: หัวข้อการทำวิทยฐานะ ว PA สำหรับครู (4 EP)", "tags": ["Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 4, "durationLabel": "4 EP", "durationCat": "หลักสูตรระยะสั้น (ชั่วโมง/EP)", "benefits": ["ใบประกาศนียบัตร (Certificate)"], "creditBankRaw": "ใบประกาศนียบัตร (Certificate)", "formats": ["Online", "Train-the-Trainer"], "formatRaw": "Online Live สด ผ่าน Zoom", "groupSize": "ตามขนาดกลุ่ม", "price": 0, "priceStatus": "free", "priceLabel": "ฟรี (0 ฿)", "lo": "", "assessment": "", "note": ""}, {"uid": 26, "code": "FIET-OL-02", "rawCode": "FIET-OL-02", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "โครงการอบรม Online Live: Fiet EduTalk สำหรับครูอาชีวศึกษา (4 EP)", "tags": ["Teacher & Education", "Engineering", "Tech"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน", "อาชีวะ / อุตสาหกรรม"], "targetRaw": "ครูอาชีวศึกษา", "credits": 0, "hours": 0, "eps": 4, "durationLabel": "4 EP", "durationCat": "หลักสูตรระยะสั้น (ชั่วโมง/EP)", "benefits": ["ใบประกาศนียบัตร (Certificate)"], "creditBankRaw": "ใบประกาศนียบัตร (Certificate)", "formats": ["Online", "Train-the-Trainer"], "formatRaw": "Online Live สด ผ่าน Zoom", "groupSize": "ตามขนาดกลุ่ม", "price": 0, "priceStatus": "free", "priceLabel": "ฟรี (0 ฿)", "lo": "", "assessment": "", "note": ""}, {"uid": 27, "code": "FIET-OL-03", "rawCode": "FIET-OL-03", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "โครงการอบรม Online Live: หัวข้อวิทยฐานะ ว PA สำหรับผู้บริหารสถานศึกษา (4 EP)", "tags": ["Teacher & Education", "Leadership & Management"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ผู้บริหารสถานศึกษา"], "targetRaw": "ผู้บริหารสถานศึกษา", "credits": 0, "hours": 0, "eps": 4, "durationLabel": "4 EP", "durationCat": "หลักสูตรระยะสั้น (ชั่วโมง/EP)", "benefits": ["ใบประกาศนียบัตร (Certificate)"], "creditBankRaw": "ใบประกาศนียบัตร (Certificate)", "formats": ["Online", "Train-the-Trainer"], "formatRaw": "Online Live สด ผ่าน Zoom", "groupSize": "ตามขนาดกลุ่ม", "price": 0, "priceStatus": "free", "priceLabel": "ฟรี (0 ฿)", "lo": "", "assessment": "", "note": ""}, {"uid": 28, "code": "FIET-OL-04", "rawCode": "FIET-OL-04", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรอบรม Online กับ Fiet Connect: การสร้างสื่อการสอน ทำนิทาน ละครคุณธรรม Presentation (ใช้ AI)", "tags": ["AI", "Media", "Design", "Teacher & Education", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["ใบประกาศนียบัตร (Certificate)"], "creditBankRaw": "ใบประกาศนียบัตร (Certificate)", "formats": ["Online", "Train-the-Trainer"], "formatRaw": "Online (Fiet Connect)", "groupSize": "ตามขนาดกลุ่ม", "price": 0, "priceStatus": "free", "priceLabel": "ฟรี (0 ฿)", "lo": "", "assessment": "", "note": ""}, {"uid": 29, "code": "FIET-TD-01", "rawCode": "FIET-TD-01", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรการประยุกต์ใช้ AI ในการออกแบบการจัดการเรียนรู้", "tags": ["AI", "Design", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 30, "code": "FIET-TD-02", "rawCode": "FIET-TD-02", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรการประยุกต์ใช้ AI ในการพัฒนาการวิจัยในชั้นเรียน", "tags": ["AI", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 31, "code": "FIET-TD-03", "rawCode": "FIET-TD-03", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรการประยุกต์ใช้ AI ในการออกแบบการวัดและประเมินผลทางการศึกษา", "tags": ["AI", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 32, "code": "FIET-TD-04", "rawCode": "FIET-TD-04", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรการประยุกต์ใช้ AI ในการสร้างสื่อและกิจกรรมการเรียนรู้", "tags": ["AI", "Media", "Design", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 33, "code": "FIET-TD-05", "rawCode": "FIET-TD-05", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรการประยุกต์ใช้ AI ในการสร้างเกมอย่างง่าย", "tags": ["AI", "Design", "Game", "Teacher & Education", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 34, "code": "FIET-TD-06", "rawCode": "FIET-TD-06", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรการประยุกต์ใช้ AI ในการสร้างนวัตกรรมและการวิจัยสำหรับการขอวิทยฐานะครูเชี่ยวชาญ", "tags": ["AI", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ครูผู้สอน"], "targetRaw": "ครู", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 35, "code": "FIET-TD-07", "rawCode": "FIET-TD-07", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตร NextGen Educational Leaders: ผู้นำการศึกษายุคใหม่คิดเชิงกลยุทธ์ ใช้นวัตกรรม เพื่อขับเคลื่อนพัฒนาการศึกษา", "tags": ["Leadership & Management", "Teacher & Education"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 2: Train-the-Trainer"], "modelsRaw": "Model 2: Train-the-Trainer + สื่อการสอน", "targets": ["ผู้บริหารสถานศึกษา"], "targetRaw": "ผู้บริหาร / ผู้นำการศึกษา", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["Train-the-Trainer"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 36, "code": "FIET-ART-01", "rawCode": "FIET-ART-01", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "การพัฒนาศักยภาพศิลปะยุคใหม่ จากเส้นสู่ศิลป์: Doodle X AI", "tags": ["AI", "Design", "Media", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 1: Direct Course"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ครอบครัวและคนทุกช่วงวัย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["On-School / Co-Delivery"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 37, "code": "FIET-ART-02", "rawCode": "FIET-ART-02", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "สร้างศิลปะสีโปสเตอร์ผสานพลัง AI", "tags": ["AI", "Design", "Media", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 1: Direct Course"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ครอบครัวและคนทุกช่วงวัย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["On-School / Co-Delivery"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 38, "code": "FIET-ART-03", "rawCode": "FIET-ART-03", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "พื้นฐานการถ่ายภาพบุคคลและจัดไฟสตูดิโอ Light & Portrait: ถอดรหัสการจัดแสงเพื่อภาพบุคคลในสตูดิโอ", "tags": ["Media", "Design", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 1: Direct Course"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ครอบครัวและคนทุกช่วงวัย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["On-School / Co-Delivery"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 39, "code": "FIET-ART-04", "rawCode": "FIET-ART-04", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "ปลุกพลังความคิดสร้างสรรค์ไร้ขีดจำกัด: Art x AI", "tags": ["AI", "Design", "Media", "กิจกรรมสร้างสรรค์/Hobby"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 1: Direct Course"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ครอบครัวและคนทุกช่วงวัย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["On-School / Co-Delivery"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 40, "code": "FIET-IND-01", "rawCode": "FIET-IND-01", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรอบรมกลุ่มอุตสาหกรรมด้านพลังงาน", "tags": ["Engineering", "Tech", "Energy & EV", "Sustainability & Environment"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 1: Direct Course"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["ครอบครัว / บุคคลทั่วไป", "อาชีวะ / อุตสาหกรรม"], "targetRaw": "บุคลากรและผู้สนใจด้านอุตสาหกรรม", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["On-School / Co-Delivery"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 41, "code": "FIET-IND-02", "rawCode": "FIET-IND-02", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรอบรมกลุ่มยานยนต์ไฟฟ้า (EV)", "tags": ["Engineering", "Tech", "Energy & EV"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 1: Direct Course"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["ครอบครัว / บุคคลทั่วไป", "อาชีวะ / อุตสาหกรรม"], "targetRaw": "บุคลากรและผู้สนใจด้านอุตสาหกรรม", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["On-School / Co-Delivery"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 42, "code": "FIET-IND-03", "rawCode": "FIET-IND-03", "faculty": "คณะครุศาสตร์ฯ (FIET)", "facultyFull": "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี (FIET)", "title": "หลักสูตรอบรมกลุ่มอุตสาหกรรมหม้อน้ำและอุปกรณ์รับแรงดัน", "tags": ["Engineering", "Tech", "Energy & EV"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Model 1: Direct Course"], "modelsRaw": "Model 1: ยกทั้งคอร์สไปสอน (Direct Course Deployment)", "targets": ["ครอบครัว / บุคคลทั่วไป", "อาชีวะ / อุตสาหกรรม"], "targetRaw": "บุคลากรและผู้สนใจด้านอุตสาหกรรม", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["On-School / Co-Delivery"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 43, "code": "BIF51100", "rawCode": "BIF51100", "faculty": "คณะทรัพยากรชีวภาพฯ (SBT)", "facultyFull": "คณะทรัพยากรชีวภาพและเทคโนโลยี", "title": "Programming Fundamentals (Python) (สอนภาษาอังกฤษ)", "tags": ["Coding", "Tech", "Sciences", "Computer Eng"], "assetType": "โมดูล OBEM", "models": ["Model 6: Pre-University Track"], "modelsRaw": "Model 6: เปิดให้นักเรียนมาเรียนวิชาพื้นฐาน (Pre-University Track)", "targets": ["ครูผู้สอน"], "targetRaw": "คุณครูชีววิทยา ครูคอมพิวเตอร์", "credits": 3, "hours": 0, "eps": 0, "durationLabel": "3 หน่วยกิต", "durationCat": "3 หน่วยกิต", "benefits": ["เทียบโอนหน่วยกิต ป.ตรี มจธ.", "Official Transcript"], "creditBankRaw": "เก็บเกรดในระบบทะเบียน, เกรด S ขึ้นไป เทียบโอนเป็นรายวิชาปรับพื้นฐานได้", "formats": ["On-Campus / Onsite"], "formatRaw": "Onsite (Hands-on)", "groupSize": "10", "price": 14600, "priceStatus": "paid", "priceLabel": "14,600 ฿", "lo": "Learners can explain programming fundamentals and do programming to solve basic computational or biological problems.", "assessment": "Assignments + Capstone project", "note": ""}, {"uid": 44, "code": "FEN10101", "rawCode": "FEN10101", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะพื้นฐานและความปลอดภัยด้านไฟฟ้าและอิเล็กทรอนิกส์ (Essential Skills and Safety in Electrical and Electronics Works)", "tags": ["Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "40", "price": 3000, "priceStatus": "paid", "priceLabel": "3,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 45, "code": "FEN10102", "rawCode": "FEN10102", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะพื้นฐานและความปลอดภัยด้านงานเชื่อม ระบบท่อภายในอาคาร และงานคอนกรีต (Essential Skills and Safety in Welding, Plumbing System, and Concrete Works)", "tags": ["Engineering", "Architecture"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "40", "price": 3000, "priceStatus": "paid", "priceLabel": "3,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 46, "code": "FEN10103", "rawCode": "FEN10103", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะพื้นฐานและความปลอดภัยในการใช้เครื่องมือช่างและเครื่องมือกล (Essential Skills and Safety in Uses of Hand Tools and Machine Tools)", "tags": ["Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "40", "price": 3000, "priceStatus": "paid", "priceLabel": "3,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 47, "code": "FEN10104", "rawCode": "FEN10104", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะพื้นฐานและความปลอดภัยสำหรับการใช้งานเครื่องมือการผลิตแบบดิจิทัล (Essential Skills and Safety for Uses of Digital Fabrication Tools)", "tags": ["Engineering", "Design", "Tech", "Architecture"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "40", "price": 3000, "priceStatus": "paid", "priceLabel": "3,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 48, "code": "FEN10105", "rawCode": "FEN10105", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะพื้นฐานและความปลอดภัยในการใช้คอมพิวเตอร์และปัญญาประดิษฐ์ (Essential Skills and Safety in Use of Computer and Artificial Intelligence)", "tags": ["AI", "Tech", "Computer Eng"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "40", "price": 3000, "priceStatus": "paid", "priceLabel": "3,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 49, "code": "FEN11101", "rawCode": "FEN11101", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "การเขียนโปรแกรมคอมพิวเตอร์สำหรับวิศวกร: การเขียนโปรแกรมแบบมีเงื่อนไขและวนซ้ำ (Computer Programming for Engineers: Conditional and Loop Programming)", "tags": ["Coding", "Computer Eng", "Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 50, "code": "FEN11102", "rawCode": "FEN11102", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "การเขียนโปรแกรมคอมพิวเตอร์สำหรับวิศวกร: การเขียนโปรแกรมแบบมีโครงสร้าง (Computer Programming for Engineers: Modular Programming)", "tags": ["Coding", "Computer Eng", "Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 51, "code": "FEN11103", "rawCode": "FEN11103", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "การเขียนโปรแกรมคอมพิวเตอร์สำหรับวิศวกร: การเขียนโปรแกรมแบบมีโครงสร้างข้อมูลและไฟล์ (Computer Programming for Engineers: Programming with Data Structures and File Processing)", "tags": ["Coding", "Computer Eng", "Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Model 5: Lab-Embedded Research"], "modelsRaw": "Model 5: เปิดให้นักเรียนมาทำวิจัยในมจธ. (Lab-Embedded Research)", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 52, "code": "FEN11201", "rawCode": "FEN11201", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "พื้นฐานการวิเคราะห์วงจรไฟฟ้า (Fundamentals of Electric Circuit Analysis)", "tags": ["Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 53, "code": "FEN11202", "rawCode": "FEN11202", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "พื้นฐานเครื่องจักรกลไฟฟ้า (Fundamentals of Electrical Machines)", "tags": ["Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 54, "code": "FEN11203", "rawCode": "FEN11203", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "พื้นฐานการวัดทางไฟฟ้า (Fundamentals of Electrical Measurements)", "tags": ["Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 55, "code": "FEN12101", "rawCode": "FEN12101", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะเชิงเทคนิคที่จำเป็นสำหรับการพัฒนาและออกแบบระบบอัตโนมัติ (Essential Technical Skills for Automation Systems Development)", "tags": ["Engineering", "Robotics", "Tech", "Computer Eng"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 56, "code": "FEN12102", "rawCode": "FEN12102", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะเชิงเทคนิคเพื่อปูเส้นทางสู่ระบบอินเทอร์เน็ตของสรรพสิ่ง (IoT) (Essential Technical Skills for Paving the Way to Internet of Things)", "tags": ["Engineering", "Tech", "Computer Eng", "Robotics", "Coding"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 57, "code": "FEN12103", "rawCode": "FEN12103", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ทักษะเชิงเทคนิคที่จำเป็นสำหรับปัญญาประดิษฐ์เชิงปฏิบัติการ (Machine Learning: ML สู่ Generative Artificial Intelligence: GenAI) (Essential Technical Skills for Practical Artificial Intelligence: From Machine Learning (ML) to Generative Artificial Intelligence (Gen AI))", "tags": ["AI", "Coding", "Computer Eng", "Engineering", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 58, "code": "FEN12201", "rawCode": "FEN12201", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "พื้นฐานวิศวกรรมและการจัดการสิ่งแวดล้อม: เทคโนโลยีสิ่งแวดล้อมและการจัดการคุณภาพน้ำ (Fundamentals in Environmental Engineering and Management: Environmental Technology and Water Quality Management)", "tags": ["Engineering", "Sciences", "Sustainability & Environment", "พัฒนาชุมชน"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 59, "code": "FEN12202", "rawCode": "FEN12202", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "พื้นฐานวิศวกรรมและการจัดการสิ่งแวดล้อม: การจัดการขยะ การจัดการขยะอันตราย และการบำบัด (Fundamentals in Environmental Engineering and Management: Solid Waste Management, Hazardous Waste Management and Treatment Processes)", "tags": ["Engineering", "Sciences", "Sustainability & Environment", "พัฒนาชุมชน"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 60, "code": "FEN12203", "rawCode": "FEN12203", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "พื้นฐานวิศวกรรมและการจัดการสิ่งแวดล้อม: มลพิษเสียง มลพิษอากาศ บริบทโลก ความยั่งยืน และผลกระทบสิ่งแวดล้อม (Fundamentals in Environmental Engineering and Management: Noise Pollution, Air Pollution, Global Contexts, Sustainability and Environmental Impact)", "tags": ["Engineering", "Sciences", "Sustainability & Environment", "พัฒนาชุมชน"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": 6000, "priceStatus": "paid", "priceLabel": "6,000 ฿", "lo": "", "assessment": "", "note": ""}, {"uid": 61, "code": "CET68000", "rawCode": "CET68000", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "ดิจิทัลทวิน: การจำลองเสมือนจริงเพื่องานวิศวกรรม (Digital Twin: Virtual Simulation for Engineering)", "tags": ["Engineering", "Tech", "Design", "Computer Eng", "Architecture"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 62, "code": "CET64401", "rawCode": "CET64401", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "กลศาสตร์คลื่นทะเลและสภาพแวดล้อมทางทะเล (Ocean Wave Mechanics and Marine Environment)", "tags": ["Engineering", "Sciences", "Sustainability & Environment"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 63, "code": "CET64402", "rawCode": "CET64402", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "สถิตศาสตร์ของเหลวและแรงไฮโดรไดนามิก (Hydrostatics and Hydrodynamic Forces)", "tags": ["Engineering", "Sciences"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 64, "code": "CET64403", "rawCode": "CET64403", "faculty": "คณะวิศวกรรมศาสตร์", "facultyFull": "คณะวิศวกรรมศาสตร์", "title": "แรงสิ่งแวดล้อมและปฏิสัมพันธ์คลื่น–โครงสร้าง (Environmental Loads and Wave–Structure Interaction)", "tags": ["Engineering", "Sciences", "Architecture"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["ยืดหยุ่น / ตามตกลง"], "formatRaw": "ตามข้อตกลงร่วมกับโรงเรียน", "groupSize": "ตามขนาดกลุ่ม", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": ""}, {"uid": 65, "code": "GEC 21101", "rawCode": "GEC 21101", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "สะท้อนคิดความหลากหลายทางสังคม (Reflection of Social Diversity)", "tags": ["Social & Ethics", "พัฒนาชุมชน", "Happiness & Well-being"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "อธิบายความเชื่อมโยงระหว่างความหลากหลายของปัจเจกบุคคล บริบททางสังคม และปรากฏการณ์ ต่าง ๆ โดยใช้มุมมองทางสังคมศาสตร์เบื้องต้น Explain the connection between individual diversity, social context, and various phenomena using a basic social science perspective.", "assessment": "", "note": ""}, {"uid": 66, "code": "GEC 21102", "rawCode": "GEC 21102", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "วิธีการสำรวจสังคม (Methods of Social Investigation)", "tags": ["Social & Ethics", "พัฒนาชุมชน"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "เก็บรวบรวมข้อมูลเกี่ยวกับปรากฏการณ์และพฤติกรรมของมนุษย์ในสังคมได้อย่างเหมาะสมกับกรณีศึกษาที่กำหนด โดยใช้วิธีและเครื่องมือวิจัยทางสังคมศาสตร์เบื้องต้น Collect data on social phenomena and human behavior appropriately for a given case study using basic social science research methods and tools.", "assessment": "", "note": ""}, {"uid": 67, "code": "GEC 22001", "rawCode": "GEC 22001", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "เปิดใจเรียนรู้ผู้อื่น (Interactive Diversity Understanding)", "tags": ["Social & Ethics", "พัฒนาชุมชน", "Happiness & Well-being"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "สะท้อนเรื่องราว วิถีชีวิตและความเป็นอยู่ของผู้คนในสังคมจากกรณีศึกษา ผ่านการนำเสนอด้วยวิธีการและช่องทางที่หลากหลาย Reflect on the stories, lifestyles, and living conditions of people in society from case studies, through presentation using diverse methods and channels.", "assessment": "", "note": ""}, {"uid": 68, "code": "GEC 22202", "rawCode": "GEC 22202", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "ความสัมพันธ์ระหว่างมนุษย์กับธรรมชาติ (Interrelationship between Humans and Nature)", "tags": ["Sustainability & Environment", "Happiness & Well-being", "พัฒนาชุมชน"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "นำเสนอความสัมพันธ์ระหว่างมนุษย์กับธรรมชาติที่สะท้อนบทบาทและความสำคัญของธรรมชาติที่มีต่อมนุษย์ Narrate the relationship between humans and nature, reflecting the role and importance of nature to humans.", "assessment": "", "note": ""}, {"uid": 69, "code": "GEC 32101", "rawCode": "GEC 32101", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "ศิลปะแห่งการเป็นผู้นำ (Art of Leadership)", "tags": ["Leadership & Management", "Happiness & Well-being"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "วิเคราะห์รูปแบบการเป็นผู้นำของตนเองผ่านการศึกษาผู้นำองค์กรที่ประสบความสำเร็จได้ Analyze self-leadership styles by studying successful organizational leaders.", "assessment": "", "note": ""}, {"uid": 70, "code": "GEC 32201", "rawCode": "GEC 32201", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "การบริหารจัดการตนเองอย่างมีประสิทธิภาพ (Effective Self-Management)", "tags": ["Happiness & Well-being", "Leadership & Management"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "ออกแบบแผนการบริหารจัดการตนเองโดยกำหนดเป้าหมาย วางแผนการใช้ทรัพยากร ที่เกี่ยวข้องเพื่อสนับสนุนการบรรลุเป้าหมายได้ Design a self-management plan by setting goals and planning the use of relevant resources to support the achievement of goals.", "assessment": "", "note": ""}, {"uid": 71, "code": "GEC 41101", "rawCode": "GEC 41101", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "การเข้าใจปัญหาของมนุษย์ในยุคปัญญาประดิษฐ์ (Understanding Problems of Humans in AI Era)", "tags": ["AI", "Social & Ethics", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "แยกแยะปัญหาของมนุษย์ที่สัมพันธ์กับความต้องการและความจำเป็นต่อการดำรงชีวิตตามยุคการ เปลี่ยนแปลงที่เป็นผลกระทบจากความก้าวหน้าทางเทคโนโลยี Analyze human problems related to needs and necessities for survival according to the era of change resulting from technological advancements", "assessment": "", "note": ""}, {"uid": 72, "code": "GEC 41201", "rawCode": "GEC 41201", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "การสะท้อนคิดในยุคปัญญาประดิษฐ์ (Reflective Thinking in AI Era)", "tags": ["AI", "Social & Ethics", "Happiness & Well-being"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "สะท้อนความคิดจากประสบการณ์ตนเองผ่านช่องทางการสะท้อนคิดที่หลากหลายอย่างเป็นระบบ ในยุคปัญญาประดิษฐ์ Reflecting thoughts from personal experiences through various systematic channels of reflection in the era of artificial intelligence.", "assessment": "", "note": ""}, {"uid": 73, "code": "GEC 41202", "rawCode": "GEC 41202", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "มุมมองทางจริยธรรมต่อเทคโนโลยีปัญญาประดิษฐ์ (Ethical and Global Perspectives on AI)", "tags": ["AI", "Social & Ethics", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "แสดงความคิดเห็นต่อประเด็นจริยธรรมที่เกิดจากการใช้เทคโนโลยีปัญญาประดิษฐ์ Express opinions on ethical issues arising from the use of artificial intelligence technology", "assessment": "", "note": ""}, {"uid": 74, "code": "GEC 42101", "rawCode": "GEC 42101", "faculty": "GEC (คณะศิลปศาสตร์)", "facultyFull": "สำนักงานวิชาศึกษาทั่วไป คณะศิลปศาสตร์", "title": "การแก้ไขปัญหาของมนุษย์ในยุคปัญญาประดิษฐ์ (Human- Centered Problem Solving in AI Era)", "tags": ["AI", "Design", "Social & Ethics", "Tech"], "assetType": "โมดูล OBEM", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"], "targetRaw": "นักเรียน ม.4–ม.6 (ทุกสายการเรียน)", "credits": 1, "hours": 0, "eps": 0, "durationLabel": "1 หน่วยกิต", "durationCat": "1 หน่วยกิต", "benefits": ["สะสมหน่วยกิต Credit Bank (OBEM)"], "creditBankRaw": "สะสมหน่วยกิตในระบบ Credit Bank (OBEM)", "formats": ["Hybrid (Onsite + Online)"], "formatRaw": "Hybrid", "groupSize": "40", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "เสนอทางเลือกอย่างสร้างสรรค์ในการแก้ไขปัญหาที่มีมนุษย์เป็นศูนย์กลาง ที่สอดคล้องกับบริบทและ เงื่อนไขต่าง ๆ ของปัญหา โดยใช้ผู้ช่วยอัจฉริยะเทคโนโลยีปัญญาประดิษฐ์ (AI) Propose creative solutions for human-centered problem-solving that align with the context and conditions of the issue, utilizing intelligent assistants powered by artificial intelligence (AI)", "assessment": "", "note": ""}, {"uid": 75, "code": "KMUTT-75", "rawCode": "", "faculty": "คณะเทคโนโลยีสารสนเทศ (SIT)", "facultyFull": "คณะเทคโนโลยีสารสนเทศ (SIT)", "title": "Digital Literacy", "tags": ["Tech", "Computer Eng"], "assetType": "โครงการประเมินทักษะ", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["ยืดหยุ่น / ไม่ระบุ"], "targetRaw": "ยืดหยุ่นตามกลุ่มเป้าหมาย", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["รับรองสมรรถนะ / Earn Credit"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["สอบประเมินทักษะ (On-Campus)"], "formatRaw": "สอบ Onsite", "groupSize": "20", "price": 1000, "priceStatus": "paid", "priceLabel": "1,000 ฿", "lo": "", "assessment": "ระบบสอบของคณะ", "note": "จัดสอบวันอาทิตย์"}, {"uid": 76, "code": "CSC122", "rawCode": "CSC122", "faculty": "คณะเทคโนโลยีสารสนเทศ (SIT)", "facultyFull": "คณะเทคโนโลยีสารสนเทศ (SIT)", "title": "Introduction to Programming Lab (Java)", "tags": ["Coding", "Tech", "Computer Eng"], "assetType": "โครงการประเมินทักษะ (Earn)", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 2, "hours": 0, "eps": 0, "durationLabel": "2 หน่วยกิต", "durationCat": "2 หน่วยกิต", "benefits": ["รับรองสมรรถนะ / Earn Credit"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["สอบประเมินทักษะ (On-Campus)"], "formatRaw": "สอบ Onsite", "groupSize": "20", "price": 1000, "priceStatus": "paid", "priceLabel": "1,000 ฿", "lo": "", "assessment": "ระบบสอบของคณะ", "note": "จัดสอบวันอาทิตย์"}, {"uid": 77, "code": "INT243", "rawCode": "INT243", "faculty": "คณะเทคโนโลยีสารสนเทศ (SIT)", "facultyFull": "คณะเทคโนโลยีสารสนเทศ (SIT)", "title": "Python Programming", "tags": ["Coding", "Tech", "Computer Eng"], "assetType": "โครงการประเมินทักษะ (Earn)", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 3, "hours": 0, "eps": 0, "durationLabel": "3 หน่วยกิต", "durationCat": "3 หน่วยกิต", "benefits": ["รับรองสมรรถนะ / Earn Credit"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["สอบประเมินทักษะ (On-Campus)"], "formatRaw": "สอบ Onsite", "groupSize": "20", "price": 1000, "priceStatus": "paid", "priceLabel": "1,000 ฿", "lo": "", "assessment": "ระบบสอบของคณะ", "note": "จัดสอบวันอาทิตย์"}, {"uid": 78, "code": "KMUTT-78", "rawCode": "", "faculty": "คณะเทคโนโลยีสารสนเทศ (SIT)", "facultyFull": "คณะเทคโนโลยีสารสนเทศ (SIT)", "title": "Cybersecurity", "tags": ["Tech", "Computer Eng"], "assetType": "โครงการอบรม (Training) / อบรมเชิงปฏิบัติการ (Workshop)", "models": ["Flexible / รอกำหนดโมเดล"], "modelsRaw": "ยืดหยุ่นตามข้อตกลงร่วมกับโรงเรียน", "targets": ["นักเรียน ม.4–ม.6", "ครอบครัว / บุคคลทั่วไป"], "targetRaw": "ม.4-ม.6 หรือผู้สนใจ", "credits": 0, "hours": 0, "eps": 0, "durationLabel": "รอระบุเวลา", "durationCat": "รอระบุหน่วยกิต/ชม.", "benefits": ["เกียรติบัตร / รอระบุเงื่อนไข"], "creditBankRaw": "รอระบุรายละเอียดการรับรองผล", "formats": ["สอบประเมินทักษะ (On-Campus)"], "formatRaw": "สอบ Onsite", "groupSize": "30", "price": null, "priceStatus": "tbd", "priceLabel": "รอเสนอราคา", "lo": "", "assessment": "", "note": "ช่วงเวลาจัดอบรมแล้วแต่ตกลง"}];
+const PRESETS = [{"id": "track1", "badge": "TRACK 1", "name": "Coding & AI Learning Pathway", "subtitle": "เส้นทางพัฒนาทักษะโค้ดดิ้ง ปัญญาประดิษฐ์ และจริยธรรม AI (M.4–M.6)", "audience": "นักเรียน ม.4–ม.6", "items": [{"uid": 48, "tier": "Beginner (M.4)"}, {"uid": 17, "tier": "Beginner (M.4)"}, {"uid": 71, "tier": "Beginner (M.4)"}, {"uid": 72, "tier": "Beginner (M.4)"}, {"uid": 49, "tier": "Intermediate (M.4-5)"}, {"uid": 50, "tier": "Intermediate (M.4-5)"}, {"uid": 51, "tier": "Intermediate (M.4-5)"}, {"uid": 19, "tier": "Intermediate (M.4-5)"}, {"uid": 73, "tier": "Intermediate (M.4-5)"}, {"uid": 57, "tier": "Advanced (M.5-6)"}, {"uid": 61, "tier": "Advanced (M.5-6)"}, {"uid": 22, "tier": "Advanced (M.5-6)"}, {"uid": 74, "tier": "Advanced (M.5-6)"}]}, {"id": "track2", "badge": "TRACK 2", "name": "Robotics, IoT & Automation Pathway", "subtitle": "เส้นทางวิศวกรรมไฟฟ้า IoT ระบบอัตโนมัติ และ Digital Twin (M.4–M.6)", "audience": "นักเรียน ม.4–ม.6", "items": [{"uid": 44, "tier": "Beginner (M.4)"}, {"uid": 47, "tier": "Beginner (M.4)"}, {"uid": 20, "tier": "Intermediate (M.4-5)"}, {"uid": 56, "tier": "Intermediate (M.4-5)"}, {"uid": 70, "tier": "Intermediate (M.4-5)"}, {"uid": 55, "tier": "Advanced (M.5-6)"}, {"uid": 52, "tier": "Advanced (M.5-6)"}, {"uid": 61, "tier": "Advanced (M.5-6)"}, {"uid": 74, "tier": "Advanced (M.5-6)"}]}, {"id": "track3", "badge": "TRACK 3", "name": "Digital Media, Game & Creative Tech", "subtitle": "เส้นทางสื่อดิจิทัล ศิลปะผสาน AI 3D Maya และการพัฒนาเกม (M.4–M.6)", "audience": "นักเรียน ม.4–ม.6 (ทุกสาย)", "items": [{"uid": 36, "tier": "Beginner (M.4)"}, {"uid": 39, "tier": "Beginner (M.4)"}, {"uid": 17, "tier": "Beginner (M.4)"}, {"uid": 65, "tier": "Beginner (M.4)"}, {"uid": 67, "tier": "Beginner (M.4)"}, {"uid": 16, "tier": "Intermediate (M.4-5)"}, {"uid": 18, "tier": "Intermediate (M.4-5)"}, {"uid": 38, "tier": "Intermediate (M.4-5)"}, {"uid": 66, "tier": "Intermediate (M.4-5)"}, {"uid": 24, "tier": "Advanced (M.5-6)"}, {"uid": 21, "tier": "Advanced (M.5-6)"}, {"uid": 22, "tier": "Advanced (M.5-6)"}]}, {"id": "track4a", "badge": "TRACK 4A", "name": "Teacher Upskilling: AI & ว PA (Package A)", "subtitle": "ชุดพัฒนาครูยุค AI การสอน วิจัยในชั้นเรียน และวิทยฐานะ ว PA (ทุกกลุ่มสาระ)", "audience": "ครูผู้สอนทุกกลุ่มสาระ", "items": [{"uid": 12, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 25, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 28, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 29, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 30, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 31, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 32, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 33, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 34, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 73, "tier": "Package A: ครูยุค AI & ว PA"}, {"uid": 74, "tier": "Package A: ครูยุค AI & ว PA"}]}, {"id": "track4b", "badge": "TRACK 4B", "name": "School Leadership Track (Package B)", "subtitle": "ชุดผู้บริหารสถานศึกษา การทำ ว PA ผู้บริหาร และภาวะผู้นำเชิงกลยุทธ์", "audience": "ผู้บริหารสถานศึกษา", "items": [{"uid": 27, "tier": "Package B: ผู้บริหารสถานศึกษา"}, {"uid": 35, "tier": "Package B: ผู้บริหารสถานศึกษา"}, {"uid": 69, "tier": "Package B: ผู้บริหารสถานศึกษา"}, {"uid": 70, "tier": "Package B: ผู้บริหารสถานศึกษา"}]}, {"id": "track5", "badge": "TRACK 5", "name": "Future Citizen & Human-Centered AI (GENED)", "subtitle": "ชุดวิชาศึกษาทั่วไป (10 โมดูล GEC) เปิดรับทุกแผนการเรียน เทียบโอนได้ทุกคณะ", "audience": "นักเรียน ม.4–ม.6 (วิทย์ & ศิลป์)", "items": [{"uid": 65, "tier": "Beginner (M.4)"}, {"uid": 67, "tier": "Beginner (M.4)"}, {"uid": 68, "tier": "Beginner (M.4)"}, {"uid": 70, "tier": "Beginner (M.4)"}, {"uid": 66, "tier": "Intermediate (M.4-5)"}, {"uid": 71, "tier": "Intermediate (M.4-5)"}, {"uid": 72, "tier": "Intermediate (M.4-5)"}, {"uid": 73, "tier": "Advanced (M.5-6)"}, {"uid": 74, "tier": "Advanced (M.5-6)"}, {"uid": 69, "tier": "Advanced (M.5-6)"}]}];
+
+const TIER_OPTIONS = [
+  "Beginner (M.4)",
+  "Intermediate (M.4-5)",
+  "Advanced (M.5-6)",
+  "Package A: ครูยุค AI & ว PA",
+  "Package B: ผู้บริหารสถานศึกษา",
+  "วิชาเลือกเสริม (Elective)"
+];
+
+// === APPLICATION STATE ===
+const state = {
+  search: "",
+  tagMode: "OR",
+  filtersHidden: false,
+  filters: {
+    tags: new Set(),
+    models: new Set(),
+    targets: new Set(),
+    duration: new Set(),
+    benefits: new Set(),
+    formats: new Set(),
+    price: new Set(),
+    faculty: new Set()
+  },
+  sort: "default",
+  viewMode: "cards",
+  activePreset: "track1",
+  selected: new Map(), // uid -> { tier }
+  modalUid: null
+};
+
+const PRICE_BUCKETS = [
+  { id: "free", label: "ฟรี (0 บาท)" },
+  { id: "low", label: "ไม่เกิน 2,000 บาท" },
+  { id: "mid", label: "2,001 – 4,000 บาท" },
+  { id: "high", label: "มากกว่า 4,000 บาท" },
+  { id: "tbd", label: "รอเสนอราคา (TBD)" }
+];
+
+function getPriceBucket(c) {
+  if (c.priceStatus === "free") return "free";
+  if (c.priceStatus === "tbd" || c.price === null) return "tbd";
+  if (c.price <= 2000) return "low";
+  if (c.price <= 4000) return "mid";
+  return "high";
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function toggleFilterSidebar() {
+  state.filtersHidden = !state.filtersHidden;
+  document.getElementById("left-pane").classList.toggle("filters-hidden", state.filtersHidden);
+  document.getElementById("toggle-filter-btn").innerHTML = state.filtersHidden ? "&#9776; แสดงตัวกรอง" : "&#9776; ซ่อนตัวกรอง";
+}
+
+// === PRESET LOADING ===
+function renderPresets() {
+  const grid = document.getElementById("preset-grid");
+  let html = PRESETS.map(p => {
+    const validItems = p.items.filter(it => COURSES.some(c => c.uid === it.uid));
+    const activeClass = state.activePreset === p.id ? "active" : "";
+    return `
+      <button class="preset-card ${activeClass}" onclick="loadPreset('${p.id}')">
+        <div>
+          <div class="preset-badge">
+            <span>${p.badge}</span>
+            <span class="preset-count">${validItems.length} วิชา</span>
+          </div>
+          <div class="preset-name">${escapeHtml(p.name)}</div>
+        </div>
+        <div class="preset-aud">${escapeHtml(p.audience)}</div>
+      </button>
+    `;
+  }).join("");
+
+  const scratchActive = state.activePreset === "scratch" ? "active" : "";
+  html += `
+    <button class="preset-card scratch ${scratchActive}" onclick="startFromScratch()">
+      <div>
+        <div class="preset-badge">
+          <span>CUSTOM</span>
+          <span class="preset-count">0 วิชา</span>
+        </div>
+        <div class="preset-name">+ สร้างใหม่จากศูนย์</div>
+      </div>
+      <div class="preset-aud">Start from Scratch</div>
+    </button>
+  `;
+  grid.innerHTML = html;
+}
+
+function loadPreset(presetId) {
+  const p = PRESETS.find(x => x.id === presetId);
+  if (!p) return;
+  state.activePreset = presetId;
+  state.selected.clear();
+  p.items.forEach(it => {
+    if (COURSES.some(c => c.uid === it.uid)) {
+      state.selected.set(it.uid, { tier: it.tier });
+    }
+  });
+  document.getElementById("pkg-name-input").value = `${p.badge}: ${p.name}`;
+  renderPresets();
+  renderCatalog();
+  renderBuilder();
+  showToast(`โหลดแม่แบบ "${p.name}" (${state.selected.size} รายการ) เรียบร้อย`);
+}
+
+function startFromScratch() {
+  state.activePreset = "scratch";
+  state.selected.clear();
+  document.getElementById("pkg-name-input").value = "Custom KMUTT-School Package";
+  renderPresets();
+  renderCatalog();
+  renderBuilder();
+  showToast("เริ่มสร้างแพ็กเกจใหม่จากศูนย์ — เลือกรายวิชาจากคลังฝั่งซ้ายได้เลย");
+}
+
+function clearPackage() {
+  state.activePreset = "scratch";
+  state.selected.clear();
+  renderPresets();
+  renderCatalog();
+  renderBuilder();
+  showToast("ล้างรายวิชาในแพ็กเกจแล้ว");
+}
+
+// === FILTER SIDEBAR RENDERING ===
+function toggleGroup(id) {
+  document.getElementById(id).classList.toggle("collapsed");
+}
+
+function setTagMode(mode) {
+  state.tagMode = mode;
+  document.getElementById("mode-or").classList.toggle("active", mode === "OR");
+  document.getElementById("mode-and").classList.toggle("active", mode === "AND");
+  renderCatalog();
+}
+
+function onSearchInput(val) {
+  state.search = val.trim().toLowerCase();
+  renderCatalog();
+}
+
+function toggleFilter(group, val) {
+  const set = state.filters[group];
+  if (set.has(val)) set.delete(val);
+  else set.add(val);
+  renderFilterSidebar();
+  renderCatalog();
+}
+
+function resetAllFilters() {
+  state.search = "";
+  document.getElementById("search-input").value = "";
+  Object.values(state.filters).forEach(s => s.clear());
+  renderFilterSidebar();
+  renderCatalog();
+}
+
+function countBy(fn) {
+  const map = new Map();
+  COURSES.forEach(c => {
+    const vals = fn(c);
+    (Array.isArray(vals) ? vals : [vals]).forEach(v => {
+      if (!v) return;
+      map.set(v, (map.get(v) || 0) + 1);
+    });
+  });
+  return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+}
+
+function updateActiveDots() {
+  const map = {
+    tags: "cnt-tags",
+    models: "cnt-models",
+    targets: "cnt-targets",
+    duration: "cnt-duration",
+    benefits: "cnt-benefits",
+    formats: "cnt-formats",
+    price: "cnt-price",
+    faculty: "cnt-faculty"
+  };
+  Object.entries(map).forEach(([k, elId]) => {
+    const sz = state.filters[k].size;
+    const el = document.getElementById(elId);
+    if (sz > 0) {
+      el.style.display = "inline";
+      el.textContent = sz;
+    } else {
+      el.style.display = "none";
+    }
+  });
+}
+
+function renderCheckList(containerId, group, entries) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = entries.map(([val, cnt]) => {
+    const checked = state.filters[group].has(val) ? "checked" : "";
+    const safeVal = val.replace(/'/g, "\\'");
+    return `
+      <label class="check-item">
+        <span class="check-left">
+          <input type="checkbox" ${checked} onchange="toggleFilter('${group}', '${safeVal}')" />
+          <span>${escapeHtml(val)}</span>
+        </span>
+        <span class="check-count">${cnt}</span>
+      </label>
+    `;
+  }).join("");
+}
+
+function renderFilterSidebar() {
+  const tagEntries = countBy(c => c.tags);
+  document.getElementById("filter-tags").innerHTML = tagEntries.map(([val, cnt]) => {
+    const active = state.filters.tags.has(val) ? "active" : "";
+    const safeVal = val.replace(/'/g, "\\'");
+    return `<button class="tag-pill ${active}" onclick="toggleFilter('tags', '${safeVal}')">${escapeHtml(val)} <span class="cnt">${cnt}</span></button>`;
+  }).join("");
+
+  renderCheckList("filter-models", "models", countBy(c => c.models));
+  renderCheckList("filter-targets", "targets", countBy(c => c.targets));
+
+  const durOrder = ["1 หน่วยกิต", "2 หน่วยกิต", "3 หน่วยกิต", "หลักสูตรระยะสั้น (ชั่วโมง/EP)", "รอระบุหน่วยกิต/ชม."];
+  const durMap = new Map(countBy(c => c.durationCat));
+  const durEntries = durOrder.filter(k => durMap.has(k)).map(k => [k, durMap.get(k)]);
+  renderCheckList("filter-duration", "duration", durEntries);
+
+  renderCheckList("filter-benefits", "benefits", countBy(c => c.benefits));
+  renderCheckList("filter-formats", "formats", countBy(c => c.formats));
+
+  const priceMap = new Map(countBy(c => getPriceBucket(c)));
+  document.getElementById("filter-price").innerHTML = PRICE_BUCKETS.map(b => {
+    const cnt = priceMap.get(b.id) || 0;
+    const checked = state.filters.price.has(b.id) ? "checked" : "";
+    return `
+      <label class="check-item">
+        <span class="check-left">
+          <input type="checkbox" ${checked} onchange="toggleFilter('price', '${b.id}')" />
+          <span>${b.label}</span>
+        </span>
+        <span class="check-count">${cnt}</span>
+      </label>
+    `;
+  }).join("");
+
+  renderCheckList("filter-faculty", "faculty", countBy(c => c.faculty));
+  updateActiveDots();
+}
+
+// === FILTERING LOGIC ===
+function getFilteredCourses() {
+  let list = COURSES.filter(c => {
+    if (state.search) {
+      const hay = `${c.code} ${c.title} ${c.faculty} ${c.tags.join(" ")} ${c.lo} ${c.creditBankRaw} ${c.targetRaw}`.toLowerCase();
+      if (!hay.includes(state.search)) return false;
+    }
+    if (state.filters.tags.size > 0) {
+      const arr = Array.from(state.filters.tags);
+      if (state.tagMode === "OR") {
+        if (!arr.some(t => c.tags.includes(t))) return false;
+      } else {
+        if (!arr.every(t => c.tags.includes(t))) return false;
+      }
+    }
+    if (state.filters.models.size > 0 && !c.models.some(m => state.filters.models.has(m))) return false;
+    if (state.filters.targets.size > 0 && !c.targets.some(t => state.filters.targets.has(t))) return false;
+    if (state.filters.duration.size > 0 && !state.filters.duration.has(c.durationCat)) return false;
+    if (state.filters.benefits.size > 0 && !c.benefits.some(b => state.filters.benefits.has(b))) return false;
+    if (state.filters.formats.size > 0 && !c.formats.some(f => state.filters.formats.has(f))) return false;
+    if (state.filters.price.size > 0 && !state.filters.price.has(getPriceBucket(c))) return false;
+    if (state.filters.faculty.size > 0 && !state.filters.faculty.has(c.faculty)) return false;
+    return true;
+  });
+
+  if (state.sort === "price-asc") {
+    list.sort((a, b) => (a.price === null ? 9999999 : a.price) - (b.price === null ? 9999999 : b.price));
+  } else if (state.sort === "price-desc") {
+    list.sort((a, b) => (b.price === null ? -1 : b.price) - (a.price === null ? -1 : a.price));
+  } else if (state.sort === "credits-desc") {
+    list.sort((a, b) => (b.credits || 0) - (a.credits || 0));
+  } else if (state.sort === "faculty") {
+    list.sort((a, b) => a.faculty.localeCompare(b.faculty, "th"));
+  }
+  return list;
+}
+
+function renderActiveChips() {
+  const bar = document.getElementById("active-filters-bar");
+  const chips = [];
+  if (state.search) {
+    chips.push(`<span class="active-chip">ค้นหา: "${escapeHtml(state.search)}" <button onclick="onSearchInput('');document.getElementById('search-input').value=''">&times;</button></span>`);
+  }
+  const priceLabelMap = Object.fromEntries(PRICE_BUCKETS.map(b => [b.id, b.label]));
+  Object.entries(state.filters).forEach(([group, set]) => {
+    set.forEach(val => {
+      const display = group === "price" ? (priceLabelMap[val] || val) : val;
+      const safeVal = val.replace(/'/g, "\\'");
+      chips.push(`<span class="active-chip">${escapeHtml(display)} <button onclick="toggleFilter('${group}', '${safeVal}')">&times;</button></span>`);
+    });
+  });
+  bar.innerHTML = chips.join("");
+}
+
+function onSortChange(v) {
+  state.sort = v;
+  renderCatalog();
+}
+
+function setViewMode(mode) {
+  state.viewMode = mode;
+  document.getElementById("view-cards").classList.toggle("active", mode === "cards");
+  document.getElementById("view-table").classList.toggle("active", mode === "table");
+  renderCatalog();
+}
+
+function inferDefaultTier(c) {
+  if (c.targets.includes("ผู้บริหารสถานศึกษา")) return "Package B: ผู้บริหารสถานศึกษา";
+  if (c.targets.includes("ครูผู้สอน")) return "Package A: ครูยุค AI & ว PA";
+  if (c.credits >= 2 || c.code.includes("121") || c.code.includes("68000") || c.code.includes("31102")) return "Advanced (M.5-6)";
+  if (c.code.includes("111") || c.code.includes("112") || c.code.includes("122")) return "Intermediate (M.4-5)";
+  return "Beginner (M.4)";
+}
+
+function toggleCourse(uid) {
+  const c = COURSES.find(x => x.uid === uid);
+  if (!c) return;
+  if (state.selected.has(uid)) {
+    state.selected.delete(uid);
+  } else {
+    state.selected.set(uid, { tier: inferDefaultTier(c) });
+  }
+  renderCatalog();
+  renderBuilder();
+}
+
+function addAllFiltered() {
+  const list = getFilteredCourses();
+  let added = 0;
+  list.forEach(c => {
+    if (!state.selected.has(c.uid)) {
+      state.selected.set(c.uid, { tier: inferDefaultTier(c) });
+      added++;
+    }
+  });
+  renderCatalog();
+  renderBuilder();
+  showToast(added > 0 ? `เพิ่ม ${added} รายการเข้าสู่แพ็กเกจแล้ว` : "ทุกรายการที่กรองอยู่ถูกเลือกไว้แล้ว");
+}
+
+function renderCatalog() {
+  const list = getFilteredCourses();
+  document.getElementById("filtered-count").textContent = list.length;
+  document.getElementById("all-count").textContent = COURSES.length;
+  document.getElementById("total-catalog-count").textContent = COURSES.length;
+  renderActiveChips();
+
+  const container = document.getElementById("catalog-container");
+  if (list.length === 0) {
+    container.innerHTML = `<div class="panel empty-state">ไม่พบรายวิชาที่ตรงกับเงื่อนไขการกรอง — ลองปรับตัวกรองหรือกด "ล้างทั้งหมด"</div>`;
+    return;
+  }
+
+  if (state.viewMode === "cards") {
+    container.innerHTML = `<div class="course-grid">${list.map(c => {
+      const isSel = state.selected.has(c.uid);
+      const priceCls = c.priceStatus === "free" ? "free" : (c.priceStatus === "tbd" ? "tbd" : "");
+      return `
+        <article class="course-card ${isSel ? "selected" : ""}">
+          <div>
+            <div class="card-top">
+              <div class="card-meta-left">
+                <span class="code-badge">${escapeHtml(c.code)}</span>
+                <span class="faculty-label">${escapeHtml(c.faculty)}</span>
+              </div>
+              <span class="price-tag ${priceCls}">${escapeHtml(c.priceLabel)}</span>
+            </div>
+            <div class="card-title">${escapeHtml(c.title)}</div>
+            <div class="card-tags">
+              ${c.tags.map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <div class="card-specs">
+              <div class="spec-item" title="${escapeHtml(c.durationLabel)}"><span class="spec-k">เวลา:</span> ${escapeHtml(c.durationLabel)}</div>
+              <div class="spec-item" title="${escapeHtml(c.formatRaw)}"><span class="spec-k">รูปแบบ:</span> ${escapeHtml(c.formats[0])}</div>
+              <div class="spec-item" title="${escapeHtml(c.targetRaw)}"><span class="spec-k">เป้าหมาย:</span> ${escapeHtml(c.targets[0])}</div>
+              <div class="spec-item" title="${escapeHtml(c.modelsRaw)}"><span class="spec-k">โมเดล:</span> ${escapeHtml(c.models[0].split(':')[0])}</div>
+            </div>
+            <div class="card-benefit">
+              <span>&#10003;</span>
+              <span>${escapeHtml(c.benefits.slice(0, 2).join(" • "))}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-outline btn-sm" onclick="openModal(${c.uid})">รายละเอียด</button>
+            <button class="btn ${isSel ? "btn-orange" : "btn-navy"} btn-sm" onclick="toggleCourse(${c.uid})">
+              ${isSel ? "&#10003; อยู่ในแพ็กเกจ" : "+ เพิ่มเข้าแพ็กเกจ"}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("")}</div>`;
+  } else {
+    container.innerHTML = `
+      <div class="catalog-table-wrap">
+        <table class="exec-table">
+          <thead>
+            <tr>
+              <th style="width:82px">รหัส</th>
+              <th>รายวิชา / กิจกรรม &amp; คณะ</th>
+              <th style="width:92px">เวลา</th>
+              <th style="width:92px;text-align:right">ราคา/คน</th>
+              <th style="width:96px;text-align:center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(c => {
+              const isSel = state.selected.has(c.uid);
+              const priceCls = c.priceStatus === "free" ? "free" : (c.priceStatus === "tbd" ? "tbd" : "");
+              return `
+                <tr class="${isSel ? "selected-row" : ""}">
+                  <td><span class="code-badge">${escapeHtml(c.code)}</span></td>
+                  <td>
+                    <div style="font-weight:600;color:var(--navy);cursor:pointer" onclick="openModal(${c.uid})">${escapeHtml(c.title)}</div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${escapeHtml(c.faculty)} &bull; ${escapeHtml(c.tags.join(", "))}</div>
+                  </td>
+                  <td>${escapeHtml(c.durationLabel)}</td>
+                  <td style="text-align:right"><span class="price-tag ${priceCls}">${escapeHtml(c.priceLabel)}</span></td>
+                  <td style="text-align:center">
+                    <button class="btn ${isSel ? "btn-orange" : "btn-outline"} btn-sm" onclick="toggleCourse(${c.uid})">
+                      ${isSel ? "&#10003; เลือก" : "+ เพิ่ม"}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+}
+
+// === PACKAGE BUILDER ===
+function updateItemTier(uid, newTier) {
+  if (state.selected.has(uid)) {
+    state.selected.set(uid, { tier: newTier });
+    renderBuilder();
+  }
+}
+
+function computePackageMetrics() {
+  const hrsPerCredit = Math.max(1, Number(document.getElementById("hrs-per-credit").value) || 15);
+  const hrsPerEp = Math.max(1, Number(document.getElementById("hrs-per-ep").value) || 2);
+
+  const selectedCourses = [];
+  state.selected.forEach((meta, uid) => {
+    const c = COURSES.find(x => x.uid === uid);
+    if (c) selectedCourses.push({ ...c, tier: meta.tier });
+  });
+
+  let totalCredits = 0;
+  let totalHours = 0;
+  let unknownDurationCount = 0;
+  let confirmedPricePerPerson = 0;
+  let freeCount = 0;
+  let tbdCount = 0;
+  const faculties = new Set();
+  const benefits = new Set();
+
+  selectedCourses.forEach(c => {
+    faculties.add(c.faculty);
+    c.benefits.forEach(b => benefits.add(b));
+    if (c.credits > 0) {
+      totalCredits += c.credits;
+      totalHours += c.credits * hrsPerCredit;
+    } else if (c.hours > 0) {
+      totalHours += c.hours;
+    } else if (c.eps > 0) {
+      totalHours += c.eps * hrsPerEp;
+    } else {
+      unknownDurationCount++;
+    }
+    if (c.priceStatus === "free") {
+      freeCount++;
+    } else if (c.priceStatus === "paid" && c.price !== null) {
+      confirmedPricePerPerson += c.price;
+    } else {
+      tbdCount++;
+    }
+  });
+
+  return {
+    selectedCourses,
+    totalCredits,
+    totalHours,
+    unknownDurationCount,
+    confirmedPricePerPerson,
+    freeCount,
+    tbdCount,
+    facultiesCount: faculties.size,
+    benefits: Array.from(benefits),
+    hrsPerCredit,
+    hrsPerEp
+  };
+}
+
+function renderBarGroup(containerId, countsMap) {
+  const container = document.getElementById(containerId);
+  const sorted = Array.from(countsMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  if (sorted.length === 0) {
+    container.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:4px 0">ยังไม่มีรายวิชาในแพ็กเกจ</div>`;
+    return;
+  }
+  const maxVal = sorted[0][1] || 1;
+  container.innerHTML = sorted.map(([label, val], idx) => `
+    <div class="bar-row">
+      <div class="bar-label" title="${escapeHtml(label)}">${escapeHtml(label)}</div>
+      <div class="bar-track"><div class="bar-fill ${idx === 0 ? "top" : ""}" style="width:${Math.round((val / maxVal) * 100)}%"></div></div>
+      <div class="bar-val">${val}</div>
+    </div>
+  `).join("");
+}
+
+function renderBuilder() {
+  const m = computePackageMetrics();
+
+  document.getElementById("kpi-items").textContent = m.selectedCourses.length;
+  document.getElementById("kpi-faculties").textContent = `${m.facultiesCount} คณะ/หน่วยงานร่วมสอน`;
+  document.getElementById("kpi-credits").textContent = `${m.totalCredits} นก.`;
+  document.getElementById("kpi-hours").textContent = `${m.totalHours.toLocaleString()} ชม.`;
+  document.getElementById("kpi-hours-note").textContent = m.unknownDurationCount > 0 ? `+ ${m.unknownDurationCount} รายการรอระบุเวลา` : `คำนวณครบทุกรายการ`;
+  document.getElementById("kpi-price").textContent = `${m.confirmedPricePerPerson.toLocaleString()} ฿`;
+  document.getElementById("kpi-price-note").textContent = `ฟรี ${m.freeCount} | รอเสนอราคา ${m.tbdCount}`;
+
+  const tbdBar = document.getElementById("tbd-note-bar");
+  if (m.tbdCount > 0) {
+    tbdBar.style.display = "block";
+    tbdBar.innerHTML = `<strong>หมายเหตุราคา:</strong> ยอดค่าใช้จ่ายยืนยันคำนวณจากรายวิชาที่ระบุราคาแล้ว (ยังมีอีก <strong>${m.tbdCount} รายการ</strong> ที่รอเสนอราคาเพิ่มเติมจากคณะเจ้าของวิชา)`;
+  } else {
+    tbdBar.style.display = "none";
+  }
+
+  // Dual side-by-side analytics
+  const tagCounts = new Map();
+  const facCounts = new Map();
+  m.selectedCourses.forEach(c => {
+    c.tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1));
+    facCounts.set(c.faculty, (facCounts.get(c.faculty) || 0) + 1);
+  });
+  renderBarGroup("analytics-bars-tags", tagCounts);
+  renderBarGroup("analytics-bars-fac", facCounts);
+
+  // Selected Tiered Courses
+  const listEl = document.getElementById("selected-courses-list");
+  if (m.selectedCourses.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">ยังไม่มีรายวิชาที่เลือกในแพ็กเกจ<br>เลือกเส้นทางแม่แบบด้านบน หรือกด <strong>"+ เพิ่มเข้าแพ็กเกจ"</strong> จากคลังรายวิชาฝั่งซ้าย</div>`;
+  } else {
+    const grouped = new Map();
+    TIER_OPTIONS.forEach(t => grouped.set(t, []));
+    m.selectedCourses.forEach(c => {
+      if (!grouped.has(c.tier)) grouped.set(c.tier, []);
+      grouped.get(c.tier).push(c);
+    });
+    let html = "";
+    grouped.forEach((items, tierName) => {
+      if (items.length === 0) return;
+      const tierCredits = items.reduce((s, x) => s + (x.credits || 0), 0);
+      const tierPrice = items.reduce((s, x) => s + (x.priceStatus === "paid" && x.price ? x.price : 0), 0);
+      const isHighlight = tierName.includes("Advanced") || tierName.includes("Package B");
+      html += `
+        <div class="tier-group">
+          <div class="tier-header ${isHighlight ? "orange-bar" : ""}">
+            <span>${escapeHtml(tierName)}</span>
+            <span style="font-family:var(--font-mono);font-size:11px">${items.length} วิชา${tierCredits > 0 ? ` • ${tierCredits} นก.` : ""}${tierPrice > 0 ? ` • ${tierPrice.toLocaleString()} ฿` : ""}</span>
+          </div>
+          ${items.map(c => {
+            const priceCls = c.priceStatus === "free" ? "free" : (c.priceStatus === "tbd" ? "tbd" : "");
+            return `
+              <div class="sel-item">
+                <div class="sel-item-row1">
+                  <div class="sel-item-title" onclick="openModal(${c.uid})">
+                    <span class="code-badge" style="margin-right:6px;background:var(--orange-soft);color:var(--orange)">${escapeHtml(c.code)}</span>
+                    ${escapeHtml(c.title)}
+                  </div>
+                  <div class="sel-item-right">
+                    <span class="price-tag ${priceCls}">${escapeHtml(c.priceLabel)}</span>
+                    <button class="remove-btn" title="ลบออกจากแพ็กเกจ" onclick="toggleCourse(${c.uid})">&times;</button>
+                  </div>
+                </div>
+                <div class="sel-item-row2">
+                  <div class="sel-meta-pills">
+                    <span class="sel-pill">${escapeHtml(c.faculty)}</span>
+                    <span class="sel-pill">${escapeHtml(c.durationLabel)}</span>
+                    <span class="sel-pill">${escapeHtml(c.formats[0])}</span>
+                  </div>
+                  <select class="tier-select" onchange="updateItemTier(${c.uid}, this.value)">
+                    ${TIER_OPTIONS.map(opt => `<option value="${escapeHtml(opt)}" ${opt === c.tier ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    });
+    listEl.innerHTML = html;
+  }
+
+  const benEl = document.getElementById("package-benefits");
+  if (m.benefits.length === 0) {
+    benEl.innerHTML = `<span style="font-size:12px;color:var(--text-muted)">เลือกรายวิชาเพื่อดูสิทธิประโยชน์การเทียบโอน</span>`;
+  } else {
+    benEl.innerHTML = m.benefits.map(b => `<span class="benefit-chip">&#10003; ${escapeHtml(b)}</span>`).join("");
+  }
+}
+
+// === MODAL DETAILS ===
+function openModal(uid) {
+  const c = COURSES.find(x => x.uid === uid);
+  if (!c) return;
+  state.modalUid = uid;
+  document.getElementById("m-code").textContent = c.code;
+  document.getElementById("m-faculty").textContent = c.facultyFull;
+  document.getElementById("m-asset").textContent = c.assetType;
+  document.getElementById("m-title").textContent = c.title;
+
+  const isSel = state.selected.has(uid);
+  const btn = document.getElementById("m-toggle-btn");
+  btn.textContent = isSel ? "✓ ลบออกจากแพ็กเกจ" : "+ เพิ่มเข้าแพ็กเกจ";
+  btn.className = isSel ? "btn btn-outline" : "btn btn-orange";
+
+  document.getElementById("m-body").innerHTML = `
+    <div class="card-tags" style="margin-bottom:14px">
+      ${c.tags.map(t => `<span class="mini-tag" style="background:var(--orange-soft);border-color:var(--orange-border);color:var(--navy)">${escapeHtml(t)}</span>`).join("")}
+    </div>
+    <div class="detail-grid">
+      <div class="detail-box"><div class="detail-k">หน่วยกิต / ชั่วโมงเรียน</div><div class="detail-v">${escapeHtml(c.durationLabel)}</div></div>
+      <div class="detail-box"><div class="detail-k">อัตราค่าใช้จ่าย / คน</div><div class="detail-v" style="color:var(--orange)">${escapeHtml(c.priceLabel)}</div></div>
+      <div class="detail-box"><div class="detail-k">กลุ่มเป้าหมาย</div><div class="detail-v">${escapeHtml(c.targetRaw)}</div></div>
+      <div class="detail-box"><div class="detail-k">รูปแบบการสอน &amp; ขนาดกลุ่ม</div><div class="detail-v">${escapeHtml(c.formatRaw)} (${escapeHtml(c.groupSize)} คน/รุ่น)</div></div>
+    </div>
+    <div class="detail-block">
+      <div class="detail-k">โมเดลการจัดการเรียนรู้ (6+2 Models)</div>
+      <div class="detail-v">${escapeHtml(c.modelsRaw)}</div>
+    </div>
+    <div class="detail-block">
+      <div class="detail-k">กลไก Credit Bank และการเทียบโอน</div>
+      <div class="detail-v" style="color:var(--emerald)">${escapeHtml(c.creditBankRaw)}</div>
+    </div>
+    ${c.lo ? `<div class="detail-block"><div class="detail-k">ผลลัพธ์การเรียนรู้ (Learning Outcomes)</div><div class="detail-v" style="font-weight:400">${escapeHtml(c.lo)}</div></div>` : ""}
+    ${c.assessment ? `<div class="detail-block"><div class="detail-k">วิธีและเครื่องมือประเมินผล</div><div class="detail-v" style="font-weight:400">${escapeHtml(c.assessment)}</div></div>` : ""}
+    ${c.note ? `<div class="detail-block"><div class="detail-k">หมายเหตุเพิ่มเติม</div><div class="detail-v" style="color:#9A3412">${escapeHtml(c.note)}</div></div>` : ""}
+  `;
+  document.getElementById("detail-modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("detail-modal").classList.remove("open");
+  state.modalUid = null;
+}
+
+function toggleFromModal() {
+  if (state.modalUid !== null) {
+    toggleCourse(state.modalUid);
+    openModal(state.modalUid);
+  }
+}
+
+// === EXPORT & PRINT ===
+function copySummary() {
+  const m = computePackageMetrics();
+  if (m.selectedCourses.length === 0) {
+    showToast("กรุณาเลือกรายวิชาอย่างน้อย 1 รายการก่อนคัดลอก");
+    return;
+  }
+  const pkgName = document.getElementById("pkg-name-input").value || "KMUTT-School Package";
+  const schoolName = document.getElementById("school-name-input").value;
+  let txt = `📌 ${pkgName}\n`;
+  if (schoolName) txt += `🏫 โรงเรียน/หน่วยงาน: ${schoolName}\n`;
+  txt += `📊 สรุปภาพรวม: ${m.selectedCourses.length} รายการ | ${m.totalCredits} หน่วยกิต | เวลาเรียนประมาณ ${m.totalHours} ชม.\n`;
+  txt += `💰 ค่าใช้จ่ายยืนยัน: ${m.confirmedPricePerPerson.toLocaleString()} บาท/คน (ฟรี ${m.freeCount} รายการ`;
+  if (m.tbdCount > 0) txt += `, รอเสนอราคา ${m.tbdCount} รายการ`;
+  txt += `)\n\n`;
+
+  const grouped = new Map();
+  m.selectedCourses.forEach(c => {
+    if (!grouped.has(c.tier)) grouped.set(c.tier, []);
+    grouped.get(c.tier).push(c);
+  });
+  grouped.forEach((items, tier) => {
+    txt += `▸ ${tier}\n`;
+    items.forEach((c, i) => {
+      txt += `  ${i+1}. [${c.code}] ${c.title} (${c.faculty} | ${c.durationLabel} | ${c.priceLabel})\n`;
+    });
+  });
+  navigator.clipboard.writeText(txt).then(() => showToast("คัดลอกสรุปแพ็กเกจลงคลิปบอร์ดแล้ว"));
+}
+
+function exportPackageCSV() {
+  const m = computePackageMetrics();
+  if (m.selectedCourses.length === 0) {
+    showToast("กรุณาเลือกรายวิชาอย่างน้อย 1 รายการก่อนส่งออก");
+    return;
+  }
+  const headers = ["ระดับชั้น/กลุ่ม (Tier)", "รหัสวิชา", "ชื่อรายวิชา/กิจกรรม", "คณะ/หน่วยงาน", "Content Tags", "หน่วยกิต/ชั่วโมง", "รูปแบบการสอน", "ราคาต่อคน (บาท)", "กลไก Credit Bank"];
+  const rows = m.selectedCourses.map(c => [
+    c.tier, c.code, c.title, c.facultyFull, c.tags.join(", "), c.durationLabel, c.formatRaw,
+    c.price === null ? "รอเสนอราคา" : c.price, c.creditBankRaw
+  ]);
+  const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csvContent = "\uFEFF" + [headers, ...rows].map(r => r.map(csvCell).join(",")).join("\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const pkgSlug = (document.getElementById("pkg-name-input").value || "KMUTT_Package").replace(/[^\wก-๙]+/g, "_");
+  a.href = url;
+  a.download = `${pkgSlug}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("ส่งออกไฟล์ CSV เรียบร้อยแล้ว");
+}
+
+function printProposal() {
+  const m = computePackageMetrics();
+  if (m.selectedCourses.length === 0) {
+    showToast("กรุณาเลือกรายวิชาอย่างน้อย 1 รายการก่อนพิมพ์เอกสาร");
+    return;
+  }
+  const pkgName = document.getElementById("pkg-name-input").value || "KMUTT-School Consortium Package";
+  const schoolName = document.getElementById("school-name-input").value || "สถานศึกษาเครือข่าย KMUTT-School Consortium";
+  const today = new Date().toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" });
+
+  document.getElementById("print-proposal").innerHTML = `
+    <div class="pp-stripe"></div>
+    <div class="pp-header">
+      <div>
+        <div class="pp-kicker">KMUTT-SCHOOL CONSORTIUM &bull; EXECUTIVE PACKAGE PROPOSAL</div>
+        <div class="pp-title">${escapeHtml(pkgName)}</div>
+        <div style="font-size:10.5pt;color:#334155;margin-top:4px">เสนอต่อ: <strong>${escapeHtml(schoolName)}</strong></div>
+      </div>
+      <div class="pp-meta">
+        <div>วันที่จัดทำ: ${today}</div>
+        <div>ร่วมสอนโดย: ${m.facultiesCount} คณะ/หน่วยงาน มจธ.</div>
+      </div>
+    </div>
+
+    <div class="pp-kpis">
+      <div class="pp-kpi">
+        <div class="pp-kpi-l">จำนวนรายวิชา / กิจกรรม</div>
+        <div class="pp-kpi-v">${m.selectedCourses.length} รายการ</div>
+        <div class="pp-kpi-s">ร่วมสอนโดย ${m.facultiesCount} คณะ/หน่วยงาน</div>
+      </div>
+      <div class="pp-kpi">
+        <div class="pp-kpi-l">หน่วยกิตรวม</div>
+        <div class="pp-kpi-v">${m.totalCredits} หน่วยกิต</div>
+        <div class="pp-kpi-s">สะสมในระบบ Credit Bank</div>
+      </div>
+      <div class="pp-kpi">
+        <div class="pp-kpi-l">เวลาเรียนรวม (ประมาณ)</div>
+        <div class="pp-kpi-v">${m.totalHours.toLocaleString()} ชม.</div>
+        <div class="pp-kpi-s">(เทียบ 1 นก. = ${m.hrsPerCredit} ชม.)</div>
+      </div>
+      <div class="pp-kpi orange">
+        <div class="pp-kpi-l">ค่าใช้จ่ายยืนยัน / คน</div>
+        <div class="pp-kpi-v">${m.confirmedPricePerPerson.toLocaleString()} ฿</div>
+        <div class="pp-kpi-s">ฟรี ${m.freeCount} | รอเสนอราคา ${m.tbdCount}</div>
+      </div>
+    </div>
+
+    ${m.tbdCount > 0 ? `<div class="pp-box" style="border-left:3px solid #F04E23;font-size:9.5pt"><strong>หมายเหตุทางการเงิน:</strong> ยอดค่าใช้จ่ายด้านบนคำนวณจากรายวิชาที่ระบุอัตราค่าลงทะเบียนชัดเจนแล้ว โดยมีรายวิชา/กิจกรรมอีก <strong>${m.tbdCount} รายการ</strong> ที่จะประเมินราคาตามจำนวนผู้เรียนและรูปแบบการจัดอบรมจริง</div>` : ""}
+
+    <div class="pp-section-title">ตารางโครงสร้างหลักสูตรและรายวิชาในแพ็กเกจ</div>
+    <table class="pp-table">
+      <thead>
+        <tr>
+          <th style="width:16%">ระดับชั้น / กลุ่ม</th>
+          <th style="width:11%">รหัสวิชา</th>
+          <th style="width:33%">ชื่อรายวิชา / กิจกรรม</th>
+          <th style="width:16%">หน่วยงานต้นสังกัด</th>
+          <th style="width:12%">หน่วยกิต/เวลา</th>
+          <th style="width:12%;text-align:right">ราคา/คน</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${m.selectedCourses.map(c => `
+          <tr>
+            <td><strong>${escapeHtml(c.tier)}</strong></td>
+            <td style="font-family:var(--font-mono)">${escapeHtml(c.code)}</td>
+            <td>
+              <div>${escapeHtml(c.title)}</div>
+              <div style="font-size:8.5pt;color:#64748B;margin-top:2px">Tags: ${escapeHtml(c.tags.join(", "))} | รูปแบบ: ${escapeHtml(c.formatRaw)}</div>
+            </td>
+            <td>${escapeHtml(c.faculty)}</td>
+            <td>${escapeHtml(c.durationLabel)}</td>
+            <td style="text-align:right;font-family:var(--font-mono)">${escapeHtml(c.priceLabel)}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+
+    <div class="pp-section-title">กลไก Credit Bank และสิทธิประโยชน์ที่ผู้เรียน/สถานศึกษาได้รับ</div>
+    <div class="pp-box" style="font-size:9.5pt">
+      ${m.benefits.map(b => `<span style="display:inline-block;margin-right:14px;margin-bottom:4px"><strong>&#10003;</strong> ${escapeHtml(b)}</span>`).join("")}
+    </div>
+  `;
+  window.print();
+}
+
+// === CLIENT-SIDE RFC-4180 CSV UPLOAD PARSER ===
+function parseCSVText(text) {
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cell += '"'; i++; }
+      else if (ch === '"') { inQuotes = false; }
+      else { cell += ch; }
+    } else {
+      if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(cell); cell = ""; }
+      else if (ch === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ""; i++; }
+      else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else { cell += ch; }
+    }
+  }
+  if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ""));
+}
+
+function normalizeUploadedCSV(csvText) {
+  const rows = parseCSVText(csvText);
+  if (rows.length < 2) throw new Error("ไม่พบข้อมูลในไฟล์ CSV");
+  const headers = rows[0].map(h => h.trim());
+  const colIdx = keyPart => headers.findIndex(h => h.includes(keyPart));
+  const iId = colIdx("Item ID");
+  const iFac = colIdx("คณะ/หน่วยงาน");
+  const iTitle = colIdx("ชื่อรายการ");
+  const iTags = colIdx("หมวดหมู่เนื้อหา");
+  const iType = colIdx("ประเภท");
+  const iM1 = colIdx("โมเดลหลัก");
+  const iM2 = colIdx("โมเดลรอง");
+  const iTgt = colIdx("กลุ่มเป้าหมาย");
+  const iDur = colIdx("หน่วยกิต");
+  const iCB = colIdx("Credit Bank");
+  const iFmt = colIdx("รูปแบบการสอน");
+  const iGrp = colIdx("ขนาดกลุ่ม");
+  const iPrice = colIdx("ราคา");
+  const iLO = colIdx("ผลลัพธ์การเรียนรู้");
+  const iAss = colIdx("ประเมิน");
+
+  const cleanStr = s => (s || "").replace(/\s+/g, " ").trim();
+  const parsed = [];
+  for (let r = 1; r < rows.length; r++) {
+    const line = rows[r];
+    const title = cleanStr(line[iTitle]);
+    if (!title) continue;
+    const uid = parsed.length + 1;
+    const code = cleanStr(line[iId]) || `KMUTT-${String(uid).padStart(2, "0")}`;
+    const facFull = cleanStr(line[iFac]);
+    const fac = facFull.includes("ศึกษาทั่วไป") ? "GEC (คณะศิลปศาสตร์)" :
+                facFull.includes("ครุศาสตร์") ? "คณะครุศาสตร์ฯ (FIET)" :
+                facFull.includes("เทคโนโลยีสารสนเทศ") ? "คณะเทคโนโลยีสารสนเทศ (SIT)" :
+                facFull.includes("เทคโนโลยีมีเดีย") ? "สาขาเทคโนโลยีมีเดีย (MDT)" :
+                facFull.includes("ทรัพยากรชีวภาพ") ? "คณะทรัพยากรชีวภาพฯ (SBT)" : facFull;
+    const tags = cleanStr(line[iTags]).split(",").map(x => x.trim()).filter(Boolean);
+    const assetType = cleanStr(line[iType]) || "หลักสูตร / กิจกรรม";
+    const mRaw = [cleanStr(line[iM1]), cleanStr(line[iM2])].filter(Boolean);
+    const models = mRaw.length ? mRaw.map(m => {
+      const mm = m.match(/Model\s*\d+/i);
+      return mm ? `${mm[0]}: ${m.split(':').slice(1).join(':').trim().slice(0,26)}` : m;
+    }) : ["Flexible / รอกำหนดโมเดล"];
+
+    const durRaw = cleanStr(line[iDur]);
+    let credits = 0, hours = 0, eps = 0, durationCat = "รอระบุหน่วยกิต/ชม.";
+    const mCr = durRaw.match(/(\d+(?:\.\d+)?)\s*หน่วยกิต/);
+    if (mCr) { credits = Number(mCr[1]); durationCat = `${credits} หน่วยกิต`; }
+    const mHr = durRaw.match(/(\d+(?:\.\d+)?)\s*ชม/);
+    if (mHr) { hours = Number(mHr[1]); if (!mCr) durationCat = "หลักสูตรระยะสั้น (ชั่วโมง/EP)"; }
+    const mEp = durRaw.match(/(\d+)\s*EP/i);
+    if (mEp) { eps = Number(mEp[1]); if (!mCr && !mHr) durationCat = "หลักสูตรระยะสั้น (ชั่วโมง/EP)"; }
+
+    const pRaw = cleanStr(line[iPrice]);
+    let price = null, priceStatus = "tbd", priceLabel = "รอเสนอราคา";
+    if (pRaw === "0" || pRaw === "0.0") { price = 0; priceStatus = "free"; priceLabel = "ฟรี (0 ฿)"; }
+    else if (pRaw) {
+      const mp = pRaw.match(/([\d,]+)/);
+      if (mp) {
+        price = parseInt(mp[1].replace(/,/g, ""), 10);
+        priceStatus = price === 0 ? "free" : "paid";
+        priceLabel = price === 0 ? "ฟรี (0 ฿)" : `${price.toLocaleString()} ฿`;
+      }
+    }
+
+    const fmtRaw = cleanStr(line[iFmt]);
+    const fmts = [];
+    if (/สอบ\s*onsite/i.test(fmtRaw)) fmts.push("สอบประเมินทักษะ (On-Campus)");
+    else if (/hybrid/i.test(fmtRaw)) fmts.push("Hybrid (Onsite + Online)");
+    else {
+      if (/onsite/i.test(fmtRaw)) fmts.push("On-Campus / Onsite");
+      if (/online/i.test(fmtRaw)) fmts.push("Online");
+    }
+    if (mRaw.some(x => x.includes("Model 2"))) fmts.push("Train-the-Trainer");
+    if (!fmts.length) fmts.push("ยืดหยุ่น / ตามตกลง");
+
+    const tgtRaw = cleanStr(line[iTgt]);
+    const tgts = [];
+    if (title.toLowerCase().includes("ai for teachers")) tgts.push("ครูผู้สอน");
+    else if (code.includes("GEC")) { tgts.push("นักเรียน ม.4–ม.6", "ทุกสายการเรียน (Sci & Arts)"); }
+    else {
+      if (/ม\.[456]/.test(tgtRaw)) tgts.push("นักเรียน ม.4–ม.6");
+      if (/ครู/.test(tgtRaw)) tgts.push("ครูผู้สอน");
+      if (/ผู้บริหาร|ผู้นำ/.test(tgtRaw)) tgts.push("ผู้บริหารสถานศึกษา");
+      if (/ครอบครัว|ผู้สนใจ|ผู้ที่สนใจ/.test(tgtRaw)) tgts.push("ครอบครัว / บุคคลทั่วไป");
+      if (/อุตสาหกรรม|อาชีว/.test(tgtRaw)) tgts.push("อาชีวะ / อุตสาหกรรม");
+      if (!tgts.length) tgts.push("ยืดหยุ่น / ไม่ระบุ");
+    }
+
+    const cbRaw = cleanStr(line[iCB]);
+    const bens = [];
+    if (cbRaw.includes("เทียบโอน")) bens.push("เทียบโอนหน่วยกิต ป.ตรี มจธ.");
+    if (/official transcript|ระบบทะเบียน/i.test(cbRaw)) bens.push("Official Transcript");
+    if (cbRaw.includes("โควตา")) bens.push("สิทธิ์โควตาเข้าศึกษาต่อ มจธ.");
+    if (/portfolio/i.test(cbRaw)) bens.push("Portfolio ยื่น TCAS");
+    if (/pa|dpa|วิทยฐานะ/i.test(cbRaw)) bens.push("ยื่นวิทยฐานะ ว PA / DPA");
+    if (/certificate|ประกาศนียบัตร|เกียรติบัตร/i.test(cbRaw)) bens.push("ใบประกาศนียบัตร (Certificate)");
+    if (!bens.length) bens.push(assetType.includes("OBEM") ? "สะสมหน่วยกิต Credit Bank (OBEM)" : "เกียรติบัตร / รอระบุเงื่อนไข");
+
+    parsed.push({
+      uid, code, rawCode: cleanStr(line[iId]), faculty: fac, facultyFull: facFull,
+      title, tags: tags.length ? tags : ["General"], assetType, models,
+      modelsRaw: mRaw.join(" | ") || "ยืดหยุ่นตามข้อตกลง",
+      targets: tgts, targetRaw: tgtRaw || tgts.join(", "),
+      credits, hours, eps, durationLabel: durRaw || "รอระบุเวลา", durationCat,
+      benefits: bens, creditBankRaw: cbRaw || bens.join(" • "),
+      formats: fmts, formatRaw: fmtRaw || "ตามข้อตกลงร่วมกับโรงเรียน",
+      groupSize: cleanStr(line[iGrp]) || "ตามขนาดกลุ่ม",
+      price, priceStatus, priceLabel,
+      lo: iLO >= 0 ? cleanStr(line[iLO]) : "",
+      assessment: iAss >= 0 ? cleanStr(line[iAss]) : "",
+      note: ""
+    });
+  }
+  return parsed;
+}
+
+document.getElementById("csv-upload-input").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const updated = normalizeUploadedCSV(ev.target.result);
+      COURSES = updated;
+      resetAllFilters();
+      state.selected.clear();
+      state.activePreset = "scratch";
+      renderPresets();
+      renderFilterSidebar();
+      renderCatalog();
+      renderBuilder();
+      showToast(`อัปเดตฐานข้อมูลจาก CSV สำเร็จ (${COURSES.length} รายการ)`);
+    } catch (err) {
+      alert("ไม่สามารถอ่านไฟล์ CSV ได้: " + err.message);
+    }
+  };
+  reader.readAsText(file, "UTF-8");
+  e.target.value = "";
+});
+
+// === BOOTSTRAP ===
+window.addEventListener("DOMContentLoaded", () => {
+  renderFilterSidebar();
+  loadPreset("track1");
+});
+</script>
+</body>
+</html>
