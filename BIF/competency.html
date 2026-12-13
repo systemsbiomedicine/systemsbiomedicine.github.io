@@ -437,9 +437,9 @@
     <!-- Top Masthead -->
     <div class="masthead">
       <div>
-        <div class="kicker">BI-HUB National Competency Framework · Clean Practitioner Cohort (n = 56)</div>
+        <div class="kicker">BI-HUB National Competency Framework</div>
         <h1>Interactive Occupational Competency &amp; ISCB Benchmark Dashboard</h1>
-        <p class="subtitle">Toggle occupational groups (1–5) and compare survey distributions against ISCB v3.0 (2024) and ISCB Core Facility Career Stages (2025).</p>
+        <p class="subtitle">Toggle occupations (1–5) and compare survey distributions against ISCB v3.0 (2024) and ISCB Core Facility Career Stages (2025).</p>
       </div>
       <div class="btn-row">
         <button id="btnViewPlot" class="btn active">Interactive Boxplots</button>
@@ -454,7 +454,7 @@
       <!-- 1. Groups 1-5 -->
       <div class="panel col-5">
         <div class="panel-hdr">
-          <span class="panel-title">1. Select Occupational Groups (1–5)</span>
+          <span class="panel-title">1. Select Occupations (1–5)</span>
           <span class="mini-links">
             <button id="btnAllGroups">Select all</button> ·
             <button id="btnResearchPair">Grp 1 vs 2</button> ·
@@ -502,11 +502,11 @@
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
           <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
             <input type="checkbox" id="chkShowMean" checked style="accent-color:var(--crimson);" />
-            <span>Mean circle (○)</span>
+            <span>Mean circle (●)</span>
           </label>
           <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
             <input type="checkbox" id="chkShowOutliers" checked style="accent-color:var(--crimson);" />
-            <span>Outlier points</span>
+            <span>Outlier points (○)</span>
           </label>
           <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
             <input type="checkbox" id="chkShowMedBadge" checked style="accent-color:var(--crimson);" />
@@ -532,7 +532,8 @@
       <span class="leg-item" style="font-weight:700; color:#dc141e;"><i style="display:inline-block;width:3.5px;height:14px;background:#dc141e;"></i> Survey Median</span>
       <span class="leg-item" style="font-weight:600; color:#0369a1;"><i style="display:inline-block;width:18px;height:10px;background:#bae6fd;border:1px solid #0284c7;border-radius:2px;"></i> Expert Live IQR</span>
       <span class="leg-item" style="font-weight:700; color:#0038b8;"><i style="display:inline-block;width:3.5px;height:14px;background:#0038b8;"></i> Expert Median</span>
-      <span class="leg-item"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;border:1.3px solid #0f172a;"></i> Mean</span>
+      <span class="leg-item"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#111827;border:1px solid #ffffff;box-shadow:0 0 0 1px #111827;"></i> Mean</span>
+      <span class="leg-item"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:transparent;border:1.3px solid #475569;"></i> Outlier</span>
       <span class="leg-item"><span style="color:#2ca02c;font-size:14px;">★</span> ISCB v3.0 Primary Persona</span>
       <span class="leg-item"><span style="color:#d62728;font-size:13px;">◆</span> ISCB v3.0 Soft. Dev. (Grp 5)</span>
       <span style="margin-left:auto; display:inline-flex; flex-wrap:wrap; gap:12px; font-size:11.5px; font-weight:600;">
@@ -603,7 +604,7 @@
     </div>
 
     <div class="footer-note">
-      <span>Source: BI-HUB Competency Survey (Clean Practitioner Cohort, n = 56) · ISCB Competency Framework v3.0 (2024) · Lloret-Llinares et al., Bioinformatics Advances (2025)</span>
+      <span>Source: BI-HUB Competency Survey · ISCB Competency Framework v3.0 (2024) · Lloret-Llinares et al., Bioinformatics Advances (2025)</span>
       <span>ใช้ Google Gemini ช่วยวิเคราะห์ข้อมูลและสร้างภาพประกอบ โดยคณะผู้วิจัยตรวจสอบความถูกต้องทั้งหมดแล้ว</span>
     </div>
   </div>
@@ -974,7 +975,7 @@
         });
       }
       if (state.showMean) {
-        s += `<circle cx="${xmean.toFixed(1)}" cy="${boxY}" r="3.3" fill="#ffffff" stroke="#0f172a" stroke-width="1.15"/>`;
+        s += `<circle cx="${xmean.toFixed(1)}" cy="${boxY}" r="3.3" fill="#111827" stroke="#ffffff" stroke-width="0.9"/>`;
       }
       return s;
     }
