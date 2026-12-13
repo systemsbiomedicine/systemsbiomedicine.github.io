@@ -211,22 +211,24 @@
       }
     }
     .exp-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 5px;
       margin-bottom: 8px;
     }
     .exp-tab {
-      padding: 5px 4px;
+      flex: 1 1 auto;
+      padding: 5px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--paper);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--body);
       cursor: pointer;
       text-align: center;
       position: relative;
+      white-space: nowrap;
     }
     .exp-tab:hover { background: var(--sand); }
     .exp-tab.active {
@@ -457,8 +459,8 @@
           <span class="panel-title">1. Select Occupations (1–5)</span>
           <span class="mini-links">
             <button id="btnAllGroups">Select all</button> ·
-            <button id="btnResearchPair">Grp 1 vs 2</button> ·
-            <button id="btnSupportPair">Grp 4 vs 5</button>
+            <button id="btnResearchPair">Research Asst. vs Researcher</button> ·
+            <button id="btnSupportPair">Tech. vs Computing</button>
           </span>
         </div>
         <div id="groupCheckboxes" class="grp-list"></div>
@@ -535,7 +537,7 @@
       <span class="leg-item"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#111827;border:1px solid #ffffff;box-shadow:0 0 0 1px #111827;"></i> Mean</span>
       <span class="leg-item"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:transparent;border:1.3px solid #475569;"></i> Outlier</span>
       <span class="leg-item"><span style="color:#2ca02c;font-size:14px;">★</span> ISCB v3.0 Primary Persona</span>
-      <span class="leg-item"><span style="color:#d62728;font-size:13px;">◆</span> ISCB v3.0 Soft. Dev. (Grp 5)</span>
+      <span class="leg-item"><span style="color:#d62728;font-size:13px;">◆</span> ISCB v3.0 Soft. Dev. (Computing Facility)</span>
       <span style="margin-left:auto; display:inline-flex; flex-wrap:wrap; gap:12px; font-size:11.5px; font-weight:600;">
         <span class="leg-item"><i style="display:inline-block;width:16px;height:5px;background:#0284c7;border-radius:2px;"></i> Scientist I</span>
         <span class="leg-item"><i style="display:inline-block;width:16px;height:5px;background:#10b981;border-radius:2px;"></i> Scientist II</span>
@@ -645,6 +647,7 @@
     const GROUPS = [
       {
         id: "1",
+        name: "Research Assistant",
         title: "1. Research Assistant",
         th: "ผู้ช่วยนักวิจัย",
         sub: "Sub-role: 1.1 (n = 10)",
@@ -654,6 +657,7 @@
       },
       {
         id: "2",
+        name: "Researcher",
         title: "2. Researcher",
         th: "นักวิจัย",
         sub: "Sub-roles: 1.2–1.7, 3.4, 5.4 (n = 27)",
@@ -663,6 +667,7 @@
       },
       {
         id: "3",
+        name: "Lecturer",
         title: "3. Lecturer",
         th: "อาจารย์",
         sub: "Sub-roles: 2.1, 2.2 (n = 9)",
@@ -672,6 +677,7 @@
       },
       {
         id: "4",
+        name: "Technical Support",
         title: "4. Technical Support",
         th: "สนับสนุนเทคนิค/บริการ",
         sub: "Sub-roles: 4.3, 5.1, 5.3 (n = 6)",
@@ -681,6 +687,7 @@
       },
       {
         id: "5",
+        name: "Computing Facility",
         title: "5. Computing Facility",
         th: "ดูแลระบบและโครงสร้างพื้นฐาน",
         sub: "Sub-roles: 3.1, 3.2 (n = 4, Clean)",
@@ -861,9 +868,10 @@
 
       expTabsEl.querySelectorAll(".exp-tab").forEach(btn => {
         const bgid = btn.dataset.gid;
+        const bgObj = GROUPS.find(x => x.id === bgid);
         btn.classList.toggle("active", bgid === gid);
         const hasD = tabHasAnyData(bgid);
-        btn.innerHTML = `Grp ${bgid}${hasD ? '<span class="dot" title="มีข้อมูลคะแนนแล้ว"></span>' : ''}`;
+        btn.innerHTML = `${bgObj.title}${hasD ? '<span class="dot" title="มีข้อมูลคะแนนแล้ว"></span>' : ''}`;
       });
 
       const stats = getExpertStatsForGroup(gid);
@@ -1098,7 +1106,8 @@
         // Column Header
         if (isExpCol) {
           const filledCount = col.expStats.filter(x => x.n > 0).length;
-          svg += `<text x="${hdrCx}" y="17" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#0369a1">★ Expert: Grp ${g.id}</text>`;
+          const expHdrFs = colW < 245 ? 11.5 : 13;
+          svg += `<text x="${hdrCx}" y="17" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${expHdrFs}" font-weight="700" fill="#0369a1">★ Expert: ${g.name}</text>`;
           svg += `<text x="${hdrCx}" y="33" text-anchor="middle" font-size="11" fill="#0284c7" font-weight="600">${g.th} · กรอกแล้ว ${filledCount}/20 ข้อ</text>`;
           if (state.iscbV3) {
             svg += `<text x="${hdrCx}" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">${g.iscbRole}</text>`;
@@ -1286,7 +1295,7 @@
       const activeGroups = GROUPS.filter(g => state.groups.has(g.id));
       const expRows = GROUPS.filter(g => state.expVisible.has(g.id)).map(g => {
         const st = parseAndComputeBoxplot(expertRaw[g.id][cfIdx]);
-        return st.n > 0 ? `<span style="color:#0369a1; font-weight:600;">★ Expert Grp ${g.id}</span><strong style="color:#0369a1;">${st.med} <span style="font-weight:400; color:var(--muted); font-size:10.5px;">(n=${st.n})</span></strong>` : "";
+        return st.n > 0 ? `<span style="color:#0369a1; font-weight:600;">★ Expert: ${g.name}</span><strong style="color:#0369a1;">${st.med} <span style="font-weight:400; color:var(--muted); font-size:10.5px;">(n=${st.n})</span></strong>` : "";
       }).filter(Boolean).join("");
 
       const tt = document.getElementById("tooltip");
@@ -1322,7 +1331,7 @@
           h += `<th style="text-align:center;">${g.title}<br/><span style="font-weight:400; font-size:11px; color:var(--muted);">${g.sub.match(/n = \d+/)[0]}</span></th>`;
         }
         if (state.expVisible.has(g.id)) {
-          h += `<th style="text-align:center; background:#e0f2fe; color:#0369a1;">★ Expert: Grp ${g.id}<br/><span style="font-weight:400; font-size:11px;">Live Input</span></th>`;
+          h += `<th style="text-align:center; background:#e0f2fe; color:#0369a1;">★ Expert: ${g.name}<br/><span style="font-weight:400; font-size:11px;">Live Input</span></th>`;
         }
       });
       if (state.stages2025.size > 0) {
@@ -1411,7 +1420,7 @@
 
       const tt = document.getElementById("tooltip");
       tt.innerHTML = `
-        <div style="font-weight:700; color:${kind === 'expert' ? '#0369a1' : 'var(--crimson)'}; margin-bottom:2px;">${kind === 'expert' ? `★ Expert: Grp ${g.id}` : g.title} · ${m.code}: ${m.short}</div>
+        <div style="font-weight:700; color:${kind === 'expert' ? '#0369a1' : 'var(--crimson)'}; margin-bottom:2px;">${kind === 'expert' ? `★ Expert: ${g.name}` : g.title} · ${m.code}: ${m.short}</div>
         <div style="font-size:11.5px; line-height:1.3;">${m.full}</div>
         <div style="font-size:11px; color:var(--muted); padding-bottom:5px; margin-bottom:5px; border-bottom:1px solid #e5e7eb;">${m.th}</div>
         ${statsHtml}
@@ -1594,7 +1603,7 @@
     });
 
     document.getElementById("btnExpExport").addEventListener("click", () => {
-      const header = ["Group_ID", "Group_Title", "CF_Code", "Short_Name", "Survey_Median", "Expert_N", "Expert_Median", "Expert_Mean", "Expert_SD", "Expert_Q1", "Expert_Q3", "Expert_Raw_Scores"];
+      const header = ["Role_ID", "Role_Title", "CF_Code", "Short_Name", "Survey_Median", "Expert_N", "Expert_Median", "Expert_Mean", "Expert_SD", "Expert_Q1", "Expert_Q3", "Expert_Raw_Scores"];
       const rows = [header.join(",")];
       GROUPS.forEach(g => {
         const stats = getExpertStatsForGroup(g.id);
@@ -1697,9 +1706,9 @@
       const lines = [[
         "CF_Code", "Short_Name", "Domain",
         ...activeGroups.map(g => `${g.title}_Survey_Median`),
-        ...expGroups.map(g => `Expert_Grp${g.id}_Median`),
+        ...expGroups.map(g => `Expert_${g.name.replace(/\s+/g, "_")}_Median`),
         ...activeGroups.map(g => `${g.title}_Survey_Mean`),
-        ...expGroups.map(g => `Expert_Grp${g.id}_Mean`)
+        ...expGroups.map(g => `Expert_${g.name.replace(/\s+/g, "_")}_Mean`)
       ].join(",")];
       CF_META.forEach((m, i) => {
         const row = [
