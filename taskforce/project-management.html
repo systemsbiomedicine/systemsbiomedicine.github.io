@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แดชบอร์ดติดตามงานและบทบาททีม Lifelong Experiential & Personalized Learning</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root, html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #162032;
+      --card-border: #263449;
+      --border: #263449;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #fb923c;
+      --primary-foreground: #0f172a;
+      --secondary: #1e293b;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e293b;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #fb923c;
+      --chart-2: #38bdf8;
+      --chart-3: #a78bfa;
+      --chart-4: #2dd4bf;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #ea580c;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --accent: #fff7ed;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #ea580c;
+      --chart-2: #0284c7;
+      --chart-3: #7c3aed;
+      --chart-4: #0d9488;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Sarabun", "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
+    }
+    .tone-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .tone-success {
+      background-color: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    }
+    .tone-warning {
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent);
+    }
+    .tone-error {
+      background-color: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .tone-muted {
+      background-color: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid color-mix(in srgb, var(--muted-foreground) 24%, transparent);
+    }
+    .tone-chart-1 {
+      background-color: color-mix(in srgb, var(--chart-1) 15%, transparent);
+      color: var(--chart-1);
+      border: 1px solid color-mix(in srgb, var(--chart-1) 30%, transparent);
+    }
+    .tone-chart-2 {
+      background-color: color-mix(in srgb, var(--chart-2) 15%, transparent);
+      color: var(--chart-2);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 30%, transparent);
+    }
+    .tone-chart-3 {
+      background-color: color-mix(in srgb, var(--chart-3) 15%, transparent);
+      color: var(--chart-3);
+      border: 1px solid color-mix(in srgb, var(--chart-3) 30%, transparent);
+    }
+    .tone-chart-4 {
+      background-color: color-mix(in srgb, var(--chart-4) 15%, transparent);
+      color: var(--chart-4);
+      border: 1px solid color-mix(in srgb, var(--chart-4) 30%, transparent);
+    }
+    .surface-subtle {
+      background-color: color-mix(in srgb, var(--foreground) 4%, var(--card));
+    }
+    .surface-hover:hover {
+      background-color: color-mix(in srgb, var(--foreground) 6%, var(--card));
+    }
+    .modal-backdrop {
+      background-color: color-mix(in srgb, var(--foreground) 40%, transparent);
+      backdrop-filter: blur(2px);
+    }
+    .progress-track {
+      background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+    }
+    .kpi-tab-card {
+      text-align: left;
+      border-radius: 0.875rem;
+      transition: all 0.16s ease;
+    }
+    .kpi-tab-idle {
+      background-color: color-mix(in srgb, var(--foreground) 5%, var(--card));
+      border: 1.5px solid color-mix(in srgb, var(--foreground) 18%, var(--border));
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 8%, transparent);
+    }
+    .kpi-tab-idle:hover {
+      background-color: color-mix(in srgb, var(--primary) 10%, var(--card));
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .kpi-tab-active {
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card));
+      border: 2px solid var(--primary);
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+          แดชบอร์ดติดตามงานและบทบาททีม Lifelong Experiential & Personalized Learning
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+        <button id="btn-add-task" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          <span>เพิ่มงานใหม่</span>
+        </button>
+        <button id="btn-copy-md" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>คัดลอกสรุป (MD)</span>
+        </button>
+        <button id="btn-data-tools" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] surface-hover transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>จัดการข้อมูล</span>
+        </button>
+        <button id="btn-theme-toggle" type="button" title="สลับโหมดสีสว่าง / มืด" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] surface-hover transition cursor-pointer flex items-center gap-1.5">
+          <span id="theme-label">โหมดสว่าง</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Unified KPI & Navigation Tabs -->
+    <nav id="kpi-tab-nav" aria-label="เมนูหลักและตัวชี้วัดของแดชบอร์ด" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></nav>
+
+    <!-- Active Main View -->
+    <main id="view-container" class="space-y-4 min-w-0"></main>
+
+  </div>
+
+  <!-- Detail / Edit Modal -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div id="modal-panel" class="bg-[var(--card)] border border-[var(--border)] w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-4 right-4 z-50 bg-[var(--card)] border border-[var(--primary)] text-[var(--foreground)] px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg no-print"></div>
+
+  <script>
+    // Theme initialization for standalone browser usage
+    const THEME_KEY = "kmutt_codesign_theme_v2";
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      root.classList.remove("light", "dark");
+      root.classList.add(mode);
+      const lbl = document.getElementById("theme-label");
+      if (lbl) lbl.textContent = mode === "dark" ? "โหมดสว่าง" : "โหมดมืด";
+      try { window.localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    }
+    (function initTheme() {
+      let saved = null;
+      try { saved = window.localStorage.getItem(THEME_KEY); } catch (e) {}
+      if (saved === "light") applyTheme("light");
+      else applyTheme("dark");
+    })();
+
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(isDark ? "light" : "dark");
+    });
+
+    const STORAGE_KEY = "kmutt_codesign_dashboard_v2026_12_5";
+
+    const PHASES = [
+      {
+        id: "P1",
+        short: "ระยะที่ 1",
+        period: "พ.ย. – ธ.ค. 2569",
+        title: "Kick-off, สำรวจโจทย์ (VOC) & จัดทำ Inventory",
+        desc: "ตั้งคณะทำงาน ประชุมวางกรอบ นัดครูผู้แทนโรงเรียนเป้าหมาย รวบรวมรายวิชาเข้าแบบฟอร์มกลางและฐานข้อมูล"
+      },
+      {
+        id: "P2",
+        short: "ระยะที่ 2",
+        period: "ม.ค. 2570",
+        title: "บูรณาการร่างแพ็กเกจ & ต้อนรับพันธมิตรนำร่อง",
+        desc: "สรุปร่างแพ็กเกจข้ามศาสตร์สัปดาห์ที่ 2 ม.ค. 2570 ต้อนรับคณะเมืองพัทยา (11–12 ม.ค.) และจัดทำข้อเสนอเฉพาะรายพาร์ตเนอร์"
+      },
+      {
+        id: "P3",
+        short: "ระยะที่ 3",
+        period: "ก.พ. – เม.ย. 2570",
+        title: "เตรียมแพ็กเกจพร้อมเสนอขาย & KMUTT Expo",
+        desc: "นำเสนอผลงานในงานราตรีบางมด (13 ก.พ. 2570) พัฒนาสื่อ 4 กลุ่มเป้าหมาย และปลดล็อกระบบทะเบียน/โมเดลการเงิน"
+      },
+      {
+        id: "P4",
+        short: "ระยะที่ 4",
+        period: "พ.ค. – ก.ค. 2570+",
+        title: "เปิดเทอม นำร่องใช้จริง & ส่งมอบสู่ Proactive Recruitment",
+        desc: "โรงเรียนเปิดภาคเรียน ทดลองสอนและสะสมหน่วยกิตจริง ส่งมอบหลักสูตรให้ทีมรับนักศึกษาเชิงรุกพร้อมวงจร Feedback"
+      }
+    ];
+
+    const ENGINES = [
+      {
+        id: "steering",
+        badge: "ฟันเฟืองที่ 1 · กำกับนโยบายและอนุมัติ",
+        name: "คณะทำงานอำนวยการ",
+        role: "กำหนดนโยบาย กลุ่มเป้าหมาย โครงการนำร่อง ตัวชี้วัด กรอบ Credit Bank/Transfer อนุมัติแผน และปลดล็อกข้อจำกัดเชิงระบบ",
+        deliverable: "กรอบนโยบาย เกณฑ์เทียบโอน & โมเดลการเงิน Non-degree"
+      },
+      {
+        id: "taskforce",
+        badge: "ฟันเฟืองที่ 2 · พัฒนาและทดลองแพ็กเกจ",
+        name: "คณะทำงาน KMUTT Taskforce",
+        role: "รับโจทย์ VOC ร่วมออกแบบแพ็กเกจข้ามศาสตร์ (S–M–L & 4 Pathways) ทดลองกับผู้เรียนจริง และทดสอบกลไกสะสมหน่วยกิต",
+        deliverable: "ส่งมอบผลิตภัณฑ์และหลักสูตรที่ผ่านการทดลอง (พ.ค.–ก.ค. 2570)"
+      },
+      {
+        id: "recruitment",
+        badge: "ฟันเฟืองที่ 3 · สื่อสารและรับนักศึกษาเชิงรุก",
+        name: "คณะทำงาน KMUTT Proactive Recruitment",
+        role: "Value-Driven Marketing ขยายความร่วมมือกับโรงเรียนและภาคี สื่อสารเส้นทางหน่วยกิต/Fast-Track และส่ง Feedback กลับสู่ Taskforce",
+        deliverable: "ผู้เรียนเข้าถึงหลักสูตรจริง & ข้อมูลสะท้อนกลับจากพื้นที่"
+      }
+    ];
+
+    const UNITS = [
+      {
+        id: "STEER",
+        code: "คณะทำงานอำนวยการ",
+        name: "คณะทำงานอำนวยการ",
+        layer: "core",
+        engine: "steering",
+        reps: ["รศ. ดร.สยาม เจริญเสียง", "ผศ.นิมิต เหม่งเวหา"],
+        mission: "กำกับทิศทางโครงการ เห็นชอบแผนงาน ปลดล็อกนโยบายเทียบโอนหน่วยกิตและโมเดลการเงิน Non-degree / Learn-Earn Overhead รวมถึงนำการเจรจาผู้บริหารพันธมิตร"
+      },
+      {
+        id: "CORE",
+        code: "ทีมฐานข้อมูล & บูรณาการชุดวิชา",
+        name: "ทีมฐานข้อมูล & บูรณาการชุดวิชา (ภายใต้ KMUTT Taskforce)",
+        layer: "core",
+        engine: "taskforce",
+        reps: ["ผศ.นิมิต เหม่งเวหา", "รศ. ดร.ธีรพันธ์ เหล่าเมตตาจิตต์"],
+        mission: "จัดทำแบบฟอร์มกลางสำหรับทุกคณะ พัฒนาฐานข้อมูลชุดวิชา (Inventory) บูรณาการโครงสร้าง 4 Learning Pathways (3 ระดับ) และเชื่อมโยงข้อมูลระหว่างคณะวิชาใน KMUTT Taskforce"
+      },
+      {
+        id: "LiSA",
+        code: "LiSA",
+        name: "กลุ่มงานส่งเสริมและจัดการการเรียนรู้ตลอดชีวิต",
+        layer: "enabler",
+        engine: "taskforce",
+        reps: ["น.ส.กิตติภรณ์ สัจจยานุกูล", "น.ส.เบญจมาศ ว่องวรกิจ", "น.ส.ภิรดา บินรามัน", "นางณัฏฐณิชา วงศ์วันดี"],
+        mission: "เลขานุการคณะทำงาน ประสานการจัดประชุมและสรุปมติ สนับสนุนการจัดการหลักสูตร Non-degree/Lifelong Learning และร่วมประสานต้อนรับคณะศึกษาดูงานเมืองพัทยา"
+      },
+      {
+        id: "ARO",
+        code: "ARO",
+        name: "สำนักงานคัดเลือกและสรรหานักศึกษา (Admissions)",
+        layer: "enabler",
+        engine: "recruitment",
+        reps: ["น.ส.ธัชชา นามนนท์", "น.ส.สุวะรักษ์ ศิริวรรณ์", "น.ส.สิริพร เกรียงเกร็ด"],
+        mission: "Front-end ประสานโรงเรียนเป้าหมาย 13+2 แห่ง นัดหารือครูผู้แทนออนไลน์เพื่อรับฟังความต้องการ (VOC) และเชื่อมโยงสู่โควตา / TCAS Portfolio / Fast-Track Admission"
+      },
+      {
+        id: "ARU",
+        code: "ARU",
+        name: "กลุ่มงานนักศึกษาเก่าสัมพันธ์ & เครือข่ายสมาคมศิษย์เก่าฯ",
+        layer: "enabler",
+        engine: "recruitment",
+        reps: ["นางราตรี รวยรวย", "น.ส.ศิโยน นพรัตน์"],
+        mission: "เชื่อมเครือข่ายโรงเรียนผ่านชมรมมดภูมิภาค ประสานศิษย์เก่าในสถานประกอบการ (เช่น CPF Alumni Networking) และจัดเวที KMUTT Expo งานราตรีบางมด (13 ก.พ. 2570 โควตา 1,000 คน)"
+      },
+      {
+        id: "RO",
+        code: "RO",
+        name: "สำนักงานทะเบียนนักศึกษา",
+        layer: "enabler",
+        engine: "taskforce",
+        reps: ["นายกิตติคุณ อางคาสัย"],
+        mission: "ออกแบบและพัฒนาระบบ One Stop Service เชื่อมระบบลงทะเบียนผู้เรียนภายนอกสู่ New ACIS บริหารคลังหน่วยกิตดิจิทัล (Digital Credit Bank) ใบแสดงผลการศึกษา และการเทียบโอนหน่วยกิต"
+      },
+      {
+        id: "KST",
+        code: "กสต.",
+        name: "กลุ่มงานการสื่อสารเชิงกลยุทธ์และการตลาด (กสต.)",
+        layer: "enabler",
+        engine: "recruitment",
+        reps: ["ทีม กสต."],
+        mission: "จัดทำสื่อและข้อเสนอคุณค่าสำหรับ 4 กลุ่มเป้าหมาย (นักเรียน ครู ผู้บริหาร ผู้ปกครอง) สนับสนุนการสื่อสารการตลาดเชิงรุก และร่วมประชาสัมพันธ์งาน KMUTT Expo"
+      },
+      {
+        id: "URO",
+        code: "URO",
+        name: "สำนักงานมหาวิทยาลัยสัมพันธ์ (URO)",
+        layer: "enabler",
+        engine: "recruitment",
+        reps: ["ทีมสำนักงานมหาวิทยาลัยสัมพันธ์ (URO)"],
+        mission: "เชื่อมความสัมพันธ์และเครือข่ายความร่วมมือภายนอก รวมถึงร่วมกับคณะวิทยาศาสตร์จัดชุดอบรม AI for Teachers"
+      },
+      {
+        id: "SFA",
+        code: "SFA",
+        name: "กลุ่มงานช่วยเหลือทางการเงินแก่นักศึกษา",
+        layer: "enabler",
+        engine: "taskforce",
+        reps: ["ทีมกลุ่มงานช่วยเหลือทางการเงินแก่นักศึกษา"],
+        mission: "ขับเคลื่อนโครงการพื้นที่เรียนรู้ 20 ไร่ (ศูนย์เทคโนโลยีการเกษตรคนพิการ พัทยา) จัดค่าย Boot Camp นักศึกษา และงาน KMUTT Scholarship Seminar & Hackathon 2026"
+      },
+      {
+        id: "ENG",
+        code: "ENG",
+        name: "คณะวิศวกรรมศาสตร์",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["รศ. ดร.สุรวุฒิ ช่วงโชติ", "น.ส.ปทิตตา ชมสมใจ"],
+        mission: "เจ้าของโมดูล OBEM ด้าน AI, Programming, IoT, Automation และ Digital Twin ใน Track 1–2 ร่วมออกแบบห้องเรียนพิเศษวิศวกรรม และวางแนวทาง MOU สำหรับ ปวส. ต่อ ป.ตรี ภายใต้เกณฑ์ TABEE/ABET"
+      },
+      {
+        id: "FSci",
+        code: "FSci",
+        name: "คณะวิทยาศาสตร์",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["รศ. ดร.ปริญญา เสงี่ยมสุนทร", "ผศ. ดร.นครินทร์ พัฒนบุญมี", "นายพินิจ รังสิติยากร"],
+        mission: "จัดการเรียนล่วงหน้า Pre-Degree / OBEM (คณิต ฟิสิกส์ เคมี ชีววิทยา) โครงการมหาวิทยาลัยเด็ก/พี่เลี้ยง ชุดอบรม AI for Teachers และต้นแบบหลักสูตร Non-degree ต่อยอด ป.ตรี"
+      },
+      {
+        id: "MDT",
+        code: "MDT",
+        name: "สาขาวิชาเทคโนโลยีมีเดีย (Media Technology)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["ดร.สาลิตา เอี่ยมบุญเสริฐ", "ดร.วัชระ เรืองสังข์"],
+        mission: "แกนหลักคอร์สปฏิบัติการ Game, 3D, AI & Image, Basic IoT, Creative Media และ Medical Terminology จัด Co-design Workshop และเป็นทีมประสานหลักรับคณะดูงานเมืองพัทยา (11–12 ม.ค. 2570)"
+      },
+      {
+        id: "FIET",
+        code: "FIET",
+        name: "คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["รศ. ดร.เสกสรรค์ แย้มพินิจ"],
+        mission: "แกนหลัก Track 4 พัฒนาครูและผู้บริหารโรงเรียน (Train-the-Trainer, วิทยฐานะ ว PA/DPA, ชุดหลักสูตร AI ในชั้นเรียนและงานวิจัย) รวมถึงหลักสูตรรองรับผู้จบ ปวช./ปวส. ต่อยอด ป.ตรี"
+      },
+      {
+        id: "FIBO",
+        code: "FIBO",
+        name: "สถาบันวิทยาการหุ่นยนต์ภาคสนาม (FIBO)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["ทีมวิทยากรและผู้ประสานงาน FIBO"],
+        mission: "จัดชุดปฏิบัติการหุ่นยนต์ (Mini Humanoid, Mobile Robot & Arm, Track Wheel Robot) ค่ายหุ่นยนต์โรงเรียนพันธมิตร อบรมครู Robotics ร่วมกับ depa และงาน FIBO Open House 2027"
+      },
+      {
+        id: "KMUTTWORKS",
+        code: "KMUTTWorks",
+        name: "KMUTTWorks",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["ทีม KMUTTWorks"],
+        mission: "จัดกิจกรรมเชิงปฏิบัติการด้าน Maker และพื้นฐานการสร้างหุ่นยนต์ (ROBOT DIY CLASS, Onsite Hands-on Workshop) สำหรับผู้เรียนระดับมัธยมศึกษาและผู้เริ่มต้น"
+      },
+      {
+        id: "SBT",
+        code: "SBT",
+        name: "คณะทรัพยากรชีวภาพและเทคโนโลยี (SBT)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["รศ. ดร.ธีรพันธ์ เหล่าเมตตาจิตต์"],
+        mission: "พัฒนาชุดอบรมเฉพาะกลุ่ม Programming Fundamentals (Python ภาษาอังกฤษ) สำหรับครูชีววิทยาและครูคอมพิวเตอร์ และร่วมพัฒนาฐานข้อมูลชุดวิชาของเครือข่าย"
+      },
+      {
+        id: "GENED",
+        code: "GenEd",
+        name: "สำนักงานวิชาศึกษาทั่วไป (GenEd)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["อ.สุพรรษา ประสงค์สุข"],
+        mission: "เทียบเคียงสมรรถนะจากรายวิชาพื้นฐานของโรงเรียนกับวิชาศึกษาทั่วไป และบูรณาการรายวิชา GEN 121 ร่วมกับค่ายพัฒนาศักยภาพนักศึกษาโครงการ 20 ไร่"
+      },
+      {
+        id: "SOLA",
+        code: "SoLA",
+        name: "คณะศิลปศาสตร์ (SoLA)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["อ.ปาณเลิศ ศิริวงศ์"],
+        mission: "ร่วมพัฒนาโมเดลรับผู้เรียน Non-degree ต่อยอดปริญญาตรี (เช่น ความร่วมมือร่วมกับคณะวิทยาศาสตร์) และสนับสนุนทักษะภาษาและการสื่อสารในชุดการเรียนรู้"
+      },
+      {
+        id: "SIT",
+        code: "SIT",
+        name: "คณะเทคโนโลยีสารสนเทศ (SIT)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["นางรัตนาภรณ์ แวเจะ"],
+        mission: "ร่วมออกแบบและสนับสนุนรายวิชา/ชุดการเรียนรู้ด้านเทคโนโลยีสารสนเทศและดิจิทัลเข้าสู่คลังชุดวิชา (Inventory)"
+      },
+      {
+        id: "SOAD",
+        code: "SoA+D",
+        name: "คณะสถาปัตยกรรมศาสตร์และการออกแบบ (SoA+D)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["คณาจารย์และนักศึกษา SoA+D"],
+        mission: "ลงพื้นที่เก็บข้อมูลและออกแบบ 8 แนวคิดพื้นที่เรียนรู้สร้างสรรค์ (เช่น Sound Garden, Beyond Sound, POROUS, Age in Place) สำหรับโครงการ 20 ไร่ พัทยา"
+      },
+      {
+        id: "REDEK",
+        code: "REDEK",
+        name: "ศูนย์วิจัยและออกแบบ (REDEK)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["ทีมศูนย์วิจัยและออกแบบ (REDEK)"],
+        mission: "จัดทำผังแม่บท (Master Plan) ที่ถูกต้องตามกฎหมายสำหรับพื้นที่เรียนรู้โครงการ 20 ไร่ (ศูนย์เทคโนโลยีการเกษตรคนพิการ พัทยา)"
+      },
+      {
+        id: "DSIL",
+        code: "ดรุณสิกขาลัย",
+        name: "โรงเรียนดรุณสิกขาลัย (DSIL)",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["ผอ.โรงเรียนดรุณสิกขาลัย", "ทีมครูและบุคลากรดรุณสิกขาลัย"],
+        mission: "โรงเรียนต้นแบบด้าน Constructionism และ Project-Based Learning (PBL) เปิดบ้านต้อนรับและถ่ายทอด Know-how การบริหารจัดการห้องเรียนนวัตกรรมแก่เครือข่ายโรงเรียน (เช่น เมืองพัทยา 12 ม.ค. 2570)"
+      },
+      {
+        id: "ESC",
+        code: "วิทยาลัยวิศว์-วิทย์",
+        name: "โรงเรียนโครงการ วมว. – วิทยาลัยวิศว์-วิทย์",
+        layer: "academic",
+        engine: "taskforce",
+        reps: ["ผอ.โครงการ วมว. (วิทยาลัยวิศว์-วิทย์)", "ทีมอาจารย์วิทยาลัยวิศว์-วิทย์"],
+        mission: "ต้นแบบการจัดการศึกษามัธยมปลายด้านวิศวกรรมศาสตร์และวิทยาศาสตร์เชิงลึก ร่วมถ่ายทอดโครงสร้างหลักสูตร การคัดเลือก และการบ่มเพาะผู้เรียนแก่เครือข่ายโรงเรียนพันธมิตร (เช่น เมืองพัทยา 12 ม.ค. 2570)"
+      }
+    ];
+
+    const RACI_ROWS = [
+      {
+        workstream: "1. กำหนดนโยบาย เป้าหมาย และอนุมัติโมเดลการเงิน/หน่วยกิต",
+        roles: { STEER: "A/L", CORE: "C", LiSA: "S", ARO: "S", ARU: "I", RO: "C", KST: "I", URO: "I", SFA: "I", ENG: "C", FSci: "C", MDT: "C", FIET: "C", FIBO: "C", KMUTTWORKS: "I", SBT: "C", GENED: "C", SOLA: "C", SIT: "C", SOAD: "I", REDEK: "I", DSIL: "I", ESC: "I" }
+      },
+      {
+        workstream: "2. ประสานโรงเรียนเป้าหมาย & เก็บข้อมูลความต้องการ (VOC)",
+        roles: { STEER: "I", CORE: "C", LiSA: "S", ARO: "L", ARU: "C", RO: "I", KST: "S", URO: "S", SFA: "I", ENG: "C", FSci: "C", MDT: "C", FIET: "C", FIBO: "C", KMUTTWORKS: "S", SBT: "C", GENED: "S", SOLA: "S", SIT: "S", SOAD: "I", REDEK: "I", DSIL: "C", ESC: "C" }
+      },
+      {
+        workstream: "3. จัดทำแบบฟอร์มกลาง ฐานข้อมูล Inventory & บูรณาการ 4 Pathways",
+        roles: { STEER: "A", CORE: "L", LiSA: "S", ARO: "C", ARU: "I", RO: "C", KST: "I", URO: "C", SFA: "I", ENG: "C", FSci: "C", MDT: "C", FIET: "C", FIBO: "C", KMUTTWORKS: "C", SBT: "C", GENED: "C", SOLA: "C", SIT: "C", SOAD: "I", REDEK: "I", DSIL: "I", ESC: "I" }
+      },
+      {
+        workstream: "4. พัฒนาระบบ One Stop Service, New ACIS & Digital Credit Bank",
+        roles: { STEER: "A", CORE: "C", LiSA: "C", ARO: "C", ARU: "I", RO: "L", KST: "I", URO: "I", SFA: "I", ENG: "C", FSci: "C", MDT: "C", FIET: "C", FIBO: "I", KMUTTWORKS: "I", SBT: "C", GENED: "C", SOLA: "C", SIT: "C", SOAD: "I", REDEK: "I", DSIL: "I", ESC: "I" }
+      },
+      {
+        workstream: "5. ต้อนรับและ Co-design เครือข่ายโรงเรียนเมืองพัทยา (11–12 ม.ค. 70)",
+        roles: { STEER: "C", CORE: "S", LiSA: "L", ARO: "S", ARU: "I", RO: "I", KST: "S", URO: "I", SFA: "I", ENG: "S", FSci: "S", MDT: "L", FIET: "C", FIBO: "S", KMUTTWORKS: "S", SBT: "I", GENED: "I", SOLA: "I", SIT: "I", SOAD: "I", REDEK: "I", DSIL: "C", ESC: "C" }
+      },
+      {
+        workstream: "6. พัฒนาพื้นที่เรียนรู้และหลักสูตรอาชีพโครงการ 20 ไร่ พัทยา",
+        roles: { STEER: "A", CORE: "S", LiSA: "C", ARO: "I", ARU: "I", RO: "I", KST: "S", URO: "I", SFA: "L", ENG: "I", FSci: "I", MDT: "I", FIET: "I", FIBO: "I", KMUTTWORKS: "I", SBT: "I", GENED: "C", SOLA: "I", SIT: "I", SOAD: "L", REDEK: "L", DSIL: "I", ESC: "I" }
+      },
+      {
+        workstream: "7. จัดแสดงผลงาน KMUTT Expo งานราตรีบางมด (13 ก.พ. 70)",
+        roles: { STEER: "A", CORE: "C", LiSA: "C", ARO: "S", ARU: "L", RO: "I", KST: "C", URO: "S", SFA: "S", ENG: "C", FSci: "C", MDT: "C", FIET: "C", FIBO: "C", KMUTTWORKS: "C", SBT: "C", GENED: "S", SOLA: "S", SIT: "S", SOAD: "S", REDEK: "S", DSIL: "S", ESC: "S" }
+      },
+      {
+        workstream: "8. สื่อสารการตลาดเชิงรุก 4 กลุ่มเป้าหมาย & รับนักศึกษา (พ.ค.–ก.ค. 70)",
+        roles: { STEER: "A", CORE: "S", LiSA: "C", ARO: "L", ARU: "C", RO: "S", KST: "L", URO: "C", SFA: "I", ENG: "S", FSci: "S", MDT: "S", FIET: "S", FIBO: "S", KMUTTWORKS: "S", SBT: "S", GENED: "S", SOLA: "S", SIT: "S", SOAD: "I", REDEK: "I", DSIL: "S", ESC: "S" }
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      version: "2026.12.5",
+      enablers: [
+        {
+          id: "en-codesign",
+          title: "Co-design แพ็กเกจข้ามศาสตร์ (S–M–L)",
+          owner: "KMUTT Taskforce (ทีมฐานข้อมูล & ทุกคณะวิชา)",
+          status: "in_progress",
+          progress: 50,
+          detail: "จัดโครงสร้างต้นแบบ 4 Pathways (3 ระดับ) จาก Inventory แล้ว อยู่ระหว่างให้เจ้าของรายวิชาตรวจความเหมาะสมและปรับตามโจทย์เฉพาะของแต่ละโรงเรียน"
+        },
+        {
+          id: "en-onestop",
+          title: "ระบบ One Stop Service & Credit Bank",
+          owner: "สำนักงานทะเบียนนักศึกษา (RO) & LiSA",
+          status: "blocked",
+          progress: 25,
+          detail: "ต้องออกแบบขั้นตอนเดียวตั้งแต่ลงทะเบียน เชื่อมข้อมูลสู่ระบบ New ACIS สะสมหน่วยกิตใน Digital Credit Bank และกำหนดเกณฑ์เทียบโอนเข้าหลักสูตร ป.ตรี"
+        },
+        {
+          id: "en-finance",
+          title: "โมเดลการเงิน Non-degree & Learn-Earn Overhead",
+          owner: "คณะทำงานอำนวยการ & LiSA",
+          status: "blocked",
+          progress: 20,
+          detail: "รอพิจารณาโครงสร้างทุนสนับสนุน การบริหารรายได้หลักสูตร Non-degree ข้ามคณะ และข้อเสนอปลดล็อก Overhead ของรูปแบบ Learn-Earn"
+        }
+      ],
+      tasks: [
+        {
+          id: "T-01",
+          title: "ประชุม Kick-off วางแผนร่วมออกแบบ Learning Package & Credit Bank",
+          phase: "P1",
+          dueLabel: "18 พ.ย. 2569",
+          leadUnit: "LiSA",
+          supportUnits: ["STEER", "ENG", "FSci", "MDT", "FIET", "SBT", "ARO", "ARU"],
+          pic: "ผศ.นิมิต & ทีม LiSA",
+          category: "meeting",
+          status: "done",
+          progress: 100,
+          notes: "กำหนดกรอบเวลา 4–6 เดือน รูปแบบความร่วมมือ 6 รูปแบบ และรายชื่อโรงเรียนนำร่อง 15 แห่ง",
+          checklist: [
+            { text: "กำหนดเป้าหมายเชื่อม ม.ปลาย สู่ Digital Credit Bank และ Fast-Track Admission", done: true },
+            { text: "วางกรอบ 6 รูปแบบความร่วมมือและ 4 กลุ่มเป้าหมาย", done: true },
+            { text: "จัดทำและตรวจทานสรุปรายงานการประชุม Kick-off", done: true }
+          ]
+        },
+        {
+          id: "T-02",
+          title: "ประชุมครั้งที่ 2 พิจารณา Inventory ข้ามคณะและโจทย์พันธมิตร 20 แห่ง",
+          phase: "P1",
+          dueLabel: "25 พ.ย. 2569",
+          leadUnit: "LiSA",
+          supportUnits: ["CORE", "ENG", "FSci", "MDT", "FIET", "RO", "ARO", "ARU"],
+          pic: "ผศ.นิมิต & ทีม LiSA",
+          category: "meeting",
+          status: "done",
+          progress: 100,
+          notes: "ขยายพันธมิตรนำร่องครอบคลุมโรงเรียนภูมิภาค เมืองพัทยา Delta สถาบันปัญญาภิวัฒน์ CPF และโครงการ 20 ไร่",
+          checklist: [
+            { text: "ทบทวนตัวอย่างรายวิชาจาก Inventory ข้ามคณะ", done: true },
+            { text: "รวบรวมโจทย์ความต้องการพันธมิตรทั้ง 20 แห่ง/กลุ่ม", done: true },
+            { text: "หารือแนวทาง Re-Skill/Up-Skill ปวส. ต่อ ป.ตรี ของ ENG, FSci, FIET", done: true }
+          ]
+        },
+        {
+          id: "T-03",
+          title: "จัดทำแบบฟอร์มกลางรวบรวมข้อมูลรายวิชาและประสานเชื่อมโยงทุกคณะ",
+          phase: "P1",
+          dueLabel: "ธ.ค. 2569",
+          leadUnit: "CORE",
+          supportUnits: ["LiSA", "ENG", "FSci", "MDT", "FIET", "SBT", "FIBO", "KMUTTWORKS"],
+          pic: "ผศ.นิมิต เหม่งเวหา",
+          category: "curriculum",
+          status: "in_progress",
+          progress: 75,
+          notes: "รวบรวมข้อมูลรายวิชา กิจกรรม ผลลัพธ์การเรียนรู้ วิธีประเมิน และเงื่อนไขการสะสม/เทียบโอนหน่วยกิต",
+          checklist: [
+            { text: "ออกแบบโครงสร้างคอลัมน์ในชีต KMUTT–School Consortium Inventory", done: true },
+            { text: "ส่งแบบฟอร์มให้คณะต่าง ๆ กรอกข้อมูลรายวิชาและโมเดล 6+2", done: true },
+            { text: "ติดตามข้อมูลครบทุกคณะและตรวจความสอดคล้องของหน่วยกิต/ค่าธรรมเนียม", done: false }
+          ]
+        },
+        {
+          id: "T-04",
+          title: "พัฒนาฐานข้อมูลชุดวิชาและจัดหมวดหมู่ 4 Learning Pathways (3 ระดับ)",
+          phase: "P1",
+          dueLabel: "ธ.ค. 2569",
+          leadUnit: "CORE",
+          supportUnits: ["SBT", "ENG", "MDT", "FIET", "FIBO", "KMUTTWORKS", "FSci"],
+          pic: "ผศ.นิมิต & รศ. ดร.ธีรพันธ์",
+          category: "curriculum",
+          status: "in_progress",
+          progress: 75,
+          notes: "จัดชุดวิชาต้นแบบเป็น Track 1 Coding & AI, Track 2 Robotics & IoT, Track 3 Digital Media & Game และ Track 4 Teacher/Leader Upskilling",
+          checklist: [
+            { text: "คัดแยกคอร์สเข้าสู่ 3 ระดับ (Beginner ม.4 / Intermediate ม.4-5 / Advanced ม.5-6)", done: true },
+            { text: "ร่างผัง 4 Learning Pathways พร้อมระบุหน่วยกิตและราคาเบื้องต้น", done: true },
+            { text: "เชื่อมฐานข้อมูลเข้ากับเงื่อนไข Credit Bank และเกณฑ์ความพร้อมอุปกรณ์", done: false }
+          ]
+        },
+        {
+          id: "T-05",
+          title: "ประสานนัดหารือออนไลน์กับครูผู้แทนโรงเรียนเป้าหมายเพื่อเก็บ VOC",
+          phase: "P1",
+          dueLabel: "ธ.ค. 2569",
+          leadUnit: "ARO",
+          supportUnits: ["LiSA", "ARU"],
+          pic: "ทีมสำนักงานคัดเลือกและสรรหานักศึกษา (ARO)",
+          category: "partner",
+          status: "in_progress",
+          progress: 55,
+          notes: "เน้นสำรวจความสนใจนักเรียน ความพร้อมครู ตารางเรียน ทรัพยากร และแนวทางจัด Focus Group กับนักเรียน/ผู้ปกครอง",
+          checklist: [
+            { text: "รวบรวมรายชื่อครูผู้ประสานงานกลุ่มโรงเรียนเป้าหมาย 13+2 แห่ง", done: true },
+            { text: "นัดประชุมออนไลน์รับฟังโจทย์รายโรงเรียนภายในเดือนธันวาคม 2569", done: true },
+            { text: "สรุปข้อมูล VOC แยกตามรูปแบบแพ็กเกจ S–M–L ส่งต่อทีม Taskforce", done: false }
+          ]
+        },
+        {
+          id: "T-06",
+          title: "ประชุมคณะทำงานครั้งที่ 3 ติดตามความก้าวหน้าการออกแบบแพ็กเกจ",
+          phase: "P1",
+          dueLabel: "11 ธ.ค. 2569",
+          leadUnit: "LiSA",
+          supportUnits: ["CORE", "ARO", "RO"],
+          pic: "ทีม LiSA & ผศ.นิมิต",
+          category: "meeting",
+          status: "in_progress",
+          progress: 90,
+          notes: "ประชุมออนไลน์ 14.00–16.00 น. อยู่ระหว่างรวบรวมมติที่ประชุมและอัปเดตงานมอบหมายรายทีม",
+          checklist: [
+            { text: "จัดเตรียมวาระและสไลด์ร่าง 4 Learning Pathways & แผน Milestone", done: true },
+            { text: "ดำเนินการประชุมออนไลน์วันที่ 11 ธ.ค. 2569", done: true },
+            { text: "สรุปรายงานการประชุมครั้งที่ 3 และแจ้ง Action Items ถัดไป", done: false }
+          ]
+        },
+        {
+          id: "T-07",
+          title: "ตรวจสอบความเหมาะสมรายวิชา วิธีประเมิน และยืนยันกลุ่มเป้าหมายใน Inventory",
+          phase: "P1",
+          dueLabel: "ธ.ค. 2569 – ต้น ม.ค. 2570",
+          leadUnit: "CORE",
+          supportUnits: ["FSci", "ENG", "MDT", "FIET", "SBT", "GENED", "SOLA", "SIT", "URO"],
+          pic: "รองคณบดีและผู้แทนคณะวิชา",
+          category: "curriculum",
+          status: "in_progress",
+          progress: 45,
+          notes: "มีประเด็นค้างตรวจ: (1) เชื่อมวิชาฟิสิกส์กับหุ่นยนต์/การจำลองในเกม (2) ยืนยันกลุ่มเป้าหมายหลักสูตร AI for Teachers ในชีต",
+          checklist: [
+            { text: "เจ้าของวิชาฟิสิกส์ (FSci) พิจารณาการเชื่อมเนื้อหากับหุ่นยนต์/เกม", done: false },
+            { text: "ยืนยันกลุ่มเป้าหมายหลักสูตร AI for Teachers (ครู vs นักเรียน ม.ปลาย)", done: false },
+            { text: "แต่ละคณะยืนยันจำนวนหน่วยกิตสะสมและเกณฑ์ตัดสินผล (Certificate / OBEM / A–F)", done: false }
+          ]
+        },
+        {
+          id: "T-08",
+          title: "พัฒนาหลักสูตรอาชีพคนพิการ ผัง Master Plan และ Hackathon โครงการ 20 ไร่ พัทยา",
+          phase: "P2",
+          dueLabel: "ธ.ค. 2569 – 10 ม.ค. 2570",
+          leadUnit: "SFA",
+          supportUnits: ["SOAD", "REDEK", "GENED", "LiSA"],
+          pic: "ทีม SFA, SoA+D/REDEK และคณาจารย์ GenEd",
+          category: "event",
+          status: "in_progress",
+          progress: 65,
+          notes: "บูรณาการค่าย GEN 121 เสร็จแล้ว ได้ 8 ไอเดียพื้นที่จาก SoA+D และเตรียมจัด KMUTT Scholarship Hackathon 100 คน ร่วมกับ 20raiorganicfarm",
+          checklist: [
+            { text: "สรุปผลค่าย Boot Camp Co-creation for Capability (บูรณาการ GEN 121)", done: true },
+            { text: "รวบรวม 8 ไอเดียออกแบบพื้นที่จาก นศ. SoA+D และร่างแนวทาง Master Plan กับ REDEK", done: true },
+            { text: "จัดงาน Scholarship Seminar & Hackathon (9–10 ม.ค.) คัดเลือก Pilot Project", done: false },
+            { text: "ขอข้อมูลโฉนด/ผังทางการเพิ่มเติมและออกแบบหลักสูตรพัฒนาอาชีพคนพิการ", done: false }
+          ]
+        },
+        {
+          id: "T-09",
+          title: "จัดงาน FIBO Open House 2027 และอบรมครู Robotics Train-the-Trainer",
+          phase: "P2",
+          dueLabel: "8–9 ม.ค. 2570",
+          leadUnit: "FIBO",
+          supportUnits: ["ARO", "KST"],
+          pic: "ทีมสถาบันวิทยาการหุ่นยนต์ภาคสนาม (FIBO)",
+          category: "event",
+          status: "in_progress",
+          progress: 60,
+          notes: "เปิดลงทะเบียนล่วงหน้าตั้งแต่ 1 ธ.ค. 2569 มี Portfolio Clinic, Workshop หุ่นยนต์ และหลักสูตรอบรมครู 3 วันร่วมกับ depa",
+          checklist: [
+            { text: "เปิดระบบลงทะเบียนล่วงหน้าตั้งแต่วันที่ 1 ธ.ค. 2569", done: true },
+            { text: "เตรียมบูธหลักสูตร, Portfolio Clinic และ Workshop (One Motor Two Legs / Waterbot)", done: true },
+            { text: "ดำเนินกิจกรรม FIBO Open House วันที่ 8–9 ม.ค. 2570 และเก็บรายชื่อโรงเรียนที่สนใจ", done: false }
+          ]
+        },
+        {
+          id: "T-10",
+          title: "ต้อนรับผู้บริหารและครู 8 โรงเรียนเมืองพัทยา (~60 ท่าน) ดูงาน มจธ.–ดรุณสิกขาลัย–วมว.",
+          phase: "P2",
+          dueLabel: "11–12 ม.ค. 2570",
+          leadUnit: "MDT",
+          supportUnits: ["LiSA", "STEER", "DSIL", "ESC", "FIET"],
+          pic: "ดร.สาลิตา & ทีม LiSA",
+          category: "partner",
+          status: "in_progress",
+          progress: 50,
+          notes: "11 ม.ค. ที่อาคาร LX มจธ. (บรรยายเช้า + แบ่ง 2 กลุ่มบ่าย ผู้บริหาร/ครูดูงานคณะ); 12 ม.ค. ดูงานดรุณสิกขาลัย (เช้า) และ วมว. (บ่าย)",
+          checklist: [
+            { text: "เทียบเชิญวิทยากรหลัก (รศ.ดร.สยาม, ผอ.ดรุณสิกขาลัย, ผอ.โครงการ วมว.)", done: true },
+            { text: "จองสถานที่อาคาร LX ชั้น 3 (ช่วงเช้า) และห้องกระจกชั้น 2 (ช่วงบ่าย)", done: false },
+            { text: "จัดโปรแกรมแยก 2 กลุ่มช่วงบ่าย (กลุ่มผู้บริหารหารือความร่วมมือ / กลุ่มครูดูงานคณะ)", done: false },
+            { text: "ประสานงบประมาณค่าสถานที่ เบรก และค่าวิทยากรกับสำนักการศึกษาเมืองพัทยา", done: false }
+          ]
+        },
+        {
+          id: "T-11",
+          title: "สรุปร่างบูรณาการ Learning Package ข้ามศาสตร์ตามกรอบ Milestone",
+          phase: "P2",
+          dueLabel: "สัปดาห์ที่ 2 ม.ค. 2570",
+          leadUnit: "CORE",
+          supportUnits: ["ENG", "FSci", "MDT", "FIET", "FIBO", "KMUTTWORKS", "SBT"],
+          pic: "ผศ.นิมิต & ผู้แทนทุกคณะ",
+          category: "curriculum",
+          status: "in_progress",
+          progress: 40,
+          notes: "หมุดหมายสำคัญตามแผนเตรียมแพ็กเกจ เพื่อให้ได้โครงสร้างชุดวิชา S–M–L ข้ามคณะพร้อมนำไปปรับจูนเข้ากับโจทย์พาร์ตเนอร์",
+          checklist: [
+            { text: "รวบรวมรายวิชาที่ผ่านการยืนยันจากคณะครบทั้ง 4 Pathways", done: false },
+            { text: "กำหนดรูปแบบการวัดผลและเส้นทางสะสมหน่วยกิตของแต่ละระดับให้ชัดเจน", done: false },
+            { text: "ทบทวนความพร้อมร่วมกันในคณะทำงานภายในสัปดาห์ที่ 2 ของ ม.ค. 2570", done: false }
+          ]
+        },
+        {
+          id: "T-12",
+          title: "จัดทำข้อเสนอเฉพาะรายพาร์ตเนอร์ (สตรีศึกษา, จิระศาสตร์, Delta, ปัญญาภิวัฒน์, CPF)",
+          phase: "P2",
+          dueLabel: "ม.ค. 2570",
+          leadUnit: "CORE",
+          supportUnits: ["ARO", "ENG", "MDT", "FIBO", "KMUTTWORKS", "FIET", "FSci", "ARU"],
+          pic: "ทีม Taskforce & ผู้ประสานงานรายโจทย์",
+          category: "partner",
+          status: "pending",
+          progress: 25,
+          notes: "รวมการกำหนด Scope of Work ค่ายจิระศาสตร์+Queen Mary, ห้องเรียนพิเศษสตรีศึกษา/Delta/ปัญญาภิวัฒน์ และ 4 โจทย์ของ CPF",
+          checklist: [
+            { text: "จัดชุด Learning Package + อาจารย์ผู้สอนสำหรับ รร.สตรีศึกษา จ.ร้อยเอ็ด", done: false },
+            { text: "สรุป Scope of Work ค่ายหุ่นยนต์/Coding และข้อเสนอ Queen Mary สำหรับ รร.จิระศาสตร์", done: false },
+            { text: "จัดทำร่างข้อเสนอห้องเรียนพิเศษ ม.ปลาย สำหรับเครือข่าย Delta และสถาบันปัญญาภิวัฒน์", done: false },
+            { text: "จัดทำแนวทางความร่วมมือ CPF (Reverse Mentoring, Alumni, Farm Camp, MOU ปวส. ต่อ ป.ตรี)", done: false }
+          ]
+        },
+        {
+          id: "T-17",
+          title: "Roadshow กลุ่ม 13 โรงเรียนเป้าหมายหลักของ Admissions",
+          phase: "P2",
+          dueLabel: "ม.ค. 2570",
+          leadUnit: "ARO",
+          leadUnits: ["ARO"],
+          supportUnits: [],
+          pic: "ทีมสำนักงานคัดเลือกและสรรหานักศึกษา (ARO)",
+          category: "partner",
+          status: "pending",
+          progress: 0,
+          notes: "จัดกิจกรรม Roadshow ประชาสัมพันธ์และร่วมวางแนวทางชุดการเรียนรู้กับกลุ่ม 13 โรงเรียนเป้าหมายหลักของ Admissions ในช่วงเดือนมกราคม 2570",
+          checklist: [
+            { text: "ประสานกำหนดการและรูปแบบ Roadshow กับกลุ่ม 13 โรงเรียนเป้าหมาย", done: false },
+            { text: "เตรียมข้อมูลชุดการเรียนรู้และแนวทางสะสมหน่วยกิต/การรับเข้าศึกษาต่อ", done: false },
+            { text: "ดำเนินกิจกรรม Roadshow และสรุปผลความสนใจรายโรงเรียน", done: false }
+          ]
+        },
+        {
+          id: "T-13",
+          title: "ออกแบบระบบ One Stop Service เชื่อมการลงทะเบียนสู่ New ACIS และ Credit Bank",
+          phase: "P3",
+          dueLabel: "ม.ค. – มี.ค. 2570",
+          leadUnit: "RO",
+          supportUnits: ["LiSA", "ENG", "ARO", "CORE"],
+          pic: "ผอ.สำนักงานทะเบียนนักศึกษา (นายกิตติคุณ)",
+          category: "system",
+          status: "blocked",
+          progress: 25,
+          notes: "ข้อเสนอจากคณะวิศวกรรมศาสตร์และที่ประชุม: ต้องมี One Stop Service ให้การลงทะเบียนและสะสมหน่วยกิตเชื่อมสู่ New ACIS อย่างมีประสิทธิภาพ",
+          checklist: [
+            { text: "วิเคราะห์ขั้นตอนลงทะเบียนผู้เรียนมัธยม/บุคคลทั่วไปเชื่อมเข้าสู่ระบบ New ACIS", done: true },
+            { text: "กำหนดรูปแบบระเบียนสะสมหน่วยกิตดิจิทัล (Digital Credit Bank) และใบแสดงผลการศึกษา", done: false },
+            { text: "ซักซ้อมแนวปฏิบัติการเทียบโอนหน่วยกิตเข้าหลักสูตร ป.ตรี ร่วมกับคณะนำร่อง", done: false }
+          ]
+        },
+        {
+          id: "T-14",
+          title: "ปลดล็อกโมเดลการเงิน Non-degree ทุนสนับสนุน และอัตรา Overhead ของ Learn-Earn",
+          phase: "P3",
+          dueLabel: "ม.ค. – มี.ค. 2570",
+          leadUnit: "STEER",
+          supportUnits: ["LiSA", "CORE"],
+          pic: "คณะทำงานอำนวยการ & ผศ.นิมิต",
+          category: "system",
+          status: "blocked",
+          progress: 20,
+          notes: "ต้องได้ข้อยุติก่อนเปิดขายแพ็กเกจเต็มรูปแบบในช่วง ก.พ.–เม.ย. 2570 เพื่อให้คณะวิชาตั้งราคาและบริหารต้นทุนร่วมกันได้",
+          checklist: [
+            { text: "รวบรวมโครงสร้างต้นทุนรายวิชา OBEM / Onsite Workshop / Lab Research จากคณะต่าง ๆ", done: true },
+            { text: "เสนอแนวทางปลดล็อกอัตรา Overhead สำหรับโครงการรูปแบบ Learn-Earn และ Non-degree", done: false },
+            { text: "อนุมัติหลักเกณฑ์การแบ่งสัดส่วนรายได้และทุนสนับสนุนสำหรับแพ็กเกจข้ามคณะ", done: false }
+          ]
+        },
+        {
+          id: "T-15",
+          title: "จัดแสดงแพ็กเกจและผลงานในงาน KMUTT Expo · งานราตรีบางมด",
+          phase: "P3",
+          dueLabel: "13 ก.พ. 2570",
+          leadUnit: "ARU",
+          supportUnits: ["KST", "LiSA", "ENG", "FSci", "MDT", "FIET", "FIBO", "KMUTTWORKS", "SBT", "SOAD", "REDEK"],
+          pic: "นางราตรี (ARU) & ทีมสื่อสารฯ",
+          category: "event",
+          status: "pending",
+          progress: 20,
+          notes: "งาน Connect & Success Showcase โดยสมาคมนักศึกษาเก่า มจธ. ในพระบรมราชูปถัมภ์ จัดสรรโควตาผู้เข้าร่วม 1,000 คนให้ มจธ.",
+          checklist: [
+            { text: "ประสานรูปแบบบูธ Connect & Success Showcase และโควตาผู้เข้าร่วม 1,000 คน", done: true },
+            { text: "คัดเลือกชุดแพ็กเกจไฮไลต์และผลงานความสำเร็จของแต่ละคณะขึ้นจัดแสดง", done: false },
+            { text: "เตรียมสื่อประชาสัมพันธ์สำหรับศิษย์เก่า ผู้ปกครอง และพันธมิตรโรงเรียนในงาน 13 ก.พ. 2570", done: false }
+          ]
+        },
+        {
+          id: "T-16",
+          title: "นำร่องใช้งานแพ็กเกจช่วงเปิดเทอม และส่งมอบผลิตภัณฑ์สู่ทีม Proactive Recruitment",
+          phase: "P4",
+          dueLabel: "พ.ค. – ก.ค. 2570",
+          leadUnit: "CORE",
+          supportUnits: ["ARO", "KST", "LiSA", "RO", "ARU"],
+          pic: "KMUTT Taskforce & KMUTT Proactive Recruitment",
+          category: "partner",
+          status: "pending",
+          progress: 10,
+          notes: "โรงเรียนเริ่มเปิดเทอม พ.ค. 2570 ทดลองจัดการเรียนรู้จริง ทดสอบสะสมหน่วยกิต และส่งมอบให้ทีม Recruitment ขยายผลพร้อมรับ Feedback",
+          checklist: [
+            { text: "เปิดสอน/จัดกิจกรรมนำร่องในโรงเรียนพันธมิตรช่วงเปิดภาคเรียน พ.ค. 2570", done: false },
+            { text: "ส่งมอบชุดผลิตภัณฑ์และคู่มือสื่อสารสิทธิประโยชน์หน่วยกิตให้ทีม Proactive Recruitment", done: false },
+            { text: "เก็บข้อมูลสะท้อนกลับ (Feedback Loop) จากนักเรียน ครู ผู้ปกครอง เพื่อปรับปรุงรอบถัดไป", done: false }
+          ]
+        }
+      ],
+      partners: [
+        {
+          id: "P-01",
+          name: "โรงเรียนสตรีศึกษา จ.ร้อยเอ็ด",
+          group: "regional",
+          groupLabel: "โรงเรียนภูมิภาค",
+          timeline: "ม.ค. 2570",
+          stage: "designing",
+          units: ["ENG", "MDT", "FIBO", "KMUTTWORKS", "ARO"],
+          needs: "ออกแบบห้องเรียนพิเศษระดับ ม.ปลาย ด้านวิศวกรรมคอมพิวเตอร์, AI, หุ่นยนต์ และ Creative Media",
+          actionPlan: "จัดเตรียมชุด Learning Package ข้ามคณะ (Track 1–3) พร้อมวางแผนอาจารย์ผู้สอนและรูปแบบ Onsite/Hybrid"
+        },
+        {
+          id: "P-02",
+          name: "โรงเรียนจิระศาสตร์วิทยา จ.พระนครศรีอยุธยา",
+          group: "regional",
+          groupLabel: "โรงเรียนภูมิภาค",
+          timeline: "ม.ค. 2570",
+          stage: "scoping",
+          units: ["FIBO", "KMUTTWORKS", "MDT", "ENG", "ARO", "LiSA"],
+          needs: "(1) จัดค่าย (Camp) ด้านหุ่นยนต์และ Coding (2) ข้อเสนอหลักสูตร Queen Mary สำหรับห้องเรียน Inter 3 Tracks",
+          actionPlan: "กำหนด Scope of Work (สถานที่ ช่วงเวลา จำนวนผู้เรียน) และจับคู่หน่วยงานรับผิดชอบทั้งส่วนค่ายและหลักสูตรนานาชาติ"
+        },
+        {
+          id: "P-03",
+          name: "เครือข่าย 8 โรงเรียนเมืองพัทยา จ.ชลบุรี",
+          group: "network",
+          groupLabel: "เครือข่ายโรงเรียนท้องถิ่น",
+          timeline: "11–12 ม.ค. 2570",
+          stage: "designing",
+          units: ["MDT", "LiSA", "STEER", "DSIL", "ESC", "FIET"],
+          needs: "พัฒนาแนวทางจัดการเรียนการสอนมัธยม + ห้องสายอาชีพ และเปิดห้องเรียนพิเศษด้าน PBL, Coding & AI, โรงเรียนสองภาษา (ฐานนักเรียนรวมเมืองพัทยา 12,910 คน)",
+          actionPlan: "ต้อนรับผู้บริหารและครู ~60 ท่าน วันที่ 11 ม.ค. ณ อาคาร LX มจธ. และวันที่ 12 ม.ค. ดูงานการบริหารจัดการจริง ณ ดรุณสิกขาลัย และวิทยาลัยวิศว์-วิทย์ (วมว.)"
+        },
+        {
+          id: "P-04",
+          name: "กลุ่ม 13 โรงเรียนเป้าหมายหลักของ Admissions",
+          group: "admissions",
+          groupLabel: "โรงเรียนเป้าหมาย มจธ.",
+          timeline: "ธ.ค. 2569 – ม.ค. 2570",
+          stage: "voc",
+          units: ["ARO", "FSci", "ENG", "MDT", "FIET", "DSIL", "ESC", "RO"],
+          needs: "ร่วมออกแบบห้องเรียนพิเศษ ม.ปลาย เรียนรายวิชามหาวิทยาลัยล่วงหน้า (Pre-Degree/OBEM) สะสมหน่วยกิต และเชื่อมโควตา/Fast-Track Admission",
+          actionPlan: "ARO นัดครูผู้แทนหารือออนไลน์ในเดือน ธ.ค. 2569 ครอบคลุม: บางปะกอกวิทยาคม, วัดสุทธิวราราม, เทพศิรินทร์, ศึกษานารี, กรุงเทพคริสเตียนฯ, สาธิต มศว ประสานมิตร, อัสสัมชัญ, สวนกุหลาบฯ, บดินทรเดชา, เซนต์คาเบรียล, ดรุณสิกขาลัย, วิทยาลัยวิศว์-วิทย์ และมหิดลวิทยานุสรณ์"
+        },
+        {
+          id: "P-05",
+          name: "กลุ่มโรงเรียนเครือข่าย บ.Delta Electronics จ.สมุทรปราการ",
+          group: "network",
+          groupLabel: "เครือข่ายโรงเรียน–อุตสาหกรรม",
+          timeline: "ม.ค. 2570",
+          stage: "voc",
+          units: ["ENG", "FIBO", "KMUTTWORKS", "MDT", "ARO"],
+          needs: "ร่วมออกแบบห้องเรียนพิเศษระดับ ม.ปลาย ในพื้นที่บางปู/สมุทรปราการ เชื่อมทักษะอิเล็กทรอนิกส์ อัตโนมัติ และ AI",
+          actionPlan: "สำรวจโจทย์ร่วมกับเครือข่ายโรงเรียนของ Delta และจัดชุดโมดูล Track 1–2 ที่ตอบโจทย์อุตสาหกรรม"
+        },
+        {
+          id: "P-06",
+          name: "สถาบันปัญญาภิวัฒน์",
+          group: "network",
+          groupLabel: "พันธมิตรการศึกษา",
+          timeline: "ม.ค. 2570",
+          stage: "voc",
+          units: ["CORE", "LiSA", "ENG", "MDT"],
+          needs: "ร่วมออกแบบห้องเรียนพิเศษและแลกเปลี่ยนชุดการเรียนรู้เชิงปฏิบัติการ",
+          actionPlan: "นัดหารือกำหนดขอบเขตความร่วมมือและรูปแบบแพ็กเกจที่เหมาะสมในเดือนมกราคม 2570"
+        },
+        {
+          id: "P-07",
+          name: "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) (CPF)",
+          group: "corporate",
+          groupLabel: "พันธมิตรภาคธุรกิจ",
+          timeline: "ม.ค. 2570",
+          stage: "scoping",
+          units: ["ENG", "FSci", "FIET", "SBT", "SOLA", "ARU", "LiSA"],
+          needs: "(1) Reverse Mentoring (2) Alumni Networking (3) Camp Engineer เรื่อง Farm (4) เส้นทาง Re-Skill / Up-Skill ปวส. ต่อ ป.ตรี",
+          actionPlan: "ทางเลือก ปวส. ต่อ ป.ตรี: คณะวิศวะทำผ่านโครงการความร่วมมือ MOU (ภายใต้เกณฑ์ TABEE/ABET); คณะวิทย์xศิลปศาสตร์ใช้โมเดลรับแบบ Non-degree ต่อยอด ป.ตรี; คณะครุศาสตร์รับผ่านหลักสูตรสื่อสารมวลชนและหลักสูตรช่าง"
+        },
+        {
+          id: "P-08",
+          name: "โครงการ 20 ไร่ มูลนิธิพระมหาไถ่ พัทยา (20raiorganicfarm)",
+          group: "social",
+          groupLabel: "พันธมิตรเพื่อสังคม (DEI)",
+          timeline: "ธ.ค. 2569 – ม.ค. 2570",
+          stage: "pilot",
+          units: ["SFA", "SOAD", "REDEK", "GENED", "LiSA"],
+          needs: "พัฒนาหลักสูตรอาชีพสำหรับคนพิการ และยกระดับพื้นที่ศูนย์เทคโนโลยีการเกษตรคนพิการ พัทยา สู่แหล่งเรียนรู้และท่องเที่ยวอย่างยั่งยืน",
+          actionPlan: "ต่อยอดผลงานค่าย GEN 121, 8 ไอเดียออกแบบพื้นที่จาก SoA+D (เช่น Sound Garden, Beyond Sound, POROUS, Age in Place), ผัง Master Plan โดย REDEK และจัด Hackathon นักศึกษาทุน 9–10 ม.ค."
+        },
+        {
+          id: "P-09",
+          name: "งาน KMUTT Expo · งานราตรีบางมด (Connect & Success Showcase)",
+          group: "showcase",
+          groupLabel: "เวทีนำเสนอผลงาน",
+          timeline: "13 ก.พ. 2570",
+          stage: "scoping",
+          units: ["ARU", "KST", "LiSA", "ENG", "FSci", "MDT", "FIET", "FIBO", "KMUTTWORKS", "SBT"],
+          needs: "เวทีแสดงผลงานชุดการเรียนรู้และความสำเร็จของคณะต่าง ๆ ต่อประชาคม มจธ. ศิษย์เก่า ผู้ปกครอง และเครือข่ายโรงเรียน",
+          actionPlan: "จัดนิทรรศการร่วมกับสมาคมนักศึกษาเก่า มจธ. ในพระบรมราชูปถัมภ์ ซึ่งจัดสรรโควตาผู้เข้าร่วม 1,000 คนให้มหาวิทยาลัย"
+        }
+      ],
+      courses: [
+        { id: "C-01", track: "T1", level: "Beginner (ม.4)", code: "FEN10105", title: "Essential Skills & Safety in Use of Computer and AI", unit: "ENG", meta: "3,000 บาท · 1 นก. OBEM", readiness: "ready" },
+        { id: "C-02", track: "T1", level: "Beginner (ม.4)", code: "MDT-PA", title: "Python Arcade: Create, Code, Play", unit: "MDT", meta: "3,500 บาท · 1 นก. Onsite", readiness: "ready" },
+        { id: "C-03", track: "T1", level: "Beginner (ม.4)", code: "WORKS-01", title: "ROBOT DIY CLASS", unit: "KMUTTWORKS", meta: "Onsite Hands-on Workshop", readiness: "ready" },
+        { id: "C-04", track: "T1", level: "Intermediate (ม.4–5)", code: "FEN11101–03", title: "Engineering Programming (เงื่อนไข/วนซ้ำ, โครงสร้าง, ข้อมูลและไฟล์)", unit: "ENG", meta: "6,000 บาท/นก. · โมดูลละ 1 นก. OBEM", readiness: "ready" },
+        { id: "C-05", track: "T1", level: "Intermediate (ม.4–5)", code: "MDT-AI", title: "Pixel to Perception: Foundations of AI & Image Processing", unit: "MDT", meta: "3,500 บาท · 1 นก. Onsite", readiness: "ready" },
+        { id: "C-06", track: "T1", level: "Intermediate (ม.4–5)", code: "FIBO-01", title: "FIBO Mobile Robot & Robot Arm", unit: "FIBO", meta: "Onsite Hands-on", readiness: "ready" },
+        { id: "C-07", track: "T1", level: "Advanced (ม.5–6)", code: "FEN12103", title: "ML to GenAI", unit: "ENG", meta: "6,000 บาท · 1 นก. OBEM", readiness: "ready" },
+        { id: "C-08", track: "T1", level: "Advanced (ม.5–6)", code: "CET68000", title: "Digital Twin Simulation", unit: "ENG", meta: "1 นก. OBEM", readiness: "ready" },
+        { id: "C-09", track: "T1", level: "Advanced (ม.5–6)", code: "MDT31102", title: "ML for Media", unit: "MDT", meta: "10,000 บาท · 1 นก. Lab Research", readiness: "ready" },
+
+        { id: "C-10", track: "T2", level: "Beginner (ม.4)", code: "FEN10101", title: "Electrical & Electronics", unit: "ENG", meta: "3,000 บาท · 1 นก. OBEM", readiness: "ready" },
+        { id: "C-11", track: "T2", level: "Beginner (ม.4)", code: "FEN10104", title: "Digital Fabrication Tools", unit: "ENG", meta: "3,000 บาท · 1 นก. OBEM", readiness: "ready" },
+        { id: "C-12a", track: "T2", level: "Beginner (ม.4)", code: "FIBO-02", title: "Mini Humanoid Workshop", unit: "FIBO", meta: "Onsite Hands-on", readiness: "ready" },
+        { id: "C-12b", track: "T2", level: "Beginner (ม.4)", code: "WORKS-02", title: "ROBOT DIY CLASS (Robotics Track)", unit: "KMUTTWORKS", meta: "Onsite Maker Workshop", readiness: "ready" },
+        { id: "C-13", track: "T2", level: "Intermediate (ม.4–5)", code: "MDT-IOT", title: "Basic IoT", unit: "MDT", meta: "3,500 บาท · 1 นก. Onsite", readiness: "ready" },
+        { id: "C-14", track: "T2", level: "Intermediate (ม.4–5)", code: "FEN12102", title: "Technical Skills for IoT", unit: "ENG", meta: "6,000 บาท · 1 นก. OBEM", readiness: "ready" },
+        { id: "C-15", track: "T2", level: "Intermediate (ม.4–5)", code: "FIBO-03", title: "FIBO Mobile & Track Wheel Robot", unit: "FIBO", meta: "Onsite Hands-on", readiness: "ready" },
+        { id: "C-16", track: "T2", level: "Advanced (ม.5–6)", code: "FEN12101", title: "Automation Systems", unit: "ENG", meta: "6,000 บาท · 1 นก. OBEM", readiness: "ready" },
+        { id: "C-17", track: "T2", level: "Advanced (ม.5–6)", code: "FEN11201", title: "Electric Circuit Analysis", unit: "ENG", meta: "6,000 บาท · 1 นก. OBEM", readiness: "ready" },
+
+        { id: "C-18", track: "T3", level: "Beginner (ม.4)", code: "FIET-ART", title: "Doodle X AI & Art x AI", unit: "FIET", meta: "Creative Workshop", readiness: "ready" },
+        { id: "C-19", track: "T3", level: "Beginner (ม.4)", code: "MDT-2D", title: "2D Animation & Sound Design", unit: "MDT", meta: "Creative Skills Workshop", readiness: "ready" },
+        { id: "C-20", track: "T3", level: "Intermediate (ม.4–5)", code: "MDT-3D", title: "3D Modeling with Maya (3-Dimensions Foundation)", unit: "MDT", meta: "3,500 บาท · 1 นก. Onsite", readiness: "ready" },
+        { id: "C-21", track: "T3", level: "Intermediate (ม.4–5)", code: "MDT-UNI", title: "Unity Basics: Building Your First Game", unit: "MDT", meta: "3,500 บาท · 1 นก. Onsite", readiness: "ready" },
+        { id: "C-22", track: "T3", level: "Intermediate (ม.4–5)", code: "FIET-STU", title: "Light & Portrait Studio", unit: "FIET", meta: "Studio Workshop", readiness: "ready" },
+        { id: "C-23", track: "T3", level: "Advanced (ม.5–6)", code: "MDT-MOB", title: "Mobile Game Development", unit: "MDT", meta: "3 นก. Full Course Onsite", readiness: "ready" },
+        { id: "C-24", track: "T3", level: "Advanced (ม.5–6)", code: "MMI320", title: "Media Technology", unit: "MDT", meta: "3 นก. Full Course Hybrid", readiness: "ready" },
+
+        { id: "C-25", track: "T4", level: "Package A · พัฒนาครู", code: "FSCI-AIT", title: "AI for Teachers: ใช้ AI อย่างสร้างสรรค์พัฒนาการสอน (4 Modules / 28 ชม.)", unit: "FSci", meta: "ร่วมกับ URO · 3,768 บาท · Hybrid", readiness: "confirm_target" },
+        { id: "C-26", track: "T4", level: "Package A · พัฒนาครู", code: "FIET-OL-01/04", title: "การทำวิทยฐานะ ว PA สำหรับครู (4 EP) & การสร้างสื่อด้วย AI", unit: "FIET", meta: "อบรม Online ฟรี", readiness: "ready" },
+        { id: "C-27", track: "T4", level: "Package A · พัฒนาครู", code: "FIET-TD-01..06", title: "ชุดประยุกต์ใช้ AI ออกแบบการเรียนรู้, วิจัยในชั้นเรียน, วัดผล, สื่อ/เกม & นวัตกรรมครูเชี่ยวชาญ", unit: "FIET", meta: "AI Classroom & PA/DPA Research", readiness: "ready" },
+        { id: "C-28", track: "T4", level: "Package A · พัฒนาครู", code: "FIBO-TTT", title: "Train the Trainer for Robotics Education (4 หัวข้อ ครบจบใน 3 วัน)", unit: "FIBO", meta: "ร่วมกับ depa · Onsite ฟรี (25 คน/รุ่น)", readiness: "ready" },
+        { id: "C-29", track: "T4", level: "Package A · พัฒนาครู", code: "SBT-PY", title: "Programming Fundamentals (Python · สอนภาษาอังกฤษ)", unit: "SBT", meta: "สำหรับครูชีววิทยาและครูคอมพิวเตอร์", readiness: "ready" },
+        { id: "C-30", track: "T4", level: "Package A · พัฒนาครู", code: "MDT-TTT", title: "MDT Train the Trainer: AI for Creative Classroom", unit: "MDT", meta: "ร่วมกับ IEEE Young Professionals", readiness: "ready" },
+        { id: "C-31", track: "T4", level: "Package B · ผู้บริหารสถานศึกษา", code: "FIET-OL-03 / TD-07", title: "PA Standing for School Executives & NextGen Educational Leaders", unit: "FIET", meta: "Online Live & Strategic Leadership Workshop", readiness: "ready" },
+
+        { id: "C-32", track: "T5", level: "Pre-Degree · วิทยาศาสตร์พื้นฐาน", code: "MTH10101–02", title: "คณิตศาสตร์ OBEM: ลิมิต ความต่อเนื่องและอนุพันธ์ (2 นก.) & ปริพันธ์ (1 นก.)", unit: "FSci", meta: "หน่วยกิตละ 2,000 บาท · Online & Onsite Exam", readiness: "ready" },
+        { id: "C-33", track: "T5", level: "Pre-Degree · วิทยาศาสตร์พื้นฐาน", code: "PHY10301–03", title: "ฟิสิกส์ OBEM: แรงและการเคลื่อนที่, การสั่นและคลื่น, ฟิสิกส์อุณหภาพ", unit: "FSci", meta: "โมดูลละ 1 นก. (2,000 บาท) · พิจารณาเชื่อมหุ่นยนต์/เกม", readiness: "review" },
+        { id: "C-34", track: "T5", level: "Pre-Degree · วิทยาศาสตร์พื้นฐาน", code: "CHM10301–03", title: "เคมี OBEM: ธาตุและสารประกอบ, สสารและการเปลี่ยนแปลง, จลนศาสตร์และสมดุล", unit: "FSci", meta: "โมดูลละ 1 นก. (2,000 บาท) · Online & Onsite", readiness: "ready" },
+        { id: "C-35", track: "T5", level: "Pre-Degree · วิทยาศาสตร์พื้นฐาน", code: "MIC10101–03", title: "ชีววิทยา OBEM: ชีววิทยาของเซลล์, กระบวนการในชีววิทยา, สิ่งมีชีวิตชั้นสูง", unit: "FSci", meta: "โมดูลละ 1 นก. (2,000 บาท) · Pre-University Track", readiness: "ready" },
+        { id: "C-36", track: "T5", level: "วิทยาศาสตร์สุขภาพ & ห้องปฏิบัติการ", code: "MDT-MED / FSCI-LAB", title: "Medical Terminology (MDT) & โครงการมหาวิทยาลัยเด็ก / มหาวิทยาลัยพี่เลี้ยง (FSci)", unit: "FSci", meta: "ชุดสื่อการแพทย์ & โครงงานวิจัยในห้องแล็บ", readiness: "ready" }
+      ],
+      raciRows: JSON.parse(JSON.stringify(RACI_ROWS))
+    };
+
+    let memoryStore = null;
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.tasks) && Array.isArray(parsed.partners)) {
+            if (!Array.isArray(parsed.raciRows)) {
+              parsed.raciRows = JSON.parse(JSON.stringify(RACI_ROWS));
+            }
+            const seedT17 = DEFAULT_STATE.tasks.find(t => t.id === "T-17");
+            if (seedT17 && !parsed.tasks.some(t => t.id === "T-17")) {
+              const insertIdx = parsed.tasks.findIndex(t => t.id === "T-13");
+              if (insertIdx >= 0) parsed.tasks.splice(insertIdx, 0, JSON.parse(JSON.stringify(seedT17)));
+              else parsed.tasks.push(JSON.parse(JSON.stringify(seedT17)));
+            }
+            return parsed;
+          }
+        }
+      } catch (e) {
+        if (memoryStore) return JSON.parse(JSON.stringify(memoryStore));
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      memoryStore = JSON.parse(JSON.stringify(appState));
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    let appState = loadState();
+
+    const uiState = {
+      activeTab: "overview",
+      taskViewMode: "list",
+      taskSearch: "",
+      taskPhase: "ALL",
+      taskUnit: "ALL",
+      taskStatus: "ALL",
+      taskCategory: "ALL",
+      showMobileFilters: false,
+      unitLayerFilter: "ALL",
+      unitEngineFilter: "ALL",
+      partnerGroupFilter: "ALL",
+      partnerStageFilter: "ALL"
+    };
+
+    const STATUS_META = {
+      done: { label: "เสร็จสิ้น", cls: "tone-success" },
+      in_progress: { label: "กำลังดำเนินการ", cls: "tone-primary" },
+      pending: { label: "รอดำเนินการ", cls: "tone-muted" },
+      blocked: { label: "ติดประเด็น / รอปลดล็อก", cls: "tone-error" }
+    };
+
+    const CATEGORY_META = {
+      meeting: "ประชุม/บริหารโครงการ",
+      curriculum: "พัฒนาชุดวิชา/Inventory",
+      partner: "ประสานโรงเรียน/พันธมิตร",
+      system: "ระบบทะเบียน/การเงิน",
+      event: "กิจกรรม/เวทีนำเสนอ"
+    };
+
+    const PARTNER_STAGE_META = {
+      voc: { label: "1. สำรวจโจทย์ (VOC)", cls: "tone-muted", pct: 25 },
+      scoping: { label: "2. กำหนดขอบเขต/จับคู่ทีม", cls: "tone-warning", pct: 50 },
+      designing: { label: "3. ร่วมออกแบบแพ็กเกจ", cls: "tone-primary", pct: 75 },
+      pilot: { label: "4. ดำเนินการนำร่องแล้ว", cls: "tone-success", pct: 90 }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getUnit(unitId) {
+      return UNITS.find(u => u.id === unitId) || { id: unitId, code: unitId, name: unitId };
+    }
+
+    function getLeadUnits(task) {
+      if (Array.isArray(task.leadUnits)) return task.leadUnits;
+      return task.leadUnit ? [task.leadUnit] : [];
+    }
+
+    function formatLeadCodes(task) {
+      const leads = getLeadUnits(task);
+      return leads.length ? leads.map(uid => getUnit(uid).code).join(", ") : "-";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function computeMetrics() {
+      const tasks = appState.tasks;
+      const total = tasks.length || 1;
+      const done = tasks.filter(t => t.status === "done").length;
+      const inProgress = tasks.filter(t => t.status === "in_progress").length;
+      const blocked = tasks.filter(t => t.status === "blocked").length;
+      const pending = tasks.filter(t => t.status === "pending").length;
+      const avgProgress = Math.round(tasks.reduce((acc, t) => acc + (Number(t.progress) || 0), 0) / total);
+      return { total: tasks.length, done, inProgress, blocked, pending, avgProgress };
+    }
+
+    function renderKpiTabs() {
+      const m = computeMetrics();
+      const activePartners = appState.partners.filter(p => p.stage === "designing" || p.stage === "pilot").length;
+
+      const cards = [
+        {
+          id: "overview",
+          title: "ภาพรวม & ไทม์ไลน์",
+          subtitle: "ความก้าวหน้ารวมของแผน",
+          badgeHtml: `<span class="tone-primary text-xs font-bold px-2.5 py-0.5 rounded-full">${m.avgProgress}%</span>`,
+          icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`,
+          mainHtml: `${m.done}/${m.total} <span class="text-xs font-normal text-[var(--muted-foreground)]">งานเสร็จสิ้น</span>`,
+          extraHtml: `
+            <div class="w-full h-2 rounded-full progress-track overflow-hidden">
+              <div class="h-full rounded-full" style="width:${m.avgProgress}%; background-color: var(--primary);"></div>
+            </div>
+          `
+        },
+        {
+          id: "tasks",
+          title: "ติดตามงาน & กิจกรรม",
+          subtitle: "สถานะงานที่กำลังขับเคลื่อน",
+          badgeHtml: m.blocked > 0
+            ? `<span class="tone-error text-xs font-bold px-2.5 py-0.5 rounded-full">ติดประเด็น ${m.blocked}</span>`
+            : `<span class="tone-success text-xs font-bold px-2.5 py-0.5 rounded-full">ปกติ</span>`,
+          icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+          mainHtml: `${m.inProgress} <span class="text-xs font-normal text-[var(--muted-foreground)]">กำลังดำเนินการ</span>`,
+          extraHtml: `<div class="text-xs text-[var(--muted-foreground)]">รอดำเนินการ ${m.pending} งาน · ปลดล็อกด่วน ${m.blocked} งาน</div>`
+        },
+        {
+          id: "teams",
+          title: "บทบาททีม & หน่วยงาน",
+          subtitle: "ทีมร่วมขับเคลื่อน",
+          badgeHtml: `<span class="tone-success text-xs font-bold px-2.5 py-0.5 rounded-full">3 ฟันเฟืองหลัก</span>`,
+          icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+          mainHtml: `${UNITS.length} <span class="text-xs font-normal text-[var(--muted-foreground)]">คณะ/หน่วยงาน</span>`,
+          extraHtml: `<div class="text-xs text-[var(--muted-foreground)]">ผังบทบาทหน้าที่ & ตารางความรับผิดชอบ ${m.total} งาน</div>`
+        },
+        {
+          id: "partners",
+          title: "โรงเรียน & พันธมิตร",
+          subtitle: "เครือข่ายความร่วมมือ",
+          badgeHtml: `<span class="tone-chart-2 text-xs font-bold px-2.5 py-0.5 rounded-full">20 แห่ง/กลุ่ม</span>`,
+          icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"/></svg>`,
+          mainHtml: `${appState.partners.length} <span class="text-xs font-normal text-[var(--muted-foreground)]">โรงเรียนและพันธมิตรนำร่อง</span>`,
+          extraHtml: `<div class="text-xs text-[var(--muted-foreground)]">กำลังออกแบบ/นำร่อง ${activePartners} กลุ่ม · สำรวจโจทย์ ${appState.partners.length - activePartners} กลุ่ม</div>`
+        }
+      ];
+
+      document.getElementById("kpi-tab-nav").innerHTML = cards.map(c => {
+        const isActive = uiState.activeTab === c.id;
+        return `
+          <button
+            type="button"
+            data-tab="${c.id}"
+            aria-pressed="${isActive ? "true" : "false"}"
+            class="kpi-tab-card p-3.5 flex flex-col justify-between gap-2.5 cursor-pointer ${isActive ? "kpi-tab-active" : "kpi-tab-idle"}"
+          >
+            <div class="space-y-2 w-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 min-w-0">
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isActive ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "tone-primary"}">
+                    ${c.icon}
+                  </span>
+                  <span class="text-sm font-bold truncate ${isActive ? "text-[var(--primary)]" : "text-[var(--foreground)]"}">${escapeHtml(c.title)}</span>
+                </span>
+                ${c.badgeHtml}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(c.subtitle)}</div>
+              <div class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">${c.mainHtml}</div>
+            </div>
+
+            <div class="w-full space-y-2 pt-1">
+              ${c.extraHtml}
+              <div class="flex items-center justify-between pt-1.5 border-t border-[var(--border)] text-xs no-print">
+                ${isActive
+                  ? `<span class="font-semibold text-[var(--primary)]">● กำลังเปิดดูหน้านี้</span>`
+                  : `<span class="font-medium text-[var(--muted-foreground)]">คลิกเพื่อสลับหน้า</span>`
+                }
+                <span class="font-bold ${isActive ? "text-[var(--primary)]" : "text-[var(--foreground)]"}">${isActive ? "เปิดอยู่" : "ดูข้อมูล ›"}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#kpi-tab-nav [data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          uiState.activeTab = btn.getAttribute("data-tab");
+          renderAll();
+        });
+      });
+    }
+
+    function renderOverview() {
+      const phaseStats = PHASES.map((p, idx) => {
+        const list = appState.tasks.filter(t => t.phase === p.id);
+        const avg = list.length ? Math.round(list.reduce((s, t) => s + (Number(t.progress) || 0), 0) / list.length) : 0;
+        const chartVar = `var(--chart-${(idx % 4) + 1})`;
+        return { ...p, tasks: list, avg, chartVar };
+      });
+
+      const unitCounts = UNITS.map(u => {
+        const lead = appState.tasks.filter(t => getLeadUnits(t).includes(u.id));
+        const sup = appState.tasks.filter(t => (t.supportUnits || []).includes(u.id));
+        const all = [...lead, ...sup];
+        const avg = all.length ? Math.round(all.reduce((s, t) => s + (Number(t.progress) || 0), 0) / all.length) : 0;
+        return { unit: u, leadCount: lead.length, supportCount: sup.length, total: all.length, avg };
+      }).sort((a, b) => b.total - a.total).slice(0, 7);
+
+      const maxUnitTotal = Math.max(1, ...unitCounts.map(x => x.total));
+
+      return `
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold">ความก้าวหน้าตามกรอบเวลา 4 ระยะ (พ.ย. 2569 – ก.ค. 2570)</h3>
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 520 195" class="w-full min-w-[320px]" role="img" aria-label="กราฟความก้าวหน้าตามระยะโครงการ">
+                ${phaseStats.map((ps, i) => {
+                  const y = 16 + i * 44;
+                  const barMax = 290;
+                  const barW = Math.max(6, Math.round((ps.avg / 100) * barMax));
+                  return `
+                    <g>
+                      <text x="4" y="${y + 13}" fill="var(--foreground)" font-size="12" font-weight="600">${escapeHtml(ps.short)} (${escapeHtml(ps.period)})</text>
+                      <text x="4" y="${y + 28}" fill="var(--muted-foreground)" font-size="12">${ps.tasks.length} งาน</text>
+                      <rect x="180" y="${y + 4}" width="${barMax}" height="18" rx="9" fill="var(--border)" opacity="0.45"></rect>
+                      <rect x="180" y="${y + 4}" width="${barW}" height="18" rx="9" fill="${ps.chartVar}"></rect>
+                      <text x="480" y="${y + 18}" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="end">${ps.avg}%</text>
+                    </g>
+                  `;
+                }).join("")}
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">ภาระงานและความเชื่อมโยงของหน่วยงานหลัก</h3>
+              <button type="button" id="btn-jump-teams" class="text-xs text-[var(--primary)] font-medium cursor-pointer hover:underline">ดูครบ ${UNITS.length} หน่วยงาน ›</button>
+            </div>
+            <div class="space-y-2.5">
+              ${unitCounts.map(item => {
+                const leadW = Math.round((item.leadCount / maxUnitTotal) * 100);
+                const supW = Math.round((item.supportCount / maxUnitTotal) * 100);
+                return `
+                  <div data-filter-unit="${item.unit.id}" class="space-y-1 cursor-pointer surface-hover p-1.5 rounded-lg transition">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold">${escapeHtml(item.unit.code)} <span class="font-normal text-[var(--muted-foreground)]">· ${escapeHtml(item.unit.name)}</span></span>
+                      <span class="tabular-nums text-[var(--muted-foreground)]">นำ ${item.leadCount} · ร่วม ${item.supportCount}</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full progress-track overflow-hidden flex">
+                      <div style="width:${leadW}%; background-color: var(--primary);" title="เจ้าภาพหลัก ${item.leadCount} งาน"></div>
+                      <div style="width:${supW}%; background-color: var(--chart-2);" title="ร่วมสนับสนุน ${item.supportCount} งาน"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+              <div class="flex items-center gap-4 pt-1 text-xs text-[var(--muted-foreground)]">
+                <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:var(--primary)"></span> เจ้าภาพหลัก (Lead)</span>
+                <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span> ร่วมดำเนินการ/สนับสนุน</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold">แผนไทม์ไลน์และหมุดหมายสำคัญ (Interactive Milestone Roadmap)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">คลิกที่การ์ดงานใดก็ได้เพื่อเปิดดู Checklist ย่อย อัปเดตสถานะ หรือบันทึกผลการประชุม</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+            ${phaseStats.map(ps => `
+              <div class="surface-subtle border border-[var(--border)] rounded-xl p-3 flex flex-col justify-between space-y-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full tone-primary">${escapeHtml(ps.period)}</span>
+                    <span class="text-xs font-mono font-semibold">${ps.avg}%</span>
+                  </div>
+                  <div class="text-sm font-bold">${escapeHtml(ps.title)}</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(ps.desc)}</p>
+
+                  <div class="space-y-2 pt-1">
+                    ${ps.tasks.map(task => {
+                      const st = STATUS_META[task.status] || STATUS_META.pending;
+                      const leadLabel = formatLeadCodes(task);
+                      return `
+                        <div data-open-task="${task.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 space-y-1.5 cursor-pointer surface-hover transition">
+                          <div class="flex items-center justify-between gap-1.5">
+                            <span class="${st.cls} text-xs px-2 py-0.5 rounded-full font-medium">${st.label}</span>
+                            <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(task.dueLabel)}</span>
+                          </div>
+                          <div class="text-xs font-semibold leading-snug">${escapeHtml(task.title)}</div>
+                          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                            <span>เจ้าภาพ: <strong class="text-[var(--foreground)]">${escapeHtml(leadLabel)}</strong></span>
+                            <span class="font-mono">${task.progress}%</span>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function getFilteredTasks() {
+      const q = uiState.taskSearch.trim().toLowerCase();
+      return appState.tasks.filter(t => {
+        if (uiState.taskPhase !== "ALL" && t.phase !== uiState.taskPhase) return false;
+        if (uiState.taskStatus !== "ALL" && t.status !== uiState.taskStatus) return false;
+        if (uiState.taskCategory !== "ALL" && t.category !== uiState.taskCategory) return false;
+        if (uiState.taskUnit !== "ALL") {
+          const matchLead = getLeadUnits(t).includes(uiState.taskUnit);
+          const matchSup = (t.supportUnits || []).includes(uiState.taskUnit);
+          if (!matchLead && !matchSup) return false;
+        }
+        if (q) {
+          const leadNames = getLeadUnits(t).map(uid => `${getUnit(uid).code} ${getUnit(uid).name}`).join(" ");
+          const hay = `${t.id} ${t.title} ${t.pic} ${t.notes} ${t.dueLabel} ${leadNames}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTaskCard(t) {
+      const st = STATUS_META[t.status] || STATUS_META.pending;
+      const leads = getLeadUnits(t);
+      const doneChecks = (t.checklist || []).filter(c => c.done).length;
+      const totalChecks = (t.checklist || []).length;
+
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(t.id)}</span>
+                <span class="${st.cls} text-xs font-semibold px-2 py-0.5 rounded-full">${st.label}</span>
+                <span class="tone-muted text-xs px-2 py-0.5 rounded-full">${escapeHtml(CATEGORY_META[t.category] || t.category)}</span>
+              </div>
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">กำหนด: ${escapeHtml(t.dueLabel)}</span>
+            </div>
+
+            <button type="button" data-open-task="${t.id}" class="text-left text-sm font-bold hover:text-[var(--primary)] transition cursor-pointer block w-full">
+              ${escapeHtml(t.title)}
+            </button>
+
+            ${t.notes ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t.notes)}</p>` : ""}
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              ${leads.map(uid => `<span class="tone-primary text-xs font-semibold px-2 py-0.5 rounded-md">เจ้าภาพ: ${escapeHtml(getUnit(uid).code)}</span>`).join("")}
+              ${(t.supportUnits || []).slice(0, 4).map(uid => `
+                <span class="tone-muted text-xs px-2 py-0.5 rounded-md">${escapeHtml(getUnit(uid).code)}</span>
+              `).join("")}
+              ${(t.supportUnits || []).length > 4 ? `<span class="text-xs text-[var(--muted-foreground)]">+${t.supportUnits.length - 4}</span>` : ""}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)] truncate pr-2">ผู้รับผิดชอบ: <strong class="text-[var(--foreground)] font-medium">${escapeHtml(t.pic || "-")}</strong></span>
+              <span class="font-mono font-semibold shrink-0">${t.progress}% ${totalChecks ? `(${doneChecks}/${totalChecks})` : ""}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full progress-track overflow-hidden">
+              <div class="h-full rounded-full" style="width:${t.progress}%; background-color:${t.status === 'done' ? 'var(--success)' : t.status === 'blocked' ? 'var(--error)' : 'var(--primary)'};"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 no-print">
+              <select data-quick-status="${t.id}" aria-label="เปลี่ยนสถานะงาน" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs text-[var(--foreground)] cursor-pointer">
+                <option value="pending" ${t.status === "pending" ? "selected" : ""}>รอดำเนินการ</option>
+                <option value="in_progress" ${t.status === "in_progress" ? "selected" : ""}>กำลังดำเนินการ</option>
+                <option value="blocked" ${t.status === "blocked" ? "selected" : ""}>ติดประเด็น / รอปลดล็อก</option>
+                <option value="done" ${t.status === "done" ? "selected" : ""}>เสร็จสิ้น</option>
+              </select>
+              <button type="button" data-open-task="${t.id}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
+                รายละเอียด / Checklist ›
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTasksView() {
+      const filtered = getFilteredTasks();
+      const hasActiveFilters = uiState.taskPhase !== "ALL" || uiState.taskUnit !== "ALL" || uiState.taskStatus !== "ALL" || uiState.taskCategory !== "ALL" || uiState.taskSearch.trim() !== "";
+
+      let contentHtml = "";
+      if (filtered.length === 0) {
+        contentHtml = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-2">
+            <div class="text-sm font-semibold">ไม่พบงานที่ตรงกับตัวกรอง</div>
+            <p class="text-xs text-[var(--muted-foreground)]">ลองล้างตัวกรองหรือเพิ่มงานใหม่เข้าสู่ระบบติดตาม</p>
+          </div>
+        `;
+      } else if (uiState.taskViewMode === "list") {
+        contentHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${filtered.map(renderTaskCard).join("")}</div>`;
+      } else {
+        const cols = [
+          { key: "pending", title: "รอดำเนินการ" },
+          { key: "in_progress", title: "กำลังดำเนินการ" },
+          { key: "blocked", title: "ติดประเด็น / รอปลดล็อก" },
+          { key: "done", title: "เสร็จสิ้น" }
+        ];
+        contentHtml = `
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+            ${cols.map(col => {
+              const items = filtered.filter(t => t.status === col.key);
+              const st = STATUS_META[col.key];
+              return `
+                <div class="surface-subtle border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="${st.cls} text-xs font-semibold px-2.5 py-0.5 rounded-full">${col.title}</span>
+                    <span class="text-xs font-mono text-[var(--muted-foreground)]">${items.length} งาน</span>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${items.length ? items.map(renderTaskCard).join("") : `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">ไม่มีรายการ</div>`}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+              <input
+                id="task-search-input"
+                type="search"
+                value="${escapeHtml(uiState.taskSearch)}"
+                placeholder="ค้นหางาน, ผู้รับผิดชอบ, หน่วยงาน..."
+                class="w-full sm:max-w-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)]"
+              />
+              <button
+                id="btn-toggle-filters"
+                type="button"
+                class="sm:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer shrink-0"
+              >
+                ตัวกรอง ${hasActiveFilters ? "•" : ""}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-view-mode="list" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer ${uiState.taskViewMode === "list" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--background)]"}">มุมมองการ์ด</button>
+              <button type="button" data-view-mode="kanban" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer ${uiState.taskViewMode === "kanban" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--background)]"}">บอร์ด Kanban</button>
+            </div>
+          </div>
+
+          <div id="secondary-filters" class="${uiState.showMobileFilters ? "grid" : "hidden"} sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
+            <select id="filter-phase" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="ALL">ทุกระยะเวลา (Phases)</option>
+              ${PHASES.map(p => `<option value="${p.id}" ${uiState.taskPhase === p.id ? "selected" : ""}>${escapeHtml(p.short)} · ${escapeHtml(p.period)}</option>`).join("")}
+            </select>
+
+            <select id="filter-unit" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="ALL">ทุกคณะ / หน่วยงาน (รวมเจ้าภาพและทีมร่วม)</option>
+              ${UNITS.map(u => `<option value="${u.id}" ${uiState.taskUnit === u.id ? "selected" : ""}>${escapeHtml(u.code)} — ${escapeHtml(u.name)}</option>`).join("")}
+            </select>
+
+            <select id="filter-status" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="ALL">ทุกสถานะงาน</option>
+              <option value="in_progress" ${uiState.taskStatus === "in_progress" ? "selected" : ""}>กำลังดำเนินการ</option>
+              <option value="pending" ${uiState.taskStatus === "pending" ? "selected" : ""}>รอดำเนินการ</option>
+              <option value="blocked" ${uiState.taskStatus === "blocked" ? "selected" : ""}>ติดประเด็น / รอปลดล็อก</option>
+              <option value="done" ${uiState.taskStatus === "done" ? "selected" : ""}>เสร็จสิ้น</option>
+            </select>
+
+            <select id="filter-category" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="ALL">ทุกหมวดกิจกรรม</option>
+              ${Object.entries(CATEGORY_META).map(([k, v]) => `<option value="${k}" ${uiState.taskCategory === k ? "selected" : ""}>${escapeHtml(v)}</option>`).join("")}
+            </select>
+          </div>
+
+          ${hasActiveFilters ? `
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">แสดงผล ${filtered.length} จาก ${appState.tasks.length} งาน ${uiState.taskUnit !== "ALL" ? `· กรองเฉพาะหน่วยงาน: <strong class="text-[var(--foreground)]">${escapeHtml(getUnit(uiState.taskUnit).name)}</strong>` : ""}</span>
+              <button type="button" id="btn-reset-filters" class="text-[var(--primary)] font-medium hover:underline cursor-pointer">ล้างตัวกรองทั้งหมด</button>
+            </div>
+          ` : ""}
+        </section>
+
+        ${contentHtml}
+      `;
+    }
+
+    function renderTeamsView() {
+      const layerLabels = {
+        ALL: "ทุกกลุ่มหน่วยงาน",
+        core: "คณะทำงานอำนวยการ & ทีมฐานข้อมูลชุดวิชา",
+        enabler: "หน่วยงานกลาง & ระบบสนับสนุน (Front-end / System)",
+        academic: "คณะวิชา & สถาบันร่วมพัฒนา (Academic Back-end)"
+      };
+
+      const filteredUnits = UNITS.filter(u => {
+        if (uiState.unitLayerFilter !== "ALL" && u.layer !== uiState.unitLayerFilter) return false;
+        if (uiState.unitEngineFilter !== "ALL" && u.engine !== uiState.unitEngineFilter) return false;
+        return true;
+      });
+
+      const raciCols = UNITS.map(u => u.id);
+      const taskRoleBadge = (task, uid) => {
+        if (getLeadUnits(task).includes(uid)) {
+          return `<span class="tone-primary text-xs font-bold px-2 py-0.5 rounded-md whitespace-nowrap">เจ้าภาพ</span>`;
+        }
+        if ((task.supportUnits || []).includes(uid)) {
+          return `<span class="tone-chart-2 text-xs font-semibold px-2 py-0.5 rounded-md whitespace-nowrap">ร่วม</span>`;
+        }
+        return `<span class="text-xs text-[var(--muted-foreground)]">·</span>`;
+      };
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold">โครงสร้าง 3 ฟันเฟืองหลักขับเคลื่อนระบบนิเวศการเรียนรู้</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">คลิกที่ฟันเฟืองเพื่อกรองดูคณะและหน่วยงานที่สังกัดในบทบาทนั้น</p>
+            </div>
+            ${uiState.unitEngineFilter !== "ALL" ? `<button type="button" id="btn-clear-engine" class="text-xs text-[var(--primary)] font-medium cursor-pointer hover:underline">แสดงทุกฟันเฟือง</button>` : ""}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${ENGINES.map(eng => {
+              const active = uiState.unitEngineFilter === eng.id;
+              return `
+                <div data-engine-card="${eng.id}" class="rounded-xl p-3.5 border transition cursor-pointer space-y-2 ${active ? "border-[var(--primary)] tone-primary" : "surface-subtle border-[var(--border)] surface-hover"}">
+                  <div class="text-xs font-semibold ${active ? "" : "text-[var(--primary)]"}">${escapeHtml(eng.badge)}</div>
+                  <div class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(eng.name)}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(eng.role)}</p>
+                  <div class="pt-1 text-xs font-medium text-[var(--foreground)]">ผลลัพธ์หลัก: <span class="font-normal text-[var(--muted-foreground)]">${escapeHtml(eng.deliverable)}</span></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 no-print">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${Object.entries(layerLabels).map(([k, label]) => `
+                <button
+                  type="button"
+                  data-unit-layer="${k}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${uiState.unitLayerFilter === k ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"}"
+                >
+                  ${escapeHtml(label)}
+                </button>
+              `).join("")}
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">แสดง ${filteredUnits.length} หน่วยงาน</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            ${filteredUnits.map(u => {
+              const leadTasks = appState.tasks.filter(t => getLeadUnits(t).includes(u.id));
+              const supTasks = appState.tasks.filter(t => (t.supportUnits || []).includes(u.id));
+              const allTasks = [...leadTasks, ...supTasks];
+              const avg = allTasks.length ? Math.round(allTasks.reduce((s, t) => s + (Number(t.progress) || 0), 0) / allTasks.length) : 0;
+              const partnerMatches = appState.partners.filter(p => (p.units || []).includes(u.id)).length;
+              const layerBadge = u.layer === "core"
+                ? `<span class="tone-warning text-xs px-2 py-0.5 rounded-full font-medium">${u.id === "STEER" ? "กำกับนโยบาย / อนุมัติ" : "บูรณาการชุดวิชา (Taskforce)"}</span>`
+                : u.layer === "enabler"
+                  ? `<span class="tone-chart-2 text-xs px-2 py-0.5 rounded-full font-medium">Front-end / ระบบกลาง</span>`
+                  : `<span class="tone-success text-xs px-2 py-0.5 rounded-full font-medium">คณะวิชา / สถาบัน</span>`;
+
+              return `
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-3">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-md tone-primary">${escapeHtml(u.code)}</span>
+                      ${layerBadge}
+                    </div>
+                    <h3 class="text-sm font-bold leading-snug">${escapeHtml(u.name)}</h3>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(u.mission)}</p>
+                    <div class="text-xs text-[var(--muted-foreground)] pt-1">
+                      <strong class="text-[var(--foreground)]">ผู้แทนในคณะทำงาน:</strong> ${escapeHtml(u.reps.join(", "))}
+                    </div>
+                  </div>
+
+                  <div class="pt-2.5 border-t border-[var(--border)] space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-[var(--muted-foreground)]">เจ้าภาพ ${leadTasks.length} · ร่วม ${supTasks.length} · พันธมิตร ${partnerMatches}</span>
+                      <span class="font-mono font-semibold">${avg}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full progress-track overflow-hidden">
+                      <div class="h-full rounded-full" style="width:${avg}%; background-color: var(--primary);"></div>
+                    </div>
+                    <button
+                      type="button"
+                      data-filter-unit="${u.id}"
+                      class="w-full py-1.5 px-3 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer no-print"
+                    >
+                      ดูงานที่เกี่ยวข้องทั้งหมด (${allTasks.length}) ›
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <h2 class="text-sm sm:text-base font-bold">ตารางแมทริกซ์ความรับผิดชอบข้ามหน่วยงาน (เชื่อมโยงกับงานทั้งหมด ${appState.tasks.length} รายการ)</h2>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+                <span><strong class="tone-primary px-2 py-0.5 rounded-md">เจ้าภาพ</strong> หน่วยงานเจ้าภาพหลัก</span>
+                <span><strong class="tone-chart-2 px-2 py-0.5 rounded-md">ร่วม</strong> หน่วยงานร่วมดำเนินการ / สนับสนุน</span>
+                <span class="no-print">· คลิกที่ช่องเพื่อสลับบทบาท (ว่าง → เจ้าภาพ → ร่วม) หรือคลิกชื่องานเพื่อแก้ไขรายละเอียด</span>
+              </div>
+            </div>
+            <button id="btn-matrix-add-task" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shrink-0 no-print">+ เพิ่มงานใหม่</button>
+          </div>
+
+          <div id="raci-table-scroller" class="w-full overflow-x-auto">
+            <table class="w-full text-xs border-collapse min-w-[900px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left">
+                  <th class="py-2.5 pr-3 font-semibold sticky left-0 bg-[var(--card)] min-w-[240px]">งาน / กิจกรรม (Tasks)</th>
+                  ${raciCols.map(cid => `<th class="py-2.5 px-2 text-center font-semibold whitespace-nowrap">${escapeHtml(getUnit(cid).code)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${appState.tasks.map(t => `
+                  <tr class="border-b border-[var(--border)]">
+                    <td class="py-2 pr-3 font-medium sticky left-0 bg-[var(--card)] min-w-[240px] max-w-[320px]">
+                      <button type="button" data-open-task="${t.id}" title="คลิกเพื่อเปิดรายละเอียดและแก้ไขงานนี้" class="text-left hover:text-[var(--primary)] transition cursor-pointer font-medium leading-snug">
+                        <span class="font-mono text-[var(--muted-foreground)] mr-1">${escapeHtml(t.id)}</span>${escapeHtml(t.title)}
+                      </button>
+                    </td>
+                    ${raciCols.map(cid => `
+                      <td class="py-1.5 px-1 text-center">
+                        <button
+                          type="button"
+                          data-task-role-cell="${t.id}:${cid}"
+                          title="${escapeHtml(t.id)} · ${escapeHtml(getUnit(cid).code)} — คลิกเพื่อสลับ (ว่าง → เจ้าภาพ → ร่วม)"
+                          class="px-1.5 py-1 rounded-md cursor-pointer surface-hover transition inline-flex items-center justify-center min-w-[44px]"
+                        >
+                          ${taskRoleBadge(t, cid)}
+                        </button>
+                      </td>
+                    `).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPartnersView() {
+      const groupOptions = [
+        { id: "ALL", label: "ทุกกลุ่มพันธมิตร" },
+        { id: "admissions", label: "13 รร. เป้าหมาย Admissions" },
+        { id: "regional", label: "โรงเรียนภูมิภาค" },
+        { id: "network", label: "เครือข่ายเมืองพัทยา / Delta / ปัญญาภิวัฒน์" },
+        { id: "corporate", label: "ภาคธุรกิจ (CPF)" },
+        { id: "social", label: "เพื่อสังคม (20 ไร่ พัทยา)" },
+        { id: "showcase", label: "เวทีนำเสนอ (KMUTT Expo)" }
+      ];
+
+      const list = appState.partners.filter(p => {
+        if (uiState.partnerGroupFilter !== "ALL" && p.group !== uiState.partnerGroupFilter) return false;
+        if (uiState.partnerStageFilter !== "ALL" && p.stage !== uiState.partnerStageFilter) return false;
+        return true;
+      });
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="partner-group-filter" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+              ${groupOptions.map(g => `<option value="${g.id}" ${uiState.partnerGroupFilter === g.id ? "selected" : ""}>${escapeHtml(g.label)}</option>`).join("")}
+            </select>
+            <select id="partner-stage-filter" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="ALL">ทุกระยะความร่วมมือ</option>
+              ${Object.entries(PARTNER_STAGE_META).map(([k, v]) => `<option value="${k}" ${uiState.partnerStageFilter === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-[var(--muted-foreground)]">คลิกที่การ์ดเพื่อแก้ไขข้อมูลและหน่วยงานที่เกี่ยวข้องได้</span>
+            <button id="btn-add-partner" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">+ เพิ่มพันธมิตร</button>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${list.map(p => {
+            const st = PARTNER_STAGE_META[p.stage] || PARTNER_STAGE_META.voc;
+            return `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-3">
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="tone-muted text-xs px-2.5 py-0.5 rounded-full font-medium">${escapeHtml(p.groupLabel)}</span>
+                    <span class="text-xs font-semibold text-[var(--primary)]">ช่วงดำเนินการ: ${escapeHtml(p.timeline)}</span>
+                  </div>
+
+                  <button type="button" data-open-partner="${p.id}" class="text-left text-sm sm:text-base font-bold hover:text-[var(--primary)] transition cursor-pointer block w-full">${escapeHtml(p.name)}</button>
+
+                  <div class="space-y-1 text-xs">
+                    <div><strong class="text-[var(--foreground)]">โจทย์ / ความต้องการ:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(p.needs)}</span></div>
+                    <div><strong class="text-[var(--foreground)]">แนวทางดำเนินงาน:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(p.actionPlan)}</span></div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    ${(p.units || []).length ? (p.units || []).map(uid => `<span class="tone-primary text-xs px-2 py-0.5 rounded-md font-medium">${escapeHtml(getUnit(uid).code)}</span>`).join("") : `<span class="text-xs text-[var(--muted-foreground)]">ยังไม่ระบุหน่วยงานที่เกี่ยวข้อง</span>`}
+                  </div>
+                </div>
+
+                <div class="pt-2.5 border-t border-[var(--border)] space-y-2">
+                  <div class="w-full h-1.5 rounded-full progress-track overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${st.pct}%; background-color: var(--primary);"></div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="${st.cls} text-xs font-semibold px-2.5 py-0.5 rounded-full">${st.label}</span>
+                    <div class="flex items-center gap-1.5 no-print">
+                      <select data-partner-stage="${p.id}" aria-label="อัปเดตระยะความร่วมมือ" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs cursor-pointer">
+                        ${Object.entries(PARTNER_STAGE_META).map(([k, v]) => `<option value="${k}" ${p.stage === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`).join("")}
+                      </select>
+                      <button type="button" data-open-partner="${p.id}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">แก้ไข / หน่วยงาน ›</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    function openModal(html) {
+      const root = document.getElementById("modal-root");
+      const panel = document.getElementById("modal-panel");
+      panel.innerHTML = html;
+      root.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-root").classList.add("hidden");
+      document.getElementById("modal-panel").innerHTML = "";
+    }
+
+    function openTaskModal(taskId) {
+      const isNew = !taskId;
+      const task = isNew
+        ? {
+            id: `T-${String(appState.tasks.length + 1).padStart(2, "0")}`,
+            title: "",
+            phase: "P2",
+            dueLabel: "ม.ค. 2570",
+            leadUnit: "CORE",
+            leadUnits: ["CORE"],
+            supportUnits: ["LiSA"],
+            pic: "",
+            category: "curriculum",
+            status: "pending",
+            progress: 0,
+            notes: "",
+            checklist: []
+          }
+        : JSON.parse(JSON.stringify(appState.tasks.find(t => t.id === taskId)));
+
+      if (!task) return;
+      task.leadUnits = getLeadUnits(task);
+      task.supportUnits = Array.isArray(task.supportUnits) ? task.supportUnits : [];
+
+      function renderModalInner() {
+        openModal(`
+          <div class="p-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(task.id)}</div>
+              <h3 class="text-sm sm:text-base font-bold">${isNew ? "เพิ่มงานหรือกิจกรรมใหม่" : "รายละเอียดและอัปเดตความก้าวหน้างาน"}</h3>
+            </div>
+            <button type="button" id="modal-close-btn" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ปิด ✕</button>
+          </div>
+
+          <div class="p-4 overflow-y-auto space-y-3 text-xs">
+            <div class="space-y-1">
+              <label class="font-semibold block">ชื่องาน / กิจกรรม</label>
+              <input id="m-title" type="text" value="${escapeHtml(task.title)}" placeholder="ระบุชื่องานหรือสิ่งที่ต้องดำเนินการ..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="space-y-1">
+                <label class="font-semibold block">ระยะโครงการ</label>
+                <select id="m-phase" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs">
+                  ${PHASES.map(p => `<option value="${p.id}" ${task.phase === p.id ? "selected" : ""}>${escapeHtml(p.short)} (${escapeHtml(p.period)})</option>`).join("")}
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="font-semibold block">กำหนดส่ง / ช่วงเวลา</label>
+                <input id="m-due" type="text" value="${escapeHtml(task.dueLabel)}" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-semibold block">หมวดงาน</label>
+                <select id="m-cat" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs">
+                  ${Object.entries(CATEGORY_META).map(([k, v]) => `<option value="${k}" ${task.category === k ? "selected" : ""}>${escapeHtml(v)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="font-semibold block">ผู้รับผิดชอบ (Person in Charge)</label>
+              <input id="m-pic" type="text" value="${escapeHtml(task.pic)}" placeholder="ระบุชื่อผู้รับผิดชอบ..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="font-semibold block">หน่วยงานเจ้าภาพหลัก (Lead Unit — ติ๊กเลือกได้มากกว่า 1 หน่วยงาน)</label>
+              <div class="flex flex-wrap gap-1.5">
+                ${UNITS.map(u => {
+                  const checked = (task.leadUnits || []).includes(u.id);
+                  return `
+                    <button type="button" data-lead-toggle="${u.id}" class="px-2 py-1 rounded-md text-xs cursor-pointer transition ${checked ? "tone-primary font-semibold" : "tone-muted"}">
+                      ${checked ? "✓ " : ""}${escapeHtml(u.code)}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center surface-subtle border border-[var(--border)] rounded-xl p-3">
+              <div class="space-y-1">
+                <label class="font-semibold block">สถานะปัจจุบัน</label>
+                <select id="m-status" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs">
+                  <option value="pending" ${task.status === "pending" ? "selected" : ""}>รอดำเนินการ</option>
+                  <option value="in_progress" ${task.status === "in_progress" ? "selected" : ""}>กำลังดำเนินการ</option>
+                  <option value="blocked" ${task.status === "blocked" ? "selected" : ""}>ติดประเด็น / รอปลดล็อก</option>
+                  <option value="done" ${task.status === "done" ? "selected" : ""}>เสร็จสิ้น (100%)</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <label class="font-semibold">ความคืบหน้า</label>
+                  <span id="m-prog-label" class="font-mono font-bold">${task.progress}%</span>
+                </div>
+                <input id="m-prog" type="range" min="0" max="100" step="5" value="${task.progress}" class="w-full accent-[var(--primary)] cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="font-semibold block">หน่วยงานร่วมดำเนินการ / สนับสนุน</label>
+              <div class="flex flex-wrap gap-1.5">
+                ${UNITS.map(u => {
+                  const checked = (task.supportUnits || []).includes(u.id);
+                  return `
+                    <button type="button" data-sup-toggle="${u.id}" class="px-2 py-1 rounded-md text-xs cursor-pointer transition ${checked ? "tone-primary font-semibold" : "tone-muted"}">
+                      ${checked ? "✓ " : ""}${escapeHtml(u.code)}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center justify-between">
+                <label class="font-semibold">รายการย่อย (Checklist)</label>
+                <button type="button" id="m-sync-checklist" class="text-xs text-[var(--primary)] hover:underline cursor-pointer">คำนวณ % จาก Checklist</button>
+              </div>
+              <div class="space-y-1.5">
+                ${(task.checklist || []).map((item, idx) => `
+                  <div class="flex items-center justify-between gap-2 surface-subtle border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+                    <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" data-check-idx="${idx}" ${item.done ? "checked" : ""} class="accent-[var(--primary)]" />
+                      <span class="${item.done ? "line-through text-[var(--muted-foreground)]" : ""}">${escapeHtml(item.text)}</span>
+                    </label>
+                    <button type="button" data-del-check="${idx}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 cursor-pointer">✕</button>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="m-new-check" type="text" placeholder="เพิ่มขั้นตอนย่อยใหม่..." class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
+                <button type="button" id="m-add-check-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">+ เพิ่ม</button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="font-semibold block">บันทึกหมายเหตุ / มติที่ประชุม / ประเด็นติดขัด</label>
+              <textarea id="m-notes" rows="3" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">${escapeHtml(task.notes || "")}</textarea>
+            </div>
+          </div>
+
+          <div class="p-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            ${!isNew ? `<button type="button" id="m-delete-task" class="px-3 py-2 rounded-lg text-xs font-medium tone-error cursor-pointer">ลบงานนี้</button>` : `<span></span>`}
+            <div class="flex items-center gap-2">
+              <button type="button" id="m-cancel" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ยกเลิก</button>
+              <button type="button" id="m-save" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">บันทึกข้อมูล</button>
+            </div>
+          </div>
+        `);
+
+        const syncFormDraft = () => {
+          task.title = document.getElementById("m-title").value;
+          task.phase = document.getElementById("m-phase").value;
+          task.dueLabel = document.getElementById("m-due").value;
+          task.category = document.getElementById("m-cat").value;
+          task.pic = document.getElementById("m-pic").value;
+          task.status = document.getElementById("m-status").value;
+          task.progress = Number(document.getElementById("m-prog").value);
+          task.notes = document.getElementById("m-notes").value;
+        };
+
+        document.getElementById("modal-close-btn").onclick = closeModal;
+        document.getElementById("m-cancel").onclick = closeModal;
+
+        document.getElementById("m-prog").oninput = (e) => {
+          document.getElementById("m-prog-label").textContent = `${e.target.value}%`;
+        };
+        document.getElementById("m-status").onchange = (e) => {
+          if (e.target.value === "done") {
+            document.getElementById("m-prog").value = 100;
+            document.getElementById("m-prog-label").textContent = "100%";
+          }
+        };
+
+        document.querySelectorAll("[data-lead-toggle]").forEach(btn => {
+          btn.onclick = () => {
+            syncFormDraft();
+            const uid = btn.getAttribute("data-lead-toggle");
+            const idx = task.leadUnits.indexOf(uid);
+            if (idx >= 0) {
+              task.leadUnits.splice(idx, 1);
+            } else {
+              task.leadUnits.push(uid);
+              task.supportUnits = task.supportUnits.filter(x => x !== uid);
+            }
+            renderModalInner();
+          };
+        });
+
+        document.querySelectorAll("[data-sup-toggle]").forEach(btn => {
+          btn.onclick = () => {
+            syncFormDraft();
+            const uid = btn.getAttribute("data-sup-toggle");
+            const idx = task.supportUnits.indexOf(uid);
+            if (idx >= 0) {
+              task.supportUnits.splice(idx, 1);
+            } else {
+              task.supportUnits.push(uid);
+              task.leadUnits = task.leadUnits.filter(x => x !== uid);
+            }
+            renderModalInner();
+          };
+        });
+
+        document.querySelectorAll("[data-check-idx]").forEach(chk => {
+          chk.onchange = () => {
+            syncFormDraft();
+            const idx = Number(chk.getAttribute("data-check-idx"));
+            task.checklist[idx].done = chk.checked;
+            renderModalInner();
+          };
+        });
+
+        document.querySelectorAll("[data-del-check]").forEach(btn => {
+          btn.onclick = () => {
+            syncFormDraft();
+            const idx = Number(btn.getAttribute("data-del-check"));
+            task.checklist.splice(idx, 1);
+            renderModalInner();
+          };
+        });
+
+        document.getElementById("m-add-check-btn").onclick = () => {
+          syncFormDraft();
+          const inp = document.getElementById("m-new-check");
+          if (inp.value.trim()) {
+            task.checklist.push({ text: inp.value.trim(), done: false });
+            renderModalInner();
+          }
+        };
+
+        document.getElementById("m-sync-checklist").onclick = () => {
+          syncFormDraft();
+          if (task.checklist.length > 0) {
+            const doneCount = task.checklist.filter(c => c.done).length;
+            task.progress = Math.round((doneCount / task.checklist.length) * 100);
+            if (task.progress === 100) task.status = "done";
+            else if (task.progress > 0 && task.status === "pending") task.status = "in_progress";
+            renderModalInner();
+          }
+        };
+
+        const delBtn = document.getElementById("m-delete-task");
+        if (delBtn) {
+          delBtn.onclick = () => {
+            appState.tasks = appState.tasks.filter(t => t.id !== task.id);
+            saveState();
+            closeModal();
+            renderAll();
+            showToast(`ลบงาน ${task.id} เรียบร้อยแล้ว`);
+          };
+        }
+
+        document.getElementById("m-save").onclick = () => {
+          syncFormDraft();
+          if (!task.title.trim()) {
+            showToast("กรุณาระบุชื่องานก่อนบันทึก");
+            return;
+          }
+          if (!task.leadUnits.length) {
+            showToast("กรุณาเลือกหน่วยงานเจ้าภาพหลักอย่างน้อย 1 หน่วยงาน");
+            return;
+          }
+          task.leadUnit = task.leadUnits[0];
+          task.supportUnits = task.supportUnits.filter(u => !task.leadUnits.includes(u));
+          if (isNew) {
+            appState.tasks.push(task);
+          } else {
+            const idx = appState.tasks.findIndex(t => t.id === task.id);
+            if (idx >= 0) appState.tasks[idx] = task;
+          }
+          saveState();
+          closeModal();
+          renderAll();
+          showToast("บันทึกการอัปเดตงานเรียบร้อยแล้ว");
+        };
+      }
+
+      renderModalInner();
+    }
+
+    function openPartnerModal(partnerId) {
+      const isNew = !partnerId;
+      const groupPresets = [
+        { id: "admissions", label: "โรงเรียนเป้าหมาย มจธ." },
+        { id: "regional", label: "โรงเรียนภูมิภาค" },
+        { id: "network", label: "เครือข่ายโรงเรียนท้องถิ่น / อุตสาหกรรม" },
+        { id: "corporate", label: "พันธมิตรภาคธุรกิจ" },
+        { id: "social", label: "พันธมิตรเพื่อสังคม (DEI)" },
+        { id: "showcase", label: "เวทีนำเสนอผลงาน" }
+      ];
+      const partner = isNew
+        ? {
+            id: `P-${String(appState.partners.length + 1).padStart(2, "0")}`,
+            name: "",
+            group: "network",
+            groupLabel: "เครือข่ายโรงเรียนท้องถิ่น / อุตสาหกรรม",
+            timeline: "ม.ค. 2570",
+            stage: "voc",
+            units: ["ARO", "LiSA"],
+            needs: "",
+            actionPlan: ""
+          }
+        : JSON.parse(JSON.stringify(appState.partners.find(p => p.id === partnerId)));
+
+      if (!partner) return;
+      partner.units = Array.isArray(partner.units) ? partner.units : [];
+
+      function renderPartnerModalInner() {
+        openModal(`
+          <div class="p-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(partner.id)}</div>
+              <h3 class="text-sm sm:text-base font-bold">${isNew ? "เพิ่มโรงเรียน / พันธมิตรนำร่องใหม่" : "แก้ไขข้อมูลพันธมิตรและหน่วยงานที่เกี่ยวข้อง"}</h3>
+            </div>
+            <button type="button" id="pm-close" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ปิด ✕</button>
+          </div>
+
+          <div class="p-4 overflow-y-auto space-y-3 text-xs">
+            <div class="space-y-1">
+              <label class="font-semibold block">ชื่อโรงเรียน / หน่วยงานพันธมิตร</label>
+              <input id="pm-name" type="text" value="${escapeHtml(partner.name)}" placeholder="ระบุชื่อโรงเรียนหรือพันธมิตร..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="space-y-1">
+                <label class="font-semibold block">กลุ่มพันธมิตร</label>
+                <select id="pm-group" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs">
+                  ${groupPresets.map(g => `<option value="${g.id}" ${partner.group === g.id ? "selected" : ""}>${escapeHtml(g.label)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="font-semibold block">ช่วงดำเนินการ</label>
+                <input id="pm-timeline" type="text" value="${escapeHtml(partner.timeline)}" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-semibold block">ระยะความร่วมมือ</label>
+                <select id="pm-stage" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs">
+                  ${Object.entries(PARTNER_STAGE_META).map(([k, v]) => `<option value="${k}" ${partner.stage === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="font-semibold block">หน่วยงานที่เกี่ยวข้อง (ติ๊กเลือก / ยกเลิกได้)</label>
+              <div class="flex flex-wrap gap-1.5">
+                ${UNITS.map(u => {
+                  const checked = (partner.units || []).includes(u.id);
+                  return `
+                    <button type="button" data-partner-unit-toggle="${u.id}" class="px-2 py-1 rounded-md text-xs cursor-pointer transition ${checked ? "tone-primary font-semibold" : "tone-muted"}">
+                      ${checked ? "✓ " : ""}${escapeHtml(u.code)}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="font-semibold block">โจทย์ / ความต้องการ</label>
+              <textarea id="pm-needs" rows="2" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">${escapeHtml(partner.needs || "")}</textarea>
+            </div>
+
+            <div class="space-y-1">
+              <label class="font-semibold block">แนวทางดำเนินงาน</label>
+              <textarea id="pm-action" rows="3" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">${escapeHtml(partner.actionPlan || "")}</textarea>
+            </div>
+          </div>
+
+          <div class="p-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            ${!isNew ? `<button type="button" id="pm-delete" class="px-3 py-2 rounded-lg text-xs font-medium tone-error cursor-pointer">ลบพันธมิตรนี้</button>` : `<span></span>`}
+            <div class="flex items-center gap-2">
+              <button type="button" id="pm-cancel" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ยกเลิก</button>
+              <button type="button" id="pm-save" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">บันทึกข้อมูล</button>
+            </div>
+          </div>
+        `);
+
+        const syncPartnerDraft = () => {
+          partner.name = document.getElementById("pm-name").value;
+          partner.group = document.getElementById("pm-group").value;
+          const foundGroup = groupPresets.find(g => g.id === partner.group);
+          if (foundGroup) partner.groupLabel = foundGroup.label;
+          partner.timeline = document.getElementById("pm-timeline").value;
+          partner.stage = document.getElementById("pm-stage").value;
+          partner.needs = document.getElementById("pm-needs").value;
+          partner.actionPlan = document.getElementById("pm-action").value;
+        };
+
+        document.getElementById("pm-close").onclick = closeModal;
+        document.getElementById("pm-cancel").onclick = closeModal;
+
+        document.querySelectorAll("[data-partner-unit-toggle]").forEach(btn => {
+          btn.onclick = () => {
+            syncPartnerDraft();
+            const uid = btn.getAttribute("data-partner-unit-toggle");
+            const idx = partner.units.indexOf(uid);
+            if (idx >= 0) partner.units.splice(idx, 1);
+            else partner.units.push(uid);
+            renderPartnerModalInner();
+          };
+        });
+
+        const delBtn = document.getElementById("pm-delete");
+        if (delBtn) {
+          delBtn.onclick = () => {
+            appState.partners = appState.partners.filter(p => p.id !== partner.id);
+            saveState();
+            closeModal();
+            renderAll();
+            showToast(`ลบ "${partner.name}" เรียบร้อยแล้ว`);
+          };
+        }
+
+        document.getElementById("pm-save").onclick = () => {
+          syncPartnerDraft();
+          if (!partner.name.trim()) {
+            showToast("กรุณาระบุชื่อโรงเรียนหรือพันธมิตรก่อนบันทึก");
+            return;
+          }
+          if (isNew) {
+            appState.partners.push(partner);
+          } else {
+            const idx = appState.partners.findIndex(p => p.id === partner.id);
+            if (idx >= 0) appState.partners[idx] = partner;
+          }
+          saveState();
+          closeModal();
+          renderAll();
+          showToast(`บันทึกข้อมูล "${partner.name}" เรียบร้อยแล้ว`);
+        };
+      }
+
+      renderPartnerModalInner();
+    }
+
+    function openRaciRowModal(rowIdx) {
+      if (!Array.isArray(appState.raciRows)) {
+        appState.raciRows = JSON.parse(JSON.stringify(RACI_ROWS));
+      }
+      const isNew = rowIdx === null || rowIdx === undefined;
+      const draft = isNew
+        ? {
+            workstream: `${appState.raciRows.length + 1}. `,
+            roles: Object.fromEntries(UNITS.map(u => [u.id, "I"]))
+          }
+        : JSON.parse(JSON.stringify(appState.raciRows[rowIdx]));
+
+      if (!draft) return;
+      draft.roles = draft.roles || {};
+      const roleOptions = [
+        { val: "I", label: "· (ไม่ระบุ)" },
+        { val: "L", label: "L — เจ้าภาพหลัก (Lead)" },
+        { val: "A", label: "A — กำกับ/อนุมัติ (Approver)" },
+        { val: "A/L", label: "A/L — อนุมัติและนำขับเคลื่อน" },
+        { val: "C", label: "C — ร่วมพัฒนา (Co-producer)" },
+        { val: "S", label: "S — สนับสนุน (Support)" }
+      ];
+
+      openModal(`
+        <div class="p-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold">${isNew ? "เพิ่มภารกิจหลักในตาราง RACI" : "แก้ไขภารกิจหลักและบทบาทหน่วยงาน (RACI)"}</h3>
+          <button type="button" id="rm-close" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ปิด ✕</button>
+        </div>
+
+        <div class="p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="space-y-1">
+            <label class="font-semibold block">ชื่อภารกิจหลัก (Core Workstream)</label>
+            <input id="rm-title" type="text" value="${escapeHtml(draft.workstream)}" placeholder="ระบุชื่อภารกิจหลัก..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="font-semibold block">บทบาทของแต่ละหน่วยงานในภารกิจนี้</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${UNITS.map(u => {
+                const cur = draft.roles[u.id] || "I";
+                return `
+                  <div class="flex items-center justify-between gap-2 surface-subtle border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+                    <span class="font-semibold truncate" title="${escapeHtml(u.name)}">${escapeHtml(u.code)}</span>
+                    <select data-rm-unit="${u.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-md px-2 py-1 text-xs cursor-pointer">
+                      ${roleOptions.map(opt => `<option value="${opt.val}" ${cur === opt.val ? "selected" : ""}>${escapeHtml(opt.label)}</option>`).join("")}
+                    </select>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          ${!isNew ? `<button type="button" id="rm-delete" class="px-3 py-2 rounded-lg text-xs font-medium tone-error cursor-pointer">ลบภารกิจนี้</button>` : `<span></span>`}
+          <div class="flex items-center gap-2">
+            <button type="button" id="rm-cancel" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ยกเลิก</button>
+            <button type="button" id="rm-save" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">บันทึกข้อมูล</button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById("rm-close").onclick = closeModal;
+      document.getElementById("rm-cancel").onclick = closeModal;
+
+      const delBtn = document.getElementById("rm-delete");
+      if (delBtn) {
+        delBtn.onclick = () => {
+          appState.raciRows.splice(rowIdx, 1);
+          saveState();
+          closeModal();
+          renderAll();
+          showToast("ลบแถวภารกิจออกจากตาราง RACI แล้ว");
+        };
+      }
+
+      document.getElementById("rm-save").onclick = () => {
+        const titleVal = document.getElementById("rm-title").value.trim();
+        if (!titleVal) {
+          showToast("กรุณาระบุชื่อภารกิจหลักก่อนบันทึก");
+          return;
+        }
+        draft.workstream = titleVal;
+        document.querySelectorAll("[data-rm-unit]").forEach(sel => {
+          draft.roles[sel.getAttribute("data-rm-unit")] = sel.value;
+        });
+        if (isNew) appState.raciRows.push(draft);
+        else appState.raciRows[rowIdx] = draft;
+        saveState();
+        closeModal();
+        renderAll();
+        showToast("บันทึกตาราง RACI เรียบร้อยแล้ว");
+      };
+    }
+
+    function openEnablerModal(enablerId) {
+      const en = appState.enablers.find(x => x.id === enablerId);
+      if (!en) return;
+      openModal(`
+        <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">อัปเดตเรื่องที่ต้องผลักดัน (Strategic Enabler)</h3>
+          <button type="button" id="en-close" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ปิด ✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-xs">
+          <div class="font-bold text-sm">${escapeHtml(en.title)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="font-semibold block">สถานะ</label>
+              <select id="en-status" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs">
+                <option value="in_progress" ${en.status === "in_progress" ? "selected" : ""}>กำลังดำเนินการ</option>
+                <option value="blocked" ${en.status === "blocked" ? "selected" : ""}>ติดประเด็น / รอปลดล็อก</option>
+                <option value="done" ${en.status === "done" ? "selected" : ""}>ปลดล็อกสำเร็จแล้ว</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between"><label class="font-semibold">ความคืบหน้า</label><span id="en-prog-lbl" class="font-mono font-bold">${en.progress}%</span></div>
+              <input id="en-prog" type="range" min="0" max="100" step="5" value="${en.progress}" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold block">เจ้าภาพขับเคลื่อน</label>
+            <input id="en-owner" type="text" value="${escapeHtml(en.owner)}" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold block">รายละเอียด / ประเด็นที่ต้องตัดสินใจ</label>
+            <textarea id="en-detail" rows="3" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">${escapeHtml(en.detail)}</textarea>
+          </div>
+        </div>
+        <div class="p-4 border-t border-[var(--border)] flex justify-end gap-2">
+          <button type="button" id="en-save" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">บันทึก</button>
+        </div>
+      `);
+
+      document.getElementById("en-close").onclick = closeModal;
+      document.getElementById("en-prog").oninput = (e) => {
+        document.getElementById("en-prog-lbl").textContent = `${e.target.value}%`;
+      };
+      document.getElementById("en-save").onclick = () => {
+        en.status = document.getElementById("en-status").value;
+        en.progress = Number(document.getElementById("en-prog").value);
+        en.owner = document.getElementById("en-owner").value;
+        en.detail = document.getElementById("en-detail").value;
+        saveState();
+        closeModal();
+        renderAll();
+        showToast("อัปเดตสถานะเรื่องที่ต้องผลักดันแล้ว");
+      };
+    }
+
+    function openDataToolsModal() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      openModal(`
+        <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">จัดการข้อมูล (Export / Import / Reset)</h3>
+          <button type="button" id="dt-close" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ปิด ✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-xs overflow-y-auto">
+          <p class="text-[var(--muted-foreground)]">ข้อมูลความคืบหน้าจะถูกบันทึกอัตโนมัติในเบราว์เซอร์ ท่านสามารถดาวน์โหลดไฟล์ JSON เพื่อสำรองหรือโอนย้ายสถานะระหว่างเครื่องของทีมงานได้</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="dt-download-json" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">ดาวน์โหลดไฟล์ JSON</button>
+            <label class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+              นำเข้าไฟล์ JSON
+              <input id="dt-upload-file" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" id="dt-reset" class="px-3 py-2 rounded-lg text-xs font-medium tone-error cursor-pointer">รีเซ็ตกลับเป็นค่าเริ่มต้นโครงการ</button>
+          </div>
+          <div class="space-y-1 pt-2">
+            <label class="font-semibold block">ข้อมูล JSON ปัจจุบัน (คัดลอกหรือวางเพื่อนำเข้าได้)</label>
+            <textarea id="dt-json-box" rows="8" class="w-full font-mono bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 text-xs">${escapeHtml(jsonStr)}</textarea>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" id="dt-apply-box" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">นำเข้าจากกล่องข้อความด้านบน</button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById("dt-close").onclick = closeModal;
+      document.getElementById("dt-download-json").onclick = () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kmutt-codesign-progress.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("ดาวน์โหลดไฟล์ JSON เรียบร้อยแล้ว");
+      };
+
+      document.getElementById("dt-upload-file").onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (parsed && Array.isArray(parsed.tasks)) {
+              appState = parsed;
+              saveState();
+              closeModal();
+              renderAll();
+              showToast("นำเข้าข้อมูลสำเร็จแล้ว");
+            }
+          } catch (err) {
+            showToast("ไฟล์ JSON ไม่ถูกต้อง");
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      document.getElementById("dt-apply-box").onclick = () => {
+        try {
+          const parsed = JSON.parse(document.getElementById("dt-json-box").value);
+          if (parsed && Array.isArray(parsed.tasks)) {
+            appState = parsed;
+            saveState();
+            closeModal();
+            renderAll();
+            showToast("อัปเดตข้อมูลจาก JSON สำเร็จ");
+          }
+        } catch (err) {
+          showToast("รูปแบบ JSON ไม่ถูกต้อง");
+        }
+      };
+
+      document.getElementById("dt-reset").onclick = () => {
+        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        closeModal();
+        renderAll();
+        showToast("รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว");
+      };
+    }
+
+    function generateMarkdownSummary() {
+      const m = computeMetrics();
+      const lines = [
+        `# สรุปความก้าวหน้า: แดชบอร์ดติดตามงานและบทบาททีม Lifelong Experiential & Personalized Learning`,
+        `- ความคืบหน้ารวม: **${m.avgProgress}%** (เสร็จสิ้น ${m.done}/${m.total} งาน | กำลังดำเนินการ ${m.inProgress} | ติดประเด็น ${m.blocked} | รอดำเนินการ ${m.pending})`,
+        ``,
+        `## 1. รายการงานที่กำลังดำเนินการและประเด็นติดขัด`,
+        ...appState.tasks
+          .filter(t => t.status === "in_progress" || t.status === "blocked")
+          .map(t => `- **[${t.id}] ${t.title}** (${t.dueLabel}) — เจ้าภาพ: ${formatLeadCodes(t)} | ${(STATUS_META[t.status] || {}).label} (${t.progress}%)`),
+        ``,
+        `## 2. สถานะพันธมิตรนำร่อง (${appState.partners.length} กลุ่ม)`,
+        ...appState.partners.map(p => `- **${p.name}** (${p.timeline}): ${(PARTNER_STAGE_META[p.stage] || {}).label || p.stage}`)
+      ];
+      return lines.join("\n");
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll("[data-open-task]").forEach(el => {
+        el.addEventListener("click", () => openTaskModal(el.getAttribute("data-open-task")));
+      });
+
+      document.querySelectorAll("[data-enabler-id]").forEach(el => {
+        el.addEventListener("click", () => openEnablerModal(el.getAttribute("data-enabler-id")));
+      });
+
+      document.querySelectorAll("[data-filter-unit]").forEach(el => {
+        el.addEventListener("click", () => {
+          uiState.taskUnit = el.getAttribute("data-filter-unit");
+          uiState.taskPhase = "ALL";
+          uiState.taskStatus = "ALL";
+          uiState.taskCategory = "ALL";
+          uiState.activeTab = "tasks";
+          renderAll();
+        });
+      });
+
+      const jumpTeams = document.getElementById("btn-jump-teams");
+      if (jumpTeams) {
+        jumpTeams.onclick = () => {
+          uiState.activeTab = "teams";
+          renderAll();
+        };
+      }
+
+      const searchInp = document.getElementById("task-search-input");
+      if (searchInp) {
+        searchInp.oninput = (e) => {
+          uiState.taskSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          renderMainViewOnly();
+          const next = document.getElementById("task-search-input");
+          if (next) {
+            next.focus();
+            next.setSelectionRange(pos, pos);
+          }
+        };
+      }
+
+      const toggleFiltersBtn = document.getElementById("btn-toggle-filters");
+      if (toggleFiltersBtn) {
+        toggleFiltersBtn.onclick = () => {
+          uiState.showMobileFilters = !uiState.showMobileFilters;
+          renderMainViewOnly();
+        };
+      }
+
+      document.querySelectorAll("[data-view-mode]").forEach(btn => {
+        btn.onclick = () => {
+          uiState.taskViewMode = btn.getAttribute("data-view-mode");
+          renderMainViewOnly();
+        };
+      });
+
+      const bindSelect = (id, key) => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          sel.onchange = (e) => {
+            uiState[key] = e.target.value;
+            renderMainViewOnly();
+          };
+        }
+      };
+      bindSelect("filter-phase", "taskPhase");
+      bindSelect("filter-unit", "taskUnit");
+      bindSelect("filter-status", "taskStatus");
+      bindSelect("filter-category", "taskCategory");
+
+      const resetBtn = document.getElementById("btn-reset-filters");
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          uiState.taskSearch = "";
+          uiState.taskPhase = "ALL";
+          uiState.taskUnit = "ALL";
+          uiState.taskStatus = "ALL";
+          uiState.taskCategory = "ALL";
+          renderMainViewOnly();
+        };
+      }
+
+      document.querySelectorAll("[data-quick-status]").forEach(sel => {
+        sel.onchange = (e) => {
+          const tid = sel.getAttribute("data-quick-status");
+          const task = appState.tasks.find(t => t.id === tid);
+          if (task) {
+            task.status = e.target.value;
+            if (task.status === "done") task.progress = 100;
+            else if (task.status === "in_progress" && task.progress === 0) task.progress = 30;
+            saveState();
+            renderAll();
+            showToast(`อัปเดตสถานะ ${task.id} เป็น "${STATUS_META[task.status].label}"`);
+          }
+        };
+      });
+
+      document.querySelectorAll("[data-unit-layer]").forEach(btn => {
+        btn.onclick = () => {
+          uiState.unitLayerFilter = btn.getAttribute("data-unit-layer");
+          renderMainViewOnly();
+        };
+      });
+
+      document.querySelectorAll("[data-engine-card]").forEach(card => {
+        card.onclick = () => {
+          const eid = card.getAttribute("data-engine-card");
+          uiState.unitEngineFilter = uiState.unitEngineFilter === eid ? "ALL" : eid;
+          renderMainViewOnly();
+        };
+      });
+
+      const clearEng = document.getElementById("btn-clear-engine");
+      if (clearEng) {
+        clearEng.onclick = () => {
+          uiState.unitEngineFilter = "ALL";
+          renderMainViewOnly();
+        };
+      }
+
+      const matrixAddTaskBtn = document.getElementById("btn-matrix-add-task");
+      if (matrixAddTaskBtn) {
+        matrixAddTaskBtn.onclick = () => openTaskModal(null);
+      }
+
+      document.querySelectorAll("[data-task-role-cell]").forEach(btn => {
+        btn.onclick = () => {
+          const [tid, cid] = btn.getAttribute("data-task-role-cell").split(":");
+          const task = appState.tasks.find(t => t.id === tid);
+          if (!task) return;
+          const leads = [...getLeadUnits(task)];
+          const sups = Array.isArray(task.supportUnits) ? [...task.supportUnits] : [];
+          const isLead = leads.includes(cid);
+          const isSup = sups.includes(cid);
+
+          if (!isLead && !isSup) {
+            leads.push(cid);
+          } else if (isLead) {
+            const idx = leads.indexOf(cid);
+            if (idx >= 0) leads.splice(idx, 1);
+            sups.push(cid);
+          } else {
+            const idx = sups.indexOf(cid);
+            if (idx >= 0) sups.splice(idx, 1);
+          }
+
+          task.leadUnits = leads;
+          task.leadUnit = leads[0] || "";
+          task.supportUnits = sups.filter(x => !leads.includes(x));
+          saveState();
+
+          const scroller = document.getElementById("raci-table-scroller");
+          const prevLeft = scroller ? scroller.scrollLeft : 0;
+          renderAll();
+          const nextScroller = document.getElementById("raci-table-scroller");
+          if (nextScroller) nextScroller.scrollLeft = prevLeft;
+        };
+      });
+
+      bindSelect("partner-group-filter", "partnerGroupFilter");
+      bindSelect("partner-stage-filter", "partnerStageFilter");
+
+      document.querySelectorAll("[data-open-partner]").forEach(el => {
+        el.onclick = () => openPartnerModal(el.getAttribute("data-open-partner"));
+      });
+
+      const addPartnerBtn = document.getElementById("btn-add-partner");
+      if (addPartnerBtn) {
+        addPartnerBtn.onclick = () => openPartnerModal(null);
+      }
+
+      document.querySelectorAll("[data-partner-stage]").forEach(sel => {
+        sel.onchange = (e) => {
+          const pid = sel.getAttribute("data-partner-stage");
+          const p = appState.partners.find(x => x.id === pid);
+          if (p) {
+            p.stage = e.target.value;
+            saveState();
+            renderAll();
+            showToast(`อัปเดตสถานะ "${p.name}" เรียบร้อยแล้ว`);
+          }
+        };
+      });
+    }
+
+    function renderMainViewOnly() {
+      const container = document.getElementById("view-container");
+      if (uiState.activeTab === "tasks") container.innerHTML = renderTasksView();
+      else if (uiState.activeTab === "teams") container.innerHTML = renderTeamsView();
+      else if (uiState.activeTab === "partners") container.innerHTML = renderPartnersView();
+      else container.innerHTML = renderOverview();
+      bindViewEvents();
+    }
+
+    function renderAll() {
+      renderKpiTabs();
+      renderMainViewOnly();
+    }
+
+    document.getElementById("btn-add-task").onclick = () => openTaskModal(null);
+    document.getElementById("btn-data-tools").onclick = () => openDataToolsModal();
+    document.getElementById("btn-copy-md").onclick = async () => {
+      const md = generateMarkdownSummary();
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast("คัดลอกสรุปรายงาน (Markdown) ลงคลิปบอร์ดแล้ว");
+      } catch (e) {
+        openModal(`
+          <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+            <h3 class="text-sm font-bold">สรุปรายงานความก้าวหน้า (Markdown)</h3>
+            <button type="button" id="md-close" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">ปิด ✕</button>
+          </div>
+          <div class="p-4">
+            <textarea rows="12" class="w-full font-mono text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">${escapeHtml(md)}</textarea>
+          </div>
+        `);
+        document.getElementById("md-close").onclick = closeModal;
+      }
+    };
+
+    document.getElementById("modal-root").addEventListener("click", (e) => {
+      if (e.target.id === "modal-root") closeModal();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
